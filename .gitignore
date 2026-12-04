@@ -8,6 +8,7 @@ paper/figures/
 # paper tex, only locally
 docs/paper/
 .claude/PLAN.md
+.claude/PLAN_archive.md
 
 
 .idea/
