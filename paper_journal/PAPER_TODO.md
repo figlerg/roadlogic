@@ -23,28 +23,33 @@ Proposal (needs your ok, touches 3 files):
 - [ ] TODO Felix: one sentence in the paper: "the monitor checks the specification, not safety. Runs in
   which cars overlap are marked in the figures"
 
-## 2. exp_001: the spec fix
+## 2. Spec fixes (done 2026-12-04, state them upfront in the paper)
 
-Proposed fix, already tested (`benchmark/specs_variants/exp_001_duration.osc`): ego's last phase gets a
-duration.
+- **exp_001**: ego's last phase gets `duration: [2s..5s]` (`specs_paper/exp_001.osc`, exp_001_b uses it too
+  via `SPEC_FIXES` in run_benchmark.py). Without it the plan may change lane back within 1 s at 12 m/s, which
+  no simulated car can drive. Frenetix 0/10 to 8/10, exp_001_b 21/50 to 45/50, BeamNG 10/10.
+  HSCC's 10/10 was a monitor bug: the old monitor scored "ego left of car1" as met while both were in one
+  lane and accepted every run at t = 0.2 s. Ego never changed lane.
+- **Speed examples** (new, ours): they now start from rest (`speed(0mps, at: start)`), and the ramps have a
+  duration. Before, a speed keep gave the car a free start speed and the plan started at speed while every
+  simulated car starts from rest. keep_speed_modifier started at 5 m/s, impossible in any simulator.
+  Results (Frenetix / BeamNG): reach_target 3/10 / 10/10, rampup 1/10 / 10/10, rampup timed 0/10 / 2/10,
+  keep_speed_modifier 1/10 / 2/10. Frenetix tracks speed targets poorly, and plans accelerate faster than
+  simulated cars (see 3).
 
-```
-c1_1: ego.drive(duration: [2s..5s]) with:
-```
+- [ ] TODO Felix: one paragraph naming both fixes and the HSCC monitor bug
+- [ ] TODO Felix: frame the speed examples as encoding and monitor examples whose simulation outcome
+  depends on the simulator's speed tracking (BeamNG passes ramp and target)
 
-Why, in one sentence for the paper: *the original specification admits a plan in which ego changes lanes
-within 1 s at 12 m/s, which no simulated car can drive, so we give ego's last phase a duration of 2 to
-5 s.*
+## 2b. exp_004_b: 0/7 instead of HSCC's 4/12
 
-Background: in the HSCC paper exp_001 was 10/10 positive only because of a monitor bug. The old monitor
-scored "ego left of car1" as met while both cars were still in one lane, so it accepted every run at
-t = 0.2 s, before anything happened. In fact ego never changed lane (Frenetix found no feasible
-trajectory). With the strict monitor exp_001 is 0/10, with the duration 8/10, and ego changes lane in 10
-of 10.
+The 100 s planning limit per instance. Planning is slower now (same cause as section 4), so fewer and
+other instances finish: none of HSCC's 4 positive instances finished in time. Planned with a long limit,
+those 4 give 3/4 positive with the current code. The instances that do finish in 100 s have plans where ego
+changes lane through car1 between two whole seconds (6 of 7 collide in Frenetix).
 
-- [ ] TODO Felix: decide whether `specs_paper/exp_001.osc` gets the duration (then rerun exp_001 and
-  exp_001_b)
-- [ ] TODO Felix: mention the HSCC monitor bug in the paper (a correction of the HSCC numbers)
+- [ ] TODO Felix: report 0/7 with this explanation (or decide on a longer limit, then rerun the variability
+  experiments)
 
 ## 3. Threats to validity
 

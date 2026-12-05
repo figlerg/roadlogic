@@ -1,11 +1,15 @@
 # The simplest speed question: asked to be at 8mps at the end of the segment, does the car get
 # there? Nothing is kept, so this one says whether the motion planner reaches a requested speed
 # at all, separately from whether it can hold one.
+# The car starts from rest (speed(0mps, at: start)), as every simulated car does. Written out since
+# 2026-12-04, like in the other speed examples. The plan started near rest before too. The duration gives
+# the car time to accelerate: plans may change speed by 8 m/s per second, a simulated car manages about 4.
 
 scenario reach_speed:
     car1: car
 
-    do car1.drive() with:
+    do car1.drive(duration: [3s..6s]) with:
         lane(2, at: start)
         position(0m, at: start)
+        speed(0mps, at: start)
         speed(8mps, at: end)

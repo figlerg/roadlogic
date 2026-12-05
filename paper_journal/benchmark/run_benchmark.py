@@ -50,6 +50,8 @@ PYTHON = sys.executable
 
 PAPER_VANILLA = [f"exp_00{i}" for i in range(1, 8)]
 PAPER_VARIABILITY = [f"exp_00{i}_b" for i in range(1, 8)]
+# variability experiments whose spec has a fix for the journal version, see the spec's header
+SPEC_FIXES = {"exp_001_b": os.path.join(SPECS_PAPER, "exp_001.osc")}
 
 # name: what it shows
 NEW = {
@@ -58,12 +60,12 @@ NEW = {
     "keep_lane_change_from_rest": "lane 1 for one segment, lane 2 for the next, windows that tile the plan",
     "keep_lane_modifier": "the keep_lane() shorthand on car1 during the overtake",
     "keep_relational_distance": "a keep on the gap between two cars, through space_gap",
-    "speed_reach_target": "reach 8 m/s by the end of the segment",
+    "speed_reach_target": "from rest, reach 8 m/s by the end of a 3 to 6 s segment",
     "speed_relative": "ego faster than car1 at the end of a segment",
     "speed_rampup_then_hold_timed": "reach 6 m/s within 2 to 4 s, then hold it for 3 to 6 s",
     "duration_invocation": "durations on two invocations, one starting mid-scenario",
     "duration_nested": "durations on a parallel inside a serial, at two levels",
-    "keep_speed_modifier": "the keep_speed() shorthand: hold the start speed for 3 to 5 s",
+    "keep_speed_modifier": "the keep_speed() shorthand: reach 5 m/s, then hold it for 3 to 5 s",
     "speed_rampup_then_hold": "reach 6 m/s, then hold it: needs the speed fix in simulation",
     "one_of_nested": "a choice: left in one segment, or right and keep that lane; both are planned",
     "one_of_first_impossible": "a choice whose first alternative is impossible: only planning every path finds a plan",
@@ -166,7 +168,9 @@ def vanilla(name, spec, rule_injection, n, sim_jobs):
 
 def variability(name, sim_jobs):
     source = os.path.join(ROOT, "experiments_src", name)
-    folder = prepare(name, os.path.join(source, "in", "spec.osc"), os.path.join(source, "in", "rule_injection.lp"))
+    # a spec fixed for the journal version (specs_paper/exp_001.osc) replaces the paper's, which is the same file otherwise
+    spec = SPEC_FIXES.get(name, os.path.join(source, "in", "spec.osc"))
+    folder = prepare(name, spec, os.path.join(source, "in", "rule_injection.lp"))
     log = os.path.join(folder, "log.txt")
     # the paper's own sampled instances, so the comparison is instance for instance
     shutil.copytree(os.path.join(source, "out", "partitions"), os.path.join(folder, "partitions"))

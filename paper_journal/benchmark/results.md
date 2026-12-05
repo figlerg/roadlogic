@@ -9,14 +9,14 @@ monitoring/plan_deviation.py.
 
 | experiment | planning s, paper | planning s, now | planned / no plan / timeout, paper | same, now | positive, paper | paper traces, current monitor | positive, paper settings now | positive, defaults now |
 |---|---:|---:|---|---|---|---|---|---|
-| exp_001 | 24 | 20.8 | 10 / 0 / 0 | 10 / 0 / 0 | 10/10 | 0/10 | 0/10 | 0/10 |
+| exp_001 | 24 | 19.7 | 10 / 0 / 0 | 10 / 0 / 0 | 10/10 | 0/10 | 4/10 | 8/10 |
 | exp_002 | 39 | 25.2 | 10 / 0 / 0 | 10 / 0 / 0 | 10/10 | 10/10 | 10/10 | 10/10 |
 | exp_003 | 54 | 33.1 | 10 / 0 / 0 | 10 / 0 / 0 | 10/10 | 10/10 | 10/10 | 10/10 |
 | exp_004 | 2731 | 304.1 | 10 / 0 / 0 | 10 / 0 / 0 | 10/10 | 10/10 | 0/10 | 9/10 (9 deviated) |
 | exp_005 | 95 | 50.9 | 10 / 0 / 0 | 10 / 0 / 0 | 10/10 | 10/10 | 10/10 | 10/10 |
 | exp_006 | 25 | 20.3 | 10 / 0 / 0 | 10 / 0 / 0 | 10/10 | 10/10 | 10/10 | 10/10 |
 | exp_007 | 19 | 27.8 | 10 / 0 / 0 | 10 / 0 / 0 | 10/10 | 10/10 | 0/10 | 7/10 |
-| exp_001_b | 377 | 85.0 | 50 / 0 / 0 | 50 / 0 / 0 | 50/50 | 13/50 | 8/50 | 21/50 (15 deviated) |
+| exp_001_b | 377 | 220.9 | 50 / 0 / 0 | 50 / 0 / 0 | 50/50 | 13/50 | 36/50 | 45/50 (16 deviated) |
 | exp_002_b | 830 | 1000.9 | 50 / 0 / 0 | 50 / 0 / 0 | 35/50 | 35/50 | 33/50 | 37/50 (6 deviated) |
 | exp_003_b | 1954 | 1865.8 | 50 / 0 / 0 | 50 / 0 / 0 | 39/50 | 39/50 | 27/50 | 36/50 (27 deviated) |
 | exp_004_b | 12140 | 12273.1 | 12 / 0 / 38 | 7 / 0 / 43 | 4/12 | 4/12 | 0/7 | 0/7 |
@@ -33,13 +33,13 @@ monitoring/plan_deviation.py.
 | `keep_lane_change_from_rest` | lane 1 for one segment, lane 2 for the next, windows that tile the plan | 22.8 | 10 | 10/10 | 10/10 |
 | `keep_lane_modifier` | the keep_lane() shorthand on car1 during the overtake | 23.1 | 10 | 1/10 | 10/10 |
 | `keep_relational_distance` | a keep on the gap between two cars, through space_gap | 21.2 | 10 | 10/10 | 10/10 |
-| `speed_reach_target` | reach 8 m/s by the end of the segment | 24.5 | 10 | 4/10 | 4/10 |
+| `speed_reach_target` | from rest, reach 8 m/s by the end of a 3 to 6 s segment | 9.8 | 10 | 3/10 | 3/10 |
 | `speed_relative` | ego faster than car1 at the end of a segment | 27.9 | 10 | 8/10 | 10/10 |
-| `speed_rampup_then_hold_timed` | reach 6 m/s within 2 to 4 s, then hold it for 3 to 6 s | 34.3 | 10 | 0/10 | 0/10 |
+| `speed_rampup_then_hold_timed` | reach 6 m/s within 2 to 4 s, then hold it for 3 to 6 s | 58.4 | 10 | 0/10 | 0/10 |
 | `duration_invocation` | durations on two invocations, one starting mid-scenario | 34.7 | 10 | 10/10 | 10/10 |
 | `duration_nested` | durations on a parallel inside a serial, at two levels | 40.6 | 10 | 10/10 | 10/10 (5 deviated) |
-| `keep_speed_modifier` | the keep_speed() shorthand: hold the start speed for 3 to 5 s | 28.8 | 10 | 0/10 | 0/10 |
-| `speed_rampup_then_hold` | reach 6 m/s, then hold it: needs the speed fix in simulation | 30.4 | 10 | 0/10 | 0/10 |
+| `keep_speed_modifier` | the keep_speed() shorthand: reach 5 m/s, then hold it for 3 to 5 s | 22.8 | 10 | 1/10 | 1/10 |
+| `speed_rampup_then_hold` | reach 6 m/s, then hold it: needs the speed fix in simulation | 55.1 | 10 | 1/10 | 1/10 |
 | `one_of_nested` | a choice: left in one segment, or right and keep that lane; both are planned | 23.7 | 10 | 8/10 | 8/10 |
 | `one_of_first_impossible` | a choice whose first alternative is impossible: only planning every path finds a plan | 41.7 | 10 | 8/10 | 8/10 |
 

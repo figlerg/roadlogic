@@ -1,4 +1,8 @@
 # 2 cars behind each other. one moves to other lane, then other moves to other lane
+#
+# Spec fix for the journal version: ego's last phase has a duration. Without it the plan may ask for
+# the lane change back within 1 s at 12 m/s, which no simulated car can drive (Frenetix finds no
+# feasible trajectory and ego never changes lane). The HSCC version is experiments_src/exp_001.
 
 
 scenario follow:
@@ -14,6 +18,6 @@ scenario follow:
                 position([10m..20m], behind:car1, at:start)
                 lane(same_as:car1, at:start)
                 lane(left_of:car1, at:end)
-            c1_1: ego.drive() with:
+            c1_1: ego.drive(duration: [2s..5s]) with:
                 lane(same_as:car1, at:end)
                 position([1m..30m], behind:car1, at:end)
