@@ -64,7 +64,11 @@ def total_seconds(folder, pattern):
     return max(totals, default=0)
 
 
-def draw(folder, split_deviated, time_ymax):
+COLUMN_IN = 395.8225 / 72.27     # TCPS column width in inches
+
+
+def draw(folder, split_deviated, time_ymax, journal=False):
+    """journal: own time axis per figure, the TCPS column width and the journal's outcome names."""
     script = os.path.join(HERE, "vis_success_rates.py")
     logs = os.path.join(folder, "logs")
     figures = [("vanilla_combined", "exp_00[0-9].json", "combined"),
@@ -73,8 +77,9 @@ def draw(folder, split_deviated, time_ymax):
         pdf = os.path.join(folder, f"{name}.pdf")
         pattern_dir = "exp_00?_b" if "_b" in pattern else "exp_00?"
         cmd = [sys.executable, script, "--pattern", os.path.join(logs, pattern), "--mode", mode,
-               "--times-root", os.path.join(folder, "times"), "--out", pdf, "--width", "5.5",
-               "--time-ymax", str(time_ymax[pattern_dir])]
+               "--times-root", os.path.join(folder, "times"), "--out", pdf]
+        cmd += ["--width", f"{COLUMN_IN:.3f}", "--journal-labels"] if journal else \
+            ["--width", "5.5", "--time-ymax", str(time_ymax[pattern_dir])]
         if split_deviated:
             cmd.append("--split-deviated")
         subprocess.run(cmd, check=True, cwd=ROOT, stdout=subprocess.DEVNULL)
@@ -94,6 +99,12 @@ def main():
     for name, config in sources:
         draw(os.path.join(OUT, name), split_deviated=config == "default", time_ymax=time_ymax)
         print("wrote", os.path.join(OUT, name))
+    # the journal's version of the current results: the defaults, on their own axes
+    journal = os.path.join(OUT, "journal")
+    shutil.rmtree(journal, ignore_errors=True)
+    shutil.copytree(os.path.join(OUT, "rerun_defaults"), journal)
+    draw(journal, split_deviated=True, time_ymax=None, journal=True)
+    print("wrote", journal)
 
 
 if __name__ == "__main__":

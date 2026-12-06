@@ -48,8 +48,11 @@ other instances finish: none of HSCC's 4 positive instances finished in time. Pl
 those 4 give 3/4 positive with the current code. The instances that do finish in 100 s have plans where ego
 changes lane through car1 between two whole seconds (6 of 7 collide in Frenetix).
 
-- [ ] TODO Felix: report 0/7 with this explanation (or decide on a longer limit, then rerun the variability
-  experiments)
+Confirmed 2026-12-06 (`overnight_exp004b.sh`, `benchmark/out_exp004b_600s/`): with 600 s per instance all 50
+instances plan (7975 s in total), 27/50 positive with the defaults (1 deviated), 24/50 with the paper's
+settings. HSCC: 12 planned, 4 positive. The final benchmark with 100 s: 8 planned, 1 positive.
+
+- [ ] TODO Felix: report the 100 s numbers (as in HSCC) and the 600 s run next to them
 
 ## 3. Threats to validity
 

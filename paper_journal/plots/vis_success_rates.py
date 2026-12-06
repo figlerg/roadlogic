@@ -4,7 +4,9 @@
 # untouched. New here: --split-deviated. A positive trace in which a car skipped a waypoint it could
 # not satisfy (monitoring/plan_deviation.py) is drawn as its own hatched part of the positive bar.
 # Without the flag the positives are drawn together, as in the HSCC paper. --times-root says where
-# the times.jsonl files are, experiments_src as before by default.
+# the times.jsonl files are, experiments_src as before by default. --journal-labels names the outcomes
+# positive, negative and no plan or timeout instead of Sat, Unsat and Timeout, which clash with UNSAT for
+# inconsistent specifications.
 import os, json, glob
 import click
 import matplotlib.pyplot as plt
@@ -62,6 +64,8 @@ names_default = {
 
 DEVIATED_HATCH = "////"
 TIME_YMAX = None  # set by --time-ymax
+OUTCOME_LABELS = {"sat": "Sat", "unsat": "Unsat", "timeout": "Timeout"}  # --journal-labels changes them
+JOURNAL_LABELS = {"sat": "positive", "unsat": "negative", "timeout": "no plan or timeout"}
 
 
 def plot_success(ax, x, labels, percents, mode, deviated=None):
@@ -95,22 +99,22 @@ def plot_outcome(ax, x, labels, outcome_triplets, mode, deviated=None):
 
     if deviated is None:
         ax.bar(x, pos_vals, 0.7, bottom=bottom,
-               color="#4C72B0", label="Sat")
+               color="#4C72B0", label=OUTCOME_LABELS["sat"])
         bottom += pos_vals
     else:
         followed = [p - d for p, d in zip(pos_vals, deviated)]
-        ax.bar(x, followed, 0.7, bottom=bottom, color="#4C72B0", label="Sat")
+        ax.bar(x, followed, 0.7, bottom=bottom, color="#4C72B0", label=OUTCOME_LABELS["sat"])
         bottom += followed
         ax.bar(x, deviated, 0.7, bottom=bottom, color="white", edgecolor="#4C72B0",
-               hatch=DEVIATED_HATCH, linewidth=0.6, label="Sat, plan not followed")
+               hatch=DEVIATED_HATCH, linewidth=0.6, label=OUTCOME_LABELS["sat"] + ", plan not followed")
         bottom += deviated
 
     ax.bar(x, cost_vals, 0.7, bottom=bottom,
-           color="#DD8452", label="Unsat")
+           color="#DD8452", label=OUTCOME_LABELS["unsat"])
     bottom += cost_vals
 
     ax.bar(x, tout_vals, 0.7, bottom=bottom,
-           color="#888888", label="Timeout")
+           color="#888888", label=OUTCOME_LABELS["timeout"])
 
     ax.set_ylabel("Outcome fractions")
     ax.set_ylim(0, 1.05)
@@ -228,9 +232,12 @@ def _load_names(names_arg):
               help="Top of the time axis in seconds, to draw several figures on the same scale.")
 @click.option("--width", type=float, default=None,
               help="Figure width in inches. Default: from the number of experiments, as in HSCC.")
-def main(pattern, names, out, mode, split_deviated, times_root, width, time_ymax):
+@click.option("--journal-labels", is_flag=True, help="positive, negative, no plan or timeout instead of Sat, Unsat, Timeout.")
+def main(pattern, names, out, mode, split_deviated, times_root, width, time_ymax, journal_labels):
     global TIME_YMAX
     TIME_YMAX = time_ymax
+    if journal_labels:
+        OUTCOME_LABELS.update(JOURNAL_LABELS)
 
     name_map = names_default.copy()
     name_map.update(_load_names(names))
