@@ -1,0 +1,65 @@
+"""The similarity figure (Fig. 7), redone: one row per strategy, one column per scenario, from the matrices
+of similarity_data.py (never computes them). Below each heatmap the mean pairwise similarity (off the diagonal)
+and in brackets the number of plans. Lower and darker is more varied.
+
+    python paper_journal/plots/similarity_fig.py [--out paper_journal/plots/similarity/fig7_similarity.pdf]
+"""
+import argparse
+import os
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt  # noqa: E402
+import numpy as np  # noqa: E402
+from matplotlib import rcParams  # noqa: E402
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+DATA = os.path.join(HERE, "similarity")
+COLUMN_IN = 395.8225 / 72.27
+EXPS = [f"exp_00{i}" for i in range(1, 8)]
+ROWS = [("base", "base"), ("restarts", "restarts"), ("rise", r"rise$_{0.7}$")]
+
+rcParams.update({"text.usetex": True, "font.family": "serif", "font.serif": ["Computer Modern Roman"],
+                 "font.size": 8, "pdf.fonttype": 42, "ps.fonttype": 42})
+
+
+def load(strategy, exp):
+    path = os.path.join(DATA, f"{strategy}_{exp}.txt")
+    return np.atleast_2d(np.loadtxt(path)) if os.path.exists(path) else None
+
+
+def mean_off_diagonal(m):
+    return m[~np.eye(len(m), dtype=bool)].mean()
+
+
+def main(out):
+    fig, axes = plt.subplots(len(ROWS), len(EXPS), figsize=(COLUMN_IN, 2.75))
+    for r, (strategy, label) in enumerate(ROWS):
+        for c, exp in enumerate(EXPS):
+            ax = axes[r, c]
+            ax.set_xticks([])
+            ax.set_yticks([])
+            m = load(strategy, exp)
+            if m is None:
+                ax.text(0.5, 0.5, "n/a", ha="center", va="center", transform=ax.transAxes, fontsize=7)
+            else:
+                im = ax.imshow(m, vmin=0, vmax=1, cmap="hot", interpolation="nearest")
+                ax.set_xlabel(f"{mean_off_diagonal(m):.2f} ({len(m)})", fontsize=6.5, labelpad=1.5)
+            if r == 0:
+                ax.set_title(f"{exp[4:]}", fontsize=8, pad=3)
+            if c == 0:
+                ax.set_ylabel(label, fontsize=8)
+    fig.subplots_adjust(left=0.06, right=0.9, top=0.93, bottom=0.06, wspace=0.12, hspace=0.32)
+    cax = fig.add_axes([0.92, 0.2, 0.015, 0.6])
+    cb = fig.colorbar(im, cax=cax, ticks=[0, 0.5, 1])
+    cb.set_label("IoU similarity", fontsize=7, labelpad=2)
+    cb.ax.tick_params(labelsize=6.5)
+    fig.savefig(out, bbox_inches="tight", pad_inches=0.01)
+    fig.savefig(out[:-4] + ".png", dpi=220, bbox_inches="tight", pad_inches=0.01)
+    print("wrote", out)
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser()
+    p.add_argument("--out", default=os.path.join(DATA, "fig7_similarity.pdf"))
+    main(p.parse_args().out)
