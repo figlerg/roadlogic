@@ -1,0 +1,170 @@
+[
+ {
+  "experiment": "exp_001",
+  "runs": 10,
+  "flipped": 0,
+  "runs_flipped": []
+ },
+ {
+  "experiment": "exp_002",
+  "runs": 10,
+  "flipped": 0,
+  "runs_flipped": []
+ },
+ {
+  "experiment": "exp_003",
+  "runs": 10,
+  "flipped": 0,
+  "runs_flipped": []
+ },
+ {
+  "experiment": "exp_004",
+  "runs": 10,
+  "flipped": 0,
+  "runs_flipped": []
+ },
+ {
+  "experiment": "exp_005",
+  "runs": 10,
+  "flipped": 0,
+  "runs_flipped": []
+ },
+ {
+  "experiment": "exp_006",
+  "runs": 10,
+  "flipped": 0,
+  "runs_flipped": []
+ },
+ {
+  "experiment": "exp_007",
+  "runs": 10,
+  "flipped": 0,
+  "runs_flipped": []
+ },
+ {
+  "experiment": "exp_001_b",
+  "runs": 50,
+  "flipped": 0,
+  "runs_flipped": []
+ },
+ {
+  "experiment": "exp_002_b",
+  "runs": 50,
+  "flipped": 0,
+  "runs_flipped": []
+ },
+ {
+  "experiment": "exp_003_b",
+  "runs": 50,
+  "flipped": 0,
+  "runs_flipped": []
+ },
+ {
+  "experiment": "exp_004_b",
+  "runs": 8,
+  "flipped": 0,
+  "runs_flipped": []
+ },
+ {
+  "experiment": "exp_005_b",
+  "runs": 44,
+  "flipped": 0,
+  "runs_flipped": []
+ },
+ {
+  "experiment": "exp_006_b",
+  "runs": 50,
+  "flipped": 0,
+  "runs_flipped": []
+ },
+ {
+  "experiment": "exp_007_b",
+  "runs": 39,
+  "flipped": 0,
+  "runs_flipped": []
+ },
+ {
+  "experiment": "keep_scenario_scope",
+  "runs": 10,
+  "flipped": 0,
+  "runs_flipped": []
+ },
+ {
+  "experiment": "keep_phase_scope",
+  "runs": 10,
+  "flipped": 0,
+  "runs_flipped": []
+ },
+ {
+  "experiment": "keep_lane_change_from_rest",
+  "runs": 10,
+  "flipped": 0,
+  "runs_flipped": []
+ },
+ {
+  "experiment": "keep_lane_modifier",
+  "runs": 10,
+  "flipped": 0,
+  "runs_flipped": []
+ },
+ {
+  "experiment": "keep_relational_distance",
+  "runs": 10,
+  "flipped": 0,
+  "runs_flipped": []
+ },
+ {
+  "experiment": "speed_reach_target",
+  "runs": 10,
+  "flipped": 0,
+  "runs_flipped": []
+ },
+ {
+  "experiment": "speed_relative",
+  "runs": 10,
+  "flipped": 0,
+  "runs_flipped": []
+ },
+ {
+  "experiment": "speed_rampup_then_hold_timed",
+  "runs": 10,
+  "flipped": 0,
+  "runs_flipped": []
+ },
+ {
+  "experiment": "duration_invocation",
+  "runs": 10,
+  "flipped": 0,
+  "runs_flipped": []
+ },
+ {
+  "experiment": "duration_nested",
+  "runs": 10,
+  "flipped": 0,
+  "runs_flipped": []
+ },
+ {
+  "experiment": "keep_speed_modifier",
+  "runs": 10,
+  "flipped": 0,
+  "runs_flipped": []
+ },
+ {
+  "experiment": "speed_rampup_then_hold",
+  "runs": 10,
+  "flipped": 0,
+  "runs_flipped": []
+ },
+ {
+  "experiment": "one_of_nested",
+  "runs": 10,
+  "flipped": 0,
+  "runs_flipped": []
+ },
+ {
+  "experiment": "one_of_first_impossible",
+  "runs": 10,
+  "flipped": 0,
+  "runs_flipped": []
+ }
+]
