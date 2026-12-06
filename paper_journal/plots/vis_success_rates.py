@@ -6,7 +6,8 @@
 # Without the flag the positives are drawn together, as in the HSCC paper. --times-root says where
 # the times.jsonl files are, experiments_src as before by default. --journal-labels names the outcomes
 # positive, negative and no plan or timeout instead of Sat, Unsat and Timeout, which clash with UNSAT for
-# inconsistent specifications.
+# inconsistent specifications. --split-collided draws positive runs in which two cars' outlines overlapped
+# (monitoring/collisions.py) apart, cross-hatched. --time-log puts the time panel on a log scale.
 import os, json, glob
 import click
 import matplotlib.pyplot as plt
@@ -64,21 +65,27 @@ names_default = {
 
 DEVIATED_HATCH = "////"
 TIME_YMAX = None  # set by --time-ymax
+TIME_LOG = False  # set by --time-log
+COLLIDED_HATCH, COLLIDED_EDGE = "xxxx", "#C44E52"
 OUTCOME_LABELS = {"sat": "Sat", "unsat": "Unsat", "timeout": "Timeout"}  # --journal-labels changes them
 JOURNAL_LABELS = {"sat": "positive", "unsat": "negative", "timeout": "no plan or timeout"}
 
 
-def plot_success(ax, x, labels, percents, mode, deviated=None):
+def plot_success(ax, x, labels, percents, mode, deviated=None, collided=None):
     # deviated: per bar, the percentage of traces that are positive but deviated from the plan, drawn
     # on top of the rest of the positives. None draws all positives together, as in the HSCC paper.
     if deviated is None:
         ax.bar(x, percents, width=0.7, color="tab:blue", alpha=0.9)
     else:
-        followed = [p - d for p, d in zip(percents, deviated)]
+        collided = collided or [0] * len(percents)
+        followed = [p - d - c for p, d, c in zip(percents, deviated, collided)]
         ax.bar(x, followed, width=0.7, color="tab:blue", alpha=0.9, label="positive")
         ax.bar(x, deviated, width=0.7, bottom=followed, color="white", edgecolor="tab:blue",
                hatch=DEVIATED_HATCH, linewidth=0.6, label="positive, plan not followed")
-        ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.02), ncol=2, frameon=True, fontsize=6.5)
+        if any(collided):
+            ax.bar(x, collided, width=0.7, bottom=[f + d for f, d in zip(followed, deviated)], color="white",
+                   edgecolor=COLLIDED_EDGE, hatch=COLLIDED_HATCH, linewidth=0.6, label="positive, collision")
+        ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.02), ncol=3, frameon=True, fontsize=6.5)
     ax.set_ylabel(r"\% positive traces")
     ax.set_ylim(0, 105)
     ax.grid(axis="y", linestyle="--", alpha=0.3)
@@ -88,7 +95,7 @@ def plot_success(ax, x, labels, percents, mode, deviated=None):
         ax.set_xticklabels(labels, rotation=35, ha="right", fontsize=6.5)
 
 
-def plot_outcome(ax, x, labels, outcome_triplets, mode, deviated=None):
+def plot_outcome(ax, x, labels, outcome_triplets, mode, deviated=None, collided=None):
     # deviated: per bar, the fraction of runs that are positive but deviated from the plan, split off
     # the Sat part. None keeps Sat whole, as in the HSCC paper.
     pos_vals  = [t[0] for t in outcome_triplets]
@@ -102,12 +109,17 @@ def plot_outcome(ax, x, labels, outcome_triplets, mode, deviated=None):
                color="#4C72B0", label=OUTCOME_LABELS["sat"])
         bottom += pos_vals
     else:
-        followed = [p - d for p, d in zip(pos_vals, deviated)]
+        collided = collided or [0] * len(pos_vals)
+        followed = [p - d - c for p, d, c in zip(pos_vals, deviated, collided)]
         ax.bar(x, followed, 0.7, bottom=bottom, color="#4C72B0", label=OUTCOME_LABELS["sat"])
         bottom += followed
         ax.bar(x, deviated, 0.7, bottom=bottom, color="white", edgecolor="#4C72B0",
                hatch=DEVIATED_HATCH, linewidth=0.6, label=OUTCOME_LABELS["sat"] + ", plan not followed")
         bottom += deviated
+        if any(collided):
+            ax.bar(x, collided, 0.7, bottom=bottom, color="white", edgecolor=COLLIDED_EDGE,
+                   hatch=COLLIDED_HATCH, linewidth=0.6, label=OUTCOME_LABELS["sat"] + ", collision")
+            bottom += collided
 
     ax.bar(x, cost_vals, 0.7, bottom=bottom,
            color="#DD8452", label=OUTCOME_LABELS["unsat"])
@@ -125,8 +137,9 @@ def plot_outcome(ax, x, labels, outcome_triplets, mode, deviated=None):
                   bbox_to_anchor=(0.5, 1.25),
                   ncol=3, frameon=True, fontsize=6.5)
     else:
-        # four entries do not fit in one row at column width
-        ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.02), ncol=2, frameon=True, fontsize=6.5)
+        # four or five entries do not fit in one row at column width
+        ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.02), ncol=3 if any(collided or []) else 2,
+                  frameon=True, fontsize=6.5)
 
     if mode == "outcome":
         ax.set_xticks(x)
@@ -155,7 +168,11 @@ def plot_timing(ax, x, labels, df, mode, fig):
 
     total_times = df.sum(axis=1).astype(int)
     max_total = max(total_times) if len(total_times) else 0
-    ax.set_ylim(0, (TIME_YMAX or max_total) * 1.35)
+    if TIME_LOG:
+        ax.set_yscale("log")
+        ax.set_ylim(max(10, min(total_times) / 3), (TIME_YMAX or max_total) * 4)
+    else:
+        ax.set_ylim(0, (TIME_YMAX or max_total) * 1.35)
 
     for i, t in enumerate(total_times):
         hrs, rem = divmod(t, 3600)
@@ -165,7 +182,7 @@ def plot_timing(ax, x, labels, df, mode, fig):
             else f"{mins}m{secs:02d}s" if mins
             else f"{secs}s"
         )
-        ax.text(i, t + max_total * 0.02, label_time,
+        ax.text(i, t * 1.15 if TIME_LOG else t + max_total * 0.02, label_time,
                 ha="center", va="bottom", fontsize=6.5, color="#333")
 
     ax.set_ylabel("Time (s)")
@@ -232,10 +249,13 @@ def _load_names(names_arg):
               help="Top of the time axis in seconds, to draw several figures on the same scale.")
 @click.option("--width", type=float, default=None,
               help="Figure width in inches. Default: from the number of experiments, as in HSCC.")
+@click.option("--split-collided", is_flag=True, help="Draw positive runs with a collision apart, cross-hatched.")
+@click.option("--time-log", is_flag=True, help="Log scale for the time panel.")
 @click.option("--journal-labels", is_flag=True, help="positive, negative, no plan or timeout instead of Sat, Unsat, Timeout.")
-def main(pattern, names, out, mode, split_deviated, times_root, width, time_ymax, journal_labels):
-    global TIME_YMAX
-    TIME_YMAX = time_ymax
+def main(pattern, names, out, mode, split_deviated, times_root, width, time_ymax, journal_labels, split_collided,
+         time_log):
+    global TIME_YMAX, TIME_LOG
+    TIME_YMAX, TIME_LOG = time_ymax, time_log
     if journal_labels:
         OUTCOME_LABELS.update(JOURNAL_LABELS)
 
@@ -250,6 +270,7 @@ def main(pattern, names, out, mode, split_deviated, times_root, width, time_ymax
     order_bases = []
     outcome_triplets = []
     deviated_percents, deviated_fractions = [], []
+    collided_percents, collided_fractions = [], []
 
     for p in files:
         base = os.path.splitext(os.path.basename(p))[0]
@@ -263,6 +284,11 @@ def main(pattern, names, out, mode, split_deviated, times_root, width, time_ymax
         succ = data.get("successful_runs", 0)
         tout = data.get("num_timeout", 0)
         dev = data.get("num_positive_deviated", 0)
+        col = len(data.get("positive collided traces", [])) if split_collided else 0
+        if split_collided:   # a run that deviated and collided counts as collided
+            dev = len(set(data.get("positive deviated traces", [])) - set(data.get("positive collided traces", [])))
+        collided_percents.append(col / tot * 100 if tot else 0)
+        collided_fractions.append(col / tot if tot else 0)
         deviated_percents.append(dev / tot * 100 if tot else 0)
         deviated_fractions.append(dev / tot if tot else 0)
 
@@ -339,10 +365,12 @@ def main(pattern, names, out, mode, split_deviated, times_root, width, time_ymax
         ax1 = None
 
     if mode in ("combined", "success"):
-        plot_success(ax1, x, labels, percents, mode, deviated_percents if split_deviated else None)
+        plot_success(ax1, x, labels, percents, mode, deviated_percents if split_deviated else None,
+                     collided_percents if split_collided else None)
 
     if mode in ("outcome", "combined_outcome"):
-        plot_outcome(ax1, x, labels, outcome_triplets, mode, deviated_fractions if split_deviated else None)
+        plot_outcome(ax1, x, labels, outcome_triplets, mode, deviated_fractions if split_deviated else None,
+                     collided_fractions if split_collided else None)
 
     if mode in ("combined", "timing", "combined_outcome"):
         plot_timing(ax2, x, labels, df, mode, fig)

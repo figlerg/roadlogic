@@ -68,17 +68,20 @@ COLUMN_IN = 395.8225 / 72.27     # TCPS column width in inches
 
 
 def draw(folder, split_deviated, time_ymax, journal=False):
-    """journal: own time axis per figure, the TCPS column width and the journal's outcome names."""
+    """journal: own time axis per figure, the TCPS column width, the journal's outcome names, collisions
+    hatched, and the variability figure a second time with a log time axis."""
     script = os.path.join(HERE, "vis_success_rates.py")
     logs = os.path.join(folder, "logs")
-    figures = [("vanilla_combined", "exp_00[0-9].json", "combined"),
-               ("fig8_variability_combined_outcome", "exp_*_b.json", "combined_outcome")]
-    for name, pattern, mode in figures:
+    figures = [("vanilla_combined", "exp_00[0-9].json", "combined", []),
+               ("fig8_variability_combined_outcome", "exp_*_b.json", "combined_outcome", [])]
+    if journal:
+        figures.append(("fig8_variability_combined_outcome_log", "exp_*_b.json", "combined_outcome", ["--time-log"]))
+    for name, pattern, mode, extra in figures:
         pdf = os.path.join(folder, f"{name}.pdf")
         pattern_dir = "exp_00?_b" if "_b" in pattern else "exp_00?"
         cmd = [sys.executable, script, "--pattern", os.path.join(logs, pattern), "--mode", mode,
                "--times-root", os.path.join(folder, "times"), "--out", pdf]
-        cmd += ["--width", f"{COLUMN_IN:.3f}", "--journal-labels"] if journal else \
+        cmd += ["--width", f"{COLUMN_IN:.3f}", "--journal-labels", "--split-collided"] + extra if journal else \
             ["--width", "5.5", "--time-ymax", str(time_ymax[pattern_dir])]
         if split_deviated:
             cmd.append("--split-deviated")

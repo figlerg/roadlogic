@@ -2,9 +2,23 @@ import os
 import csv
 import json
 import click
+import glob
 import math
 
+from monitoring.collisions import collisions, trace_from_executed
 from monitoring.plan_deviation import missed_waypoints
+
+
+def run_collisions(gen_folder):
+    """Pairs of cars whose outlines overlap in a run, {"a/b": first time [s]}, from its executed scenario.
+    The monitor checks the specification, not safety, so this is reported next to the verdict."""
+    found = {}
+    for xml in sorted(glob.glob(os.path.join(gen_folder, "simulation_*", "executed_scenario.xml"))):
+        try:
+            found.update(collisions(trace_from_executed(xml)))
+        except Exception as e:      # a broken trace must not stop the summary
+            print(f"collision check failed for {xml}: {e!r}")
+    return found
 
 
 @click.command()
@@ -62,7 +76,8 @@ def aggregate_monitoring_results(parent_folder: str, blueprint_folder: str | Non
                 print(f"Missing monitoring_results.csv in {os.path.abspath(gen_folder)}")
 
         missed = missed_waypoints(gen_folder) if has_folder else []
-        runs[name] = {"cost": cost, "has_folder": has_folder, "has_csv": has_csv, "missed": missed}
+        crashed = run_collisions(gen_folder) if has_folder else {}
+        runs[name] = {"cost": cost, "has_folder": has_folder, "has_csv": has_csv, "missed": missed, "collisions": crashed}
 
     num_runs = len(expected)
     successful_costs = [r["cost"] for r in runs.values() if r["cost"] is not None]
@@ -86,6 +101,10 @@ def aggregate_monitoring_results(parent_folder: str, blueprint_folder: str | Non
     )
     # positive, but a car skipped a waypoint it could not satisfy, see monitoring/plan_deviation.py
     deviated_traces = [name for name in positive_traces if runs[name]["missed"]]
+    # positive, but two cars' outlines overlapped (monitoring/collisions.py). The verdict stays positive.
+    collided_traces = [name for name in positive_traces if runs[name]["collisions"]]
+    for name in collided_traces:
+        print(f"WARNING: positive run {name} has a collision: {runs[name]['collisions']}")
     no_monitoring_results = sorted(
         name for name, r in runs.items()
         if r["cost"] is None
@@ -109,6 +128,9 @@ def aggregate_monitoring_results(parent_folder: str, blueprint_folder: str | Non
         "positive deviated traces": deviated_traces,
         "missed waypoints": {name: [f"{m['car']} waypoint {m['waypoint']}: {m['reason']}" for m in r["missed"]]
                              for name, r in runs.items() if r["missed"]},
+        "num_positive_collided": len(collided_traces),
+        "positive collided traces": collided_traces,
+        "collisions": {name: r["collisions"] for name, r in runs.items() if r["collisions"]},
         "costs": {name: r["cost"] for name, r in runs.items()},
     }
 
