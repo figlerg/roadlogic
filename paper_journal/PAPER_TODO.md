@@ -3,23 +3,15 @@
 What is still open before writing, and what to say. [CHANGES.md](benchmark/CHANGES.md) has every change
 since HSCC with its effect.
 
-## 1. Collisions: keep the verdicts, warn and show them
+## 1. Collisions: keep the verdicts, warn and show them (done 2026-12-06)
 
 The monitor ignores collisions, so a run in which cars overlap can be positive. We keep it that way, but
-make it visible.
+make it visible. Every simulated run, Frenetix included, is checked when its summary is written
+(`monitoring/collisions.py`, car outlines 4.9 x 1.9 m overlapping at a 0.1 s step). Positive runs with a
+collision print a warning, are listed in `summary_log.json` and get a red cross hatch in the figures.
+All summaries were re-aggregated, no verdict changed. Counts per experiment are in the paper tables
+(`plots/tables/paper_tables.md`, "Frenetix collisions" and "BeamNG collisions").
 
-State now: only the BeamNG and CARLA runs are checked (car outlines 4.9 x 1.9 m overlapping at a 0.1 s
-step, `beamng/execute.py:collisions`). They are counted on the console, not in any plot. The Frenetix
-runs, which the paper's figures use, are not checked at all.
-
-Proposal (needs your ok, touches 3 files):
-- run the same check on every simulated trace, Frenetix included, when the summary is written
-  (`monitoring/aggregate_monitoring_results.py`), and list the runs with a collision in `summary_log.json`
-- print a warning per run with a collision
-- draw them in `vis_success_rates.py` like the deviated runs: a positive run with a collision gets its own
-  hatch
-
-- [ ] TODO Felix: ok the proposal
 - [ ] TODO Felix: one sentence in the paper: "the monitor checks the specification, not safety. Runs in
   which cars overlap are marked in the figures"
 
@@ -97,6 +89,15 @@ slow timing. Merge the branch after the paper.
   exists takes longer (exp_007_b, exp_005_b)
 - [ ] TODO Felix: threat to validity: with 10 sampled plans the success rates depend noticeably on which
   plans are drawn (the numbers above)
+
+## 4b. Code review (2026-12-06)
+
+`CODE_REVIEW.md` lists the logic that changed since HSCC, by priority, and nine suspicious findings.
+S1 (`<` in the monitor accepts equal values) changes no verdict in any saved run
+(`benchmark/strict_check.py`). S2 (`!=` crashes the monitor) and S3 (a keep in a composition's `with:`
+block is dropped silently) do not affect any current spec but should be fixed or rejected with an error.
+
+- [ ] TODO Felix: go through priority 1 of CODE_REVIEW.md, decide on S1 to S3
 
 ## 5. After 1 to 4
 
