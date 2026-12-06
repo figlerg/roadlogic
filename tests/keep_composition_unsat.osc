@@ -1,0 +1,19 @@
+# Negative twin of keep_composition_scope.osc: car1 starts in lane 2, inside the window of the
+# composition's keep(car1.lane == 1). Expected: no plan. (The step where the composition's last member
+# ends belongs to the next phase, so a lane change there is allowed, as for an invocation keep. The
+# duration rules out zero-length members, whose window would be empty and hold trivially.)
+
+scenario composition_keep_unsat:
+    car1: car
+
+    do serial:
+        first: serial(duration: [2s..5s]):
+            A0: car1.drive() with:
+                lane(2, at:start)
+                position(20m, at:start)
+            A1: car1.drive()
+        with:
+            keep(car1.lane == 1)
+
+        B: car1.drive() with:
+            lane(1, at:end)

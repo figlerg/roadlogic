@@ -794,6 +794,18 @@ if __name__ == '__main__':
     # print(test == test2)
 
 
+def scope_labels(scope):
+    """The invocation labels whose phases make up a keep's window, as a set. Not for a scenario keep."""
+    return {scope} if isinstance(scope, str) else set(scope)
+
+
+def scope_name(scope):
+    """A keep's window for messages: 'scenario', an invocation label, or a composition's labels."""
+    if scope is None:
+        return 'scenario'
+    return scope if isinstance(scope, str) else '+'.join(sorted(scope))
+
+
 class Invariant:
     """A `keep` constraint: it must hold at every step inside its window.
 
@@ -813,10 +825,11 @@ class Invariant:
         What must hold. Absolute or relative.
     strength : str
         'hard' or 'default'. Only 'hard' is supported. An unqualified keep is hard per 7.3.11.3.
-    scope : object
-        None means the whole scenario. Anything else identifies the behavior invocation whose
-        lifetime bounds the window. Phase scoping is not implemented, see DECIDE 3 in the spec,
-        so this is currently recorded but not acted on.
+    scope : None, str or frozenset of str
+        None means the whole scenario. A label is the behavior invocation whose lifetime bounds
+        the window. A set of labels is a composition (serial, parallel, one_of) with the keep in its
+        with block: the window runs from the start of its first member to the end of its last.
+        Read it through scope_labels().
     """
 
     def __init__(self, constraint: 'BaseConstraint', strength: str = 'hard', scope=None):
@@ -929,13 +942,13 @@ class Invariant:
         """
         if self.scope is not None:
             raise NotImplementedError(
-                f"{self} is scoped to the invocation {self.scope}. Such keeps are encoded through "
+                f"{self} is scoped to {scope_name(self.scope)}. Such keeps are encoded through "
                 "the goal rule by Planner._invocation_keep_rules, not as standalone constraints."
             )
         return [f":- {body}." for body in self.asp_violation_bodies()]
 
     def __str__(self):
-        where = 'scenario' if self.scope is None else str(self.scope)
+        where = scope_name(self.scope)
         qualifier = '' if self.strength == 'hard' else f'{self.strength} '
         return f"keep[{where}]({qualifier}{self.constraint})"
 
@@ -1007,13 +1020,13 @@ class StabilityInvariant(Invariant):
         """Forbid the quantity changing between consecutive steps, for a scenario-wide keep."""
         if self.scope is not None:
             raise NotImplementedError(
-                f"{self} is scoped to the invocation {self.scope}. Such keeps are encoded through "
+                f"{self} is scoped to {scope_name(self.scope)}. Such keeps are encoded through "
                 "the goal rule by Planner._invocation_keep_rules, not as standalone constraints."
             )
         return [f":- {body}." for body in self.asp_violation_bodies()]
 
     def __str__(self):
-        where = 'scenario' if self.scope is None else str(self.scope)
+        where = scope_name(self.scope)
         param = self.parameter or '<free>'
         return f"keep[{where}]({self._actor}.{self._modifier} == {param}, constant)"
 

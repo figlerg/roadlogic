@@ -130,6 +130,16 @@ CASES: List[Case] = [
         invariant=in_keep_windows(gap_between("ego", "car1", 5, 100)),
     ),
     Case(
+        "keep_composition_scope.osc",
+        "keep in a composition's with block holds for all its members, not after",
+        invariant=all_of(lane_not_constant("car1"), in_keep_windows(lane_equals("car1", 1))),
+    ),
+    Case(
+        "keep_composition_unsat.osc",
+        "a lane change inside the window of a composition keep has no plan",
+        sat=False,
+    ),
+    Case(
         "keep_inconsistent_direct.osc",
         "contradicting lane keeps on one actor, 7.6.2.3 case 1",
         sat=False,

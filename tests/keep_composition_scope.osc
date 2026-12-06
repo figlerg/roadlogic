@@ -1,0 +1,19 @@
+# A keep in the with block of a composition holds for the lifetime of that composition, from the start
+# of its first member to the end of its last (7.3.11.2). Here the inner serial "first" keeps car1 in
+# lane 1 for both of its drives, and only the drive after it may change lane.
+# Expected: car1 is in lane 1 during A0 and A1 and ends in lane 2.
+
+scenario composition_keep:
+    car1: car
+
+    do serial:
+        first: serial:
+            A0: car1.drive() with:
+                lane(1, at:start)
+                position(20m, at:start)
+            A1: car1.drive()
+        with:
+            keep(car1.lane == 1)
+
+        B: car1.drive() with:
+            lane(2, at:end)

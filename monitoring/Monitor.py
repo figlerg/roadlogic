@@ -4,7 +4,7 @@ from planning.parse.generated.openscenario2Lexer import openscenario2Lexer
 from planning.parse.generated.openscenario2Parser import openscenario2Parser
 from antlr4 import FileStream, CommonTokenStream
 from planning.intermediate_structure.TranslationGraph import TranslationGraph
-from planning.intermediate_structure.Constraint import RelativeConstraint, AbsoluteConstraint, Modifier, Relation, BaseConstraint, Invariant, StabilityInvariant
+from planning.intermediate_structure.Constraint import RelativeConstraint, AbsoluteConstraint, Modifier, Relation, BaseConstraint, Invariant, StabilityInvariant, scope_labels
 from planning.intermediate_structure.TranslationGraph import flatten_node
 from planning.intermediate_structure.TranslationGraph import TranslationGraph
 from planning.misc.errors import HardSyntaxErrorStrategy
@@ -53,11 +53,21 @@ def tolerant_equal(lhs, rhs, tolerance):
     return AndNode(LEQNode(MinusNode(lhs, rhs), tol), LEQNode(MinusNode(rhs, lhs), tol))
 
 
-class TolerantBooleanEvaluator(BooleanEvaluator):
-    """Boolean verdicts, but a comparison of continuous values may miss by COMPARISON_EPSILON.
+def unequal(lhs, rhs, modifier):
+    """lhs != rhs, the exact negation of what == means for this quantity: more than the tolerance apart for
+    positions and speeds, different for lanes. The evaluators cannot evaluate a NotNode, so no negation."""
+    if modifier in CONTINUOUS and EQUALITY_TOLERANCE > 0:
+        tol = ConstantNode(EQUALITY_TOLERANCE)
+        return OrNode(GreaterNode(MinusNode(lhs, rhs), tol), GreaterNode(MinusNode(rhs, lhs), tol))
+    return NEQNode(lhs, rhs)
 
-    Lanes are integers and are unaffected. Positions and speeds are floats coming out of a motion
-    planner, so an exact comparison is meaningless for them.
+
+class TolerantBooleanEvaluator(BooleanEvaluator):
+    """Boolean verdicts, but <=, >=, == and != on continuous values may miss by COMPARISON_EPSILON.
+
+    Positions and speeds are floats coming out of a motion planner, so an exact comparison is meaningless
+    for them. < and > stay strict: with the slack, two cars in one lane satisfied lane(left_of: ...)
+    (CODE_REVIEW.md, S1). Lanes are integers, so the slack never changes a lane comparison otherwise.
     """
 
     def __init__(self, epsilon=COMPARISON_EPSILON):
@@ -68,13 +78,13 @@ class TolerantBooleanEvaluator(BooleanEvaluator):
         return False if val1 >= val2 - self.epsilon else True
 
     def d_greater(self, val1, val2):
-        return False if val1 > val2 - self.epsilon else True
+        return False if val1 > val2 else True
 
     def d_leq(self, val1, val2):
         return False if val1 <= val2 + self.epsilon else True
 
     def d_less(self, val1, val2):
-        return False if val1 < val2 + self.epsilon else True
+        return False if val1 < val2 else True
 
     def d_eq(self, val1, val2):
         return False if abs(val1 - val2) <= self.epsilon else True
@@ -141,13 +151,14 @@ def invariant_variables(inv: Invariant):
 def covered_locations(inv: Invariant, nodes):
     """The locations whose time is inside this keep's window.
 
-    None as the scope means the whole scenario. Otherwise the keep belongs to one invocation, and
-    after parallel composition a node is a tuple of component states, so a location belongs to the
-    invocation when its id carries that label.
+    None as the scope means the whole scenario. Otherwise the keep belongs to one invocation or to a
+    composition (a set of invocation labels), and after parallel composition a node is a tuple of
+    component states, so a location belongs to the window when its id carries one of the labels.
     """
     if inv.scope is None:
         return set(nodes)
-    return {node for node in nodes if inv.scope in flatten_node(node)}
+    labels = scope_labels(inv.scope)
+    return {node for node in nodes if labels & flatten_node(node)}
 
 
 # The time of the current step, in seconds, written into every valuation. A duration bound
@@ -929,7 +940,7 @@ def convert_relative_constraint(con:RelativeConstraint) -> Node:
             out = GreaterNode(lhs,rhs)
 
         case '!=':
-            out = NotNode(EqualNode(lhs,rhs))
+            out = unequal(lhs, rhs, con.modifier)
 
     return out
 
@@ -969,7 +980,7 @@ def convert_absolute_constraint(con: AbsoluteConstraint) -> Node:
         case '>':
             out = GreaterNode(lhs, rhs)
         case '!=':
-            out = NotNode(EqualNode(lhs, rhs))
+            out = unequal(lhs, rhs, con.modifier)
         case _:
             raise NotImplementedError(
                 f"Unexpected relation in AbsoluteConstraint: {con.relation}"

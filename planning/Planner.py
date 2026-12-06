@@ -12,7 +12,7 @@ from typing import List,Union, Sequence
 from planning.asp.MyModel import MyModel
 from planning.asp.generate_plans import NoModelException, plan_generator, visualize_plans
 from planning.intermediate_structure.TranslationGraph import TranslationGraph
-from planning.intermediate_structure.Constraint import RelativeConstraint, AbsoluteConstraint, Modifier
+from planning.intermediate_structure.Constraint import RelativeConstraint, AbsoluteConstraint, Modifier, scope_labels, scope_name
 from planning.intermediate_structure.TranslationGraph import flatten_node
 from planning.parse.TranslationGraphVisitor import TranslationGraphVisitor
 from planning.parse.generated.openscenario2Lexer import openscenario2Lexer
@@ -358,7 +358,7 @@ class Planner:
         """
         # a keep inside an alternative of a one_of that this path does not take does not apply
         keeps = sorted((inv for inv in G.invariants
-                        if inv.scope is not None and self._on_path({inv.scope}, aut_path)), key=str)
+                        if inv.scope is not None and self._on_path(scope_labels(inv.scope), aut_path)), key=str)
         if not keeps:
             return [], ""
 
@@ -366,8 +366,8 @@ class Planner:
         rules = ["\n% KEEPS INSIDE A BEHAVIOR INVOCATION:\n"]
         literals = []
         for i, inv in enumerate(keeps, 1):
-            phases = self._phase_indices({inv.scope}, aut_path,
-                                         f"The invocation '{inv.scope}' of {inv}")
+            phases = self._phase_indices(scope_labels(inv.scope), aut_path,
+                                         f"The window '{scope_name(inv.scope)}' of {inv}")
             first, last = phases[0], phases[-1]
             start = "0" if first == 1 else f"T{first - 1}"
             # The windows tile the plan: phase k covers T(k-1) up to but excluding Tk, and only the

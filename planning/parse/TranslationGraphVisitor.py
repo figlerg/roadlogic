@@ -618,8 +618,29 @@ class TranslationGraphVisitor(openscenario2Visitor):
         if duration is not None:
             node.durations = list(node.durations) + [duration]
 
+        # serial: ... with: keep(...) holds for the lifetime of the composition, from the start of its
+        # first member to the end of its last. It used to be dropped without a word.
+        bwd_ctx = ctx.behavior_with_declaration()
+        if bwd_ctx is not None:
+            node.invariants = list(node.invariants) + self._composition_keeps(bwd_ctx, members, source)
+
         # node.draw()
         return node
+
+    def _composition_keeps(self, bwd_ctx, members, source):
+        """The keeps of a composition's with block, scoped to all its member invocations. A modifier
+        there has no actor of its own to apply to, so it is rejected instead of ignored."""
+        precondition, postcondition, invariants = self.visit(bwd_ctx)
+        if precondition or postcondition:
+            raise NotImplementedError(
+                f"The with block of '{source}' has a modifier. Only keep(...) is supported there, put "
+                "modifiers on the invocations.")
+        for invariant in invariants:
+            if "self" in invariant.actors:
+                raise NotImplementedError(
+                    f"{invariant} in the with block of '{source}' needs an actor, write keep(actor.lane == ...).")
+            invariant.scope = frozenset(members)
+        return sorted(invariants, key=str)
 
     def visitComposition_operator(self, ctx: openscenario2Parser.Composition_operatorContext):
         return ctx.getText()
