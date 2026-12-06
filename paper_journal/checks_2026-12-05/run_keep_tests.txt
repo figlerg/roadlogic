@@ -1,0 +1,219 @@
+Running 18 cases, artifacts in /tmp/keep_tests_ozzgrb9o
+
+Initial setup saved to temporary file /tmp/keep_tests_ozzgrb9o/keep/instance.lp!
+Solving... t = 0
+Solving... t = 1
+Solving... t = 2
+Solving... t = 3
+Solving... t = 4
+Solving... t = 5
+Solving... t = 6
+Solving... t = 7
+Solving... t = 8
+Solving... t = 9
+[   PASS] keep.osc
+          behavior-scoped keep, hardcoded lane
+          3 plans, all satisfy car1.lane == 2 at every step, inside the keep windows
+
+Initial setup saved to temporary file /tmp/keep_tests_ozzgrb9o/keep_scenario_scope/instance.lp!
+Solving... t = 0
+Solving... t = 1
+Solving... t = 2
+Solving... t = 3
+Solving... t = 4
+Solving... t = 5
+Solving... t = 6
+Solving... t = 7
+Solving... t = 8
+Solving... t = 9
+[   PASS] keep_scenario_scope.osc
+          scenario-member keep holds for the whole scenario
+          3 plans, all satisfy car1.lane == 2 at every step
+
+Initial setup saved to temporary file /tmp/keep_tests_ozzgrb9o/keep_hard_qualifier/instance.lp!
+Solving... t = 0
+Solving... t = 1
+Solving... t = 2
+Solving... t = 3
+[   PASS] keep_hard_qualifier.osc
+          explicit hard qualifier behaves like the unqualified default
+          3 plans, all satisfy car1.lane == 2 at every step
+
+Initial setup saved to temporary file /tmp/keep_tests_ozzgrb9o/keep_phase_scope/paths/path_1/instance.lp!
+Solving... t = 0
+Solving... t = 1
+Solving... t = 2
+Solving... t = 3
+Solving... t = 4
+Initial setup saved to temporary file /tmp/keep_tests_ozzgrb9o/keep_phase_scope/paths/path_2/instance.lp!
+Solving... t = 0
+Solving... t = 1
+Solving... t = 2
+Solving... t = 3
+Solving... t = 4
+Initial setup saved to temporary file /tmp/keep_tests_ozzgrb9o/keep_phase_scope/paths/path_3/instance.lp!
+Solving... t = 0
+Solving... t = 1
+Solving... t = 2
+Solving... t = 3
+Solving... t = 4
+[   PASS] keep_phase_scope.osc
+          keep on one phase of a serial only
+          3 plans, all satisfy car1.lane varies outside the constrained phase and car1.lane == 2 at every step, inside the keep windows
+
+Initial setup saved to temporary file /tmp/keep_tests_ozzgrb9o/keep_adjacent_phases/instance.lp!
+Solving... t = 0
+Solving... t = 1
+Solving... t = 2
+[   PASS] keep_adjacent_phases.osc
+          different lane keeps on consecutive phases, the windows must not share a step
+          3 plans, all satisfy car1.lane == 1 at every step, inside the window of keep 1 and car1.lane == 2 at every step, inside the window of keep 2
+
+Initial setup saved to temporary file /tmp/keep_tests_ozzgrb9o/keep_lane_change_from_rest/instance.lp!
+Solving... t = 0
+Solving... t = 1
+Solving... t = 2
+Solving... t = 3
+[   PASS] keep_lane_change_from_rest.osc
+          the same two keeps without a start speed, so a simulated car can follow the plan
+          3 plans, all satisfy car1.lane == 1 at every step, inside the window of keep 1 and car1.lane == 2 at every step, inside the window of keep 2
+
+Initial setup saved to temporary file /tmp/keep_tests_ozzgrb9o/keep_lane_free/instance.lp!
+Solving... t = 0
+Solving... t = 1
+Solving... t = 2
+Solving... t = 3
+[   PASS] keep_lane_free.osc
+          constant lane via a free parameter, the desugared keep_lane
+          3 plans, all satisfy car1.lane is constant, value free
+
+Initial setup saved to temporary file /tmp/keep_tests_ozzgrb9o/keep_lane_modifier/instance.lp!
+Solving... t = 0
+Solving... t = 1
+Solving... t = 2
+Solving... t = 3
+[   PASS] keep_lane_modifier.osc
+          keep_lane() surface form, must match keep_lane_free.osc
+          3 plans, all satisfy car1.lane is constant, value free
+
+Initial setup saved to temporary file /tmp/keep_tests_ozzgrb9o/keep_speed_modifier/instance.lp!
+Solving... t = 0
+Solving... t = 1
+Solving... t = 2
+Solving... t = 3
+Solving... t = 4
+[   PASS] keep_speed_modifier.osc
+          keep_speed() on the first phase only, the speed changes afterwards
+          3 plans, all satisfy car1.speed == 5 at t=0 and car1.speed is constant, value free, inside the keep windows
+
+[   PASS] keep_lane_args.osc
+          keep_lane() takes no arguments, a lane value in it is rejected
+          rejected with ValueError as expected: keep_lane() takes no arguments, got {0: 2}. To fix a value, write for example lane(2) or keep(car1.lane == 2) instead.
+
+Initial setup saved to temporary file /tmp/keep_tests_ozzgrb9o/keep_speed_range/instance.lp!
+Solving... t = 0
+Solving... t = 1
+Solving... t = 2
+Solving... t = 3
+Solving... t = 4
+[   PASS] keep_speed_range.osc
+          range invariant on a physical quantity
+          3 plans, all satisfy car1.speed in [5, 10] at every step
+
+Initial setup saved to temporary file /tmp/keep_tests_ozzgrb9o/keep_speed_comparison/instance.lp!
+Solving... t = 0
+Solving... t = 1
+Solving... t = 2
+Solving... t = 3
+Solving... t = 4
+[   PASS] keep_speed_comparison.osc
+          single-sided comparison on a physical quantity
+          3 plans, all satisfy car1.speed > 3 at every step
+
+Initial setup saved to temporary file /tmp/keep_tests_ozzgrb9o/keep_relational_distance/instance.lp!
+Solving... t = 0
+Solving... t = 1
+Solving... t = 2
+Solving... t = 3
+[   PASS] keep_relational_distance.osc
+          relational invariant via the domain model's space_gap method
+          3 plans, all satisfy car1 - ego gap in [5, 100] at every step
+
+Initial setup saved to temporary file /tmp/keep_tests_ozzgrb9o/keep_relational_modifier/instance.lp!
+Solving... t = 0
+Solving... t = 1
+Solving... t = 2
+Solving... t = 3
+[   PASS] keep_relational_modifier.osc
+          same invariant via an at-less position modifier, inside its invocation
+          3 plans, all satisfy car1 - ego gap in [5, 100] at every step, inside the keep windows
+
+Initial setup saved to temporary file /tmp/keep_tests_ozzgrb9o/keep_inconsistent_direct/instance.lp!
+Solving... t = 0
+Solving... t = 1
+Solving... t = 2
+Solving... t = 3
+Solving... t = 4
+Solving... t = 5
+Solving... t = 6
+Solving... t = 7
+Solving... t = 8
+Solving... t = 9
+Solving... t = 10
+Solving... t = 11
+[   PASS] keep_inconsistent_direct.osc
+          contradicting lane keeps on one actor, 7.6.2.3 case 1
+          no model up to horizon 12, correctly rejected as inconsistent
+
+Initial setup saved to temporary file /tmp/keep_tests_ozzgrb9o/keep_inconsistent_speed/instance.lp!
+Solving... t = 0
+Solving... t = 1
+Solving... t = 2
+Solving... t = 3
+Solving... t = 4
+Solving... t = 5
+Solving... t = 6
+Solving... t = 7
+Solving... t = 8
+Solving... t = 9
+Solving... t = 10
+Solving... t = 11
+[   PASS] keep_inconsistent_speed.osc
+          the standard's 7.6.2.3 example, written in mps since kph is not accepted
+          no model up to horizon 12, correctly rejected as inconsistent
+
+Initial setup saved to temporary file /tmp/keep_tests_ozzgrb9o/keep_inconsistent_parallel/instance.lp!
+Solving... t = 0
+Solving... t = 1
+Solving... t = 2
+Solving... t = 3
+Solving... t = 4
+Solving... t = 5
+Solving... t = 6
+Solving... t = 7
+Solving... t = 8
+Solving... t = 9
+Solving... t = 10
+Solving... t = 11
+[   PASS] keep_inconsistent_parallel.osc
+          conflict only visible across parallel branches, the less obvious case
+          no model up to horizon 12, correctly rejected as inconsistent
+
+Initial setup saved to temporary file /tmp/keep_tests_ozzgrb9o/keep_inconsistent_nonlocal/instance.lp!
+Solving... t = 0
+Solving... t = 1
+Solving... t = 2
+Solving... t = 3
+Solving... t = 4
+Solving... t = 5
+Solving... t = 6
+Solving... t = 7
+Solving... t = 8
+Solving... t = 9
+Solving... t = 10
+Solving... t = 11
+[   PASS] keep_inconsistent_nonlocal.osc
+          7.6.2.3 case 2, unsatisfiable only through interplay over time
+          no model up to horizon 12, correctly rejected as inconsistent
+
+18 passed, 0 failed, 0 pending

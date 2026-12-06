@@ -1,0 +1,169 @@
+Initial setup saved to temporary file /tmp/path_tests_6z4a6ku3/paths/path_1/instance.lp!
+Solving... t = 0
+Solving... t = 1
+Solving... t = 2
+Solving... t = 3
+Solving... t = 4
+Solving... t = 5
+Solving... t = 6
+Solving... t = 7
+Solving... t = 8
+Solving... t = 9
+Solving... t = 10
+Solving... t = 11
+Initial setup saved to temporary file /tmp/path_tests_6z4a6ku3/paths/path_2/instance.lp!
+Solving... t = 0
+Solving... t = 1
+Solving... t = 2
+Solving... t = 3
+Solving... t = 4
+Solving... t = 5
+[PASS] first_alternative_impossible
+       one_of whose first alternative is impossible still has plans
+Initial setup saved to temporary file /tmp/path_tests_ycs1k_mk/instance.lp!
+Solving... t = 0
+Solving... t = 1
+Solving... t = 2
+Solving... t = 3
+Solving... t = 4
+Solving... t = 5
+Solving... t = 6
+Solving... t = 7
+Solving... t = 8
+Solving... t = 9
+Solving... t = 10
+Solving... t = 11
+[PASS] first_path_only_misses_it
+       first mode keeps the paper's first-path behaviour
+Initial setup saved to temporary file /tmp/path_tests_1h208ldq/paths/path_1/instance.lp!
+Solving... t = 0
+Solving... t = 1
+Solving... t = 2
+Solving... t = 3
+Solving... t = 4
+Solving... t = 5
+Solving... t = 6
+Solving... t = 7
+Solving... t = 8
+Solving... t = 9
+Solving... t = 10
+Solving... t = 11
+Initial setup saved to temporary file /tmp/path_tests_1h208ldq/paths/path_2/instance.lp!
+Solving... t = 0
+Solving... t = 1
+Solving... t = 2
+Solving... t = 3
+Solving... t = 4
+Solving... t = 5
+Solving... t = 6
+Solving... t = 7
+Solving... t = 8
+Solving... t = 9
+Solving... t = 10
+Solving... t = 11
+[PASS] every_alternative_impossible
+       one_of whose alternatives are all impossible has no plan
+Initial setup saved to temporary file /tmp/path_tests_nrqyq6a1/paths/path_1/instance.lp!
+Solving... t = 0
+Solving... t = 1
+Solving... t = 2
+Solving... t = 3
+Solving... t = 4
+Initial setup saved to temporary file /tmp/path_tests_nrqyq6a1/paths/path_2/instance.lp!
+Solving... t = 0
+Solving... t = 1
+Solving... t = 2
+Solving... t = 3
+Solving... t = 4
+Solving... t = 5
+Initial setup saved to temporary file /tmp/path_tests_okue1q8s/paths/path_1/instance.lp!
+Solving... t = 0
+Solving... t = 1
+Solving... t = 2
+Solving... t = 3
+Solving... t = 4
+Initial setup saved to temporary file /tmp/path_tests_okue1q8s/paths/path_2/instance.lp!
+Solving... t = 0
+Solving... t = 1
+Solving... t = 2
+Solving... t = 3
+Solving... t = 4
+Solving... t = 5
+[PASS] both_alternatives_planned
+       live and spread both give plans from both alternatives of a one_of
+Initial setup saved to temporary file /tmp/path_tests_ylzm4y92/paths/path_1/instance.lp!
+Solving... t = 0
+Solving... t = 1
+Solving... t = 2
+Solving... t = 3
+Solving... t = 4
+Initial setup saved to temporary file /tmp/path_tests_ylzm4y92/paths/path_2/instance.lp!
+Solving... t = 0
+Solving... t = 1
+Solving... t = 2
+Solving... t = 3
+Solving... t = 4
+Initial setup saved to temporary file /tmp/path_tests_ylzm4y92/paths/path_3/instance.lp!
+Solving... t = 0
+Solving... t = 1
+Solving... t = 2
+Solving... t = 3
+Solving... t = 4
+[PASS] no_duplicate_plans
+       parallel interleavings do not yield the same plan twice
+[PASS] duplicates_count_once
+       a plan found on two paths counts once, the next one takes its place
+Initial setup saved to temporary file /tmp/path_tests_33yiilv7/paths/path_1/instance.lp!
+Solving... t = 0
+Initial setup saved to temporary file /tmp/path_tests_33yiilv7/paths/path_2/instance.lp!
+Solving... t = 0
+Solving... t = 1
+Solving... t = 2
+Initial setup saved to temporary file /tmp/path_tests_33yiilv7/paths/path_3/instance.lp!
+Solving... t = 0
+Solving... t = 1
+Solving... t = 2
+Initial setup saved to temporary file /tmp/path_tests_33yiilv7/paths/path_4/instance.lp!
+Solving... t = 0
+Solving... t = 1
+Solving... t = 2
+Initial setup saved to temporary file /tmp/path_tests_33yiilv7/paths/path_5/instance.lp!
+Solving... t = 0
+Solving... t = 1
+Solving... t = 2
+Initial setup saved to temporary file /tmp/path_tests_33yiilv7/paths/path_6/instance.lp!
+Solving... t = 0
+Solving... t = 1
+Solving... t = 2
+Initial setup saved to temporary file /tmp/path_tests_33yiilv7/paths/path_7/instance.lp!
+Solving... t = 0
+Solving... t = 1
+Solving... t = 2
+Initial setup saved to temporary file /tmp/path_tests_33yiilv7/paths/path_8/instance.lp!
+Solving... t = 0
+Solving... t = 1
+Solving... t = 2
+Initial setup saved to temporary file /tmp/path_tests_33yiilv7/paths/path_9/instance.lp!
+Solving... t = 0
+Solving... t = 1
+Solving... t = 2
+Initial setup saved to temporary file /tmp/path_tests_33yiilv7/paths/path_10/instance.lp!
+Solving... t = 0
+Solving... t = 1
+Solving... t = 2
+Initial setup saved to temporary file /tmp/path_tests_33yiilv7/paths/path_11/instance.lp!
+Solving... t = 0
+Solving... t = 1
+Solving... t = 2
+Initial setup saved to temporary file /tmp/path_tests_33yiilv7/paths/path_12/instance.lp!
+Solving... t = 0
+Solving... t = 1
+Solving... t = 2
+Initial setup saved to temporary file /tmp/path_tests_33yiilv7/paths/path_13/instance.lp!
+Solving... t = 0
+Solving... t = 1
+Solving... t = 2
+[PASS] early_stop_returns_quickly
+       asking for more plans than exist ends quickly with early stop
+
+7 passed, 0 failed

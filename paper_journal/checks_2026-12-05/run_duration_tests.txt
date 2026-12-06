@@ -1,0 +1,112 @@
+Running 11 cases, artifacts in /tmp/duration_tests_lt8etlhb
+
+Initial setup saved to temporary file /tmp/duration_tests_lt8etlhb/duration_min/instance.lp!
+Solving... t = 0
+Solving... t = 1
+Solving... t = 2
+Solving... t = 3
+Solving... t = 4
+[   PASS] duration_min.osc
+          minimum duration rules out a zero-length plan
+          3 plans, all satisfy 4 <= last goal time <= 10 in every split
+
+Initial setup saved to temporary file /tmp/duration_tests_lt8etlhb/duration_exact/instance.lp!
+Solving... t = 0
+Solving... t = 1
+Solving... t = 2
+Solving... t = 3
+Solving... t = 4
+Solving... t = 5
+[   PASS] duration_exact.osc
+          a single value pins the duration
+          3 plans, all satisfy 5 <= last goal time <= 5 in every split
+
+Initial setup saved to temporary file /tmp/duration_tests_lt8etlhb/duration_max_ok/instance.lp!
+Solving... t = 0
+Solving... t = 1
+Solving... t = 2
+Solving... t = 3
+Solving... t = 4
+[   PASS] duration_max_ok.osc
+          a pass that fits in 20s
+          3 plans, all satisfy 1 <= last goal time <= 20 in every split
+
+Initial setup saved to temporary file /tmp/duration_tests_lt8etlhb/duration_max_unsat/instance.lp!
+Solving... t = 0
+Solving... t = 1
+Solving... t = 2
+[   PASS] duration_max_unsat.osc
+          the same pass cannot fit in 2s
+          no model up to horizon 12, correctly rejected as inconsistent
+
+Initial setup saved to temporary file /tmp/duration_tests_lt8etlhb/duration_nested/instance.lp!
+Solving... t = 0
+Solving... t = 1
+Solving... t = 2
+Solving... t = 3
+Solving... t = 4
+Solving... t = 5
+Solving... t = 6
+[   PASS] duration_nested.osc
+          durations on two nested parallel compositions
+          3 plans, all satisfy 2 <= T1 - T0 <= 3 in every split and 4 <= T2 - T1 <= 6 in every split
+
+Initial setup saved to temporary file /tmp/duration_tests_lt8etlhb/one_of_nested/paths/path_1/instance.lp!
+Solving... t = 0
+Solving... t = 1
+Solving... t = 2
+Solving... t = 3
+Solving... t = 4
+Initial setup saved to temporary file /tmp/duration_tests_lt8etlhb/one_of_nested/paths/path_2/instance.lp!
+Solving... t = 0
+Solving... t = 1
+Solving... t = 2
+Solving... t = 3
+Solving... t = 4
+Solving... t = 5
+[   PASS] one_of_nested.osc
+          durations and a keep inside the alternatives of a one_of: only the chosen one's apply
+          3 plans, all satisfy 4 <= last goal time <= 12 in every split
+
+Initial setup saved to temporary file /tmp/duration_tests_lt8etlhb/duration_nested_deep/instance.lp!
+Solving... t = 0
+Solving... t = 1
+Solving... t = 2
+Solving... t = 3
+Solving... t = 4
+Solving... t = 5
+[   PASS] duration_nested_deep.osc
+          durations on every level: scenario, parallel, serial and single invocations
+          3 plans, all satisfy 2 <= T1 - T0 <= 3 in every split and 1 <= T2 - T1 <= 2 in every split and 2 <= T3 - T2 <= 4 in every split and 3 <= T3 - T1 <= 6 in every split and 5 <= last goal time <= 9 in every split
+
+Initial setup saved to temporary file /tmp/duration_tests_lt8etlhb/duration_invocation/instance.lp!
+Solving... t = 0
+Solving... t = 1
+Solving... t = 2
+Solving... t = 3
+Solving... t = 4
+Solving... t = 5
+[   PASS] duration_invocation.osc
+          durations on single invocations, inside a composition duration
+          3 plans, all satisfy 3 <= T1 - T0 <= 4 in every split and 2 <= T2 - T1 <= 5 in every split and 3 <= last goal time <= 20 in every split
+
+Initial setup saved to temporary file /tmp/duration_tests_lt8etlhb/duration_conflict_unsat/instance.lp!
+Solving... t = 0
+Solving... t = 1
+Solving... t = 2
+Solving... t = 3
+Solving... t = 4
+Solving... t = 5
+[   PASS] duration_conflict_unsat.osc
+          two phases of at least 3s cannot fit into 5s
+          no model up to horizon 12, correctly rejected as inconsistent
+
+[   PASS] duration_wrong_unit.osc
+          a duration in m is rejected
+          rejected with ValueError as expected: The duration of parallel is '[3m..5m]'. A duration is a time and has to be given in s, for example duration: [3s..20s].
+
+[   PASS] duration_overlap.osc
+          the unsupported overlap parameter is rejected, not ignored
+          rejected with NotImplementedError as expected: The argument(s) overlap of parallel are not supported. Only duration is.
+
+11 passed, 0 failed, 0 pending

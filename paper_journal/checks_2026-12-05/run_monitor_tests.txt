@@ -1,0 +1,132 @@
+/home/figlerg/dev/artifact_iccps26/roadlogic/commonroad_extensions/plan_execution/map_plan.py:56: UserWarning: Padding distance of size 10 enabled (road is extended on the left). This is reflected in the monitors. It should be revisited once we move on from our test maps.
+  warnings.warn(f"Padding distance of size {padding_distance_left} enabled (road is extended on the left). This is reflected in the monitors. It should be revisited once we move on from our test maps.")
+/home/figlerg/dev/artifact_iccps26/roadlogic/commonroad_extensions/plan_execution/map_plan.py:59: UserWarning: The mapping from asp-model to planning problem is still in proof-of-concept stage. We enforce exactly 3 lanes in our experiments.
+  warnings.warn(f"The mapping from asp-model to planning problem is still in proof-of-concept stage. We enforce exactly {no_lanes} lanes in our experiments.")
+Running 11 cases
+
+Initial setup saved to temporary file /tmp/monitor_y3aqles0/instance.lp!
+Solving... t = 0
+Solving... t = 1
+Solving... t = 2
+Solving... t = 3
+Solving... t = 4
+Solving... t = 5
+Solving... t = 6
+Solving... t = 7
+Solving... t = 8
+Solving... t = 9
+[PASS] keep_scenario_scope.osc
+       lane keep over the whole scenario
+       30 steps, plan trace accepted, rejects l(car1) := 3 at step 1
+
+Initial setup saved to temporary file /tmp/monitor_ilo09ny8/instance.lp!
+Solving... t = 0
+Solving... t = 1
+Solving... t = 2
+[PASS] keep_adjacent_phases.osc
+       the first keep must already hold on the step its phase is entered
+       9 steps, plan trace accepted, rejects l(car1) := 2 at step 0
+
+Initial setup saved to temporary file /tmp/monitor_i_7u4aih/instance.lp!
+Solving... t = 0
+Solving... t = 1
+Solving... t = 2
+Solving... t = 3
+[PASS] keep_lane_modifier.osc
+       keep_lane(), a lane change anywhere inside the invocation breaks it
+       12 steps, plan trace accepted, rejects l(car1) := 3 at step 1
+
+Initial setup saved to temporary file /tmp/monitor_ofd0sqbq/instance.lp!
+Solving... t = 0
+Solving... t = 1
+Solving... t = 2
+Solving... t = 3
+Solving... t = 4
+Solving... t = 5
+Solving... t = 6
+Solving... t = 7
+Solving... t = 8
+Solving... t = 9
+Solving... t = 10
+[PASS] speed_overtake_keep.osc
+       speed(5mps, at: all) over the whole scenario. This is an exact equality, so any drift breaks it. Only keep_speed() has a tolerance
+       33 steps, plan trace accepted, rejects v(car1) shifted by 2.0 at step 3
+
+Initial setup saved to temporary file /tmp/monitor_ckqfeska/instance.lp!
+Solving... t = 0
+Solving... t = 1
+Solving... t = 2
+Solving... t = 3
+[PASS] keep_speed_modifier.osc
+       keep_speed() on one phase. Only checked as positive: nothing stops the monitor from ending that phase early, since it does not know the spec's duration
+       12 steps, plan trace accepted
+
+Initial setup saved to temporary file /tmp/monitor_ynzyd3cc/instance.lp!
+Solving... t = 0
+Solving... t = 1
+Solving... t = 2
+Solving... t = 3
+[PASS] keep_relational_distance.osc
+       relational keep on the gap between two cars
+       12 steps, plan trace accepted, rejects p(ego) := -500 at step 1
+
+Initial setup saved to temporary file /tmp/monitor_d9a2_p45/instance.lp!
+Solving... t = 0
+Solving... t = 1
+Solving... t = 2
+Solving... t = 3
+Solving... t = 4
+Solving... t = 5
+Solving... t = 6
+Solving... t = 7
+Solving... t = 8
+Solving... t = 9
+[PASS] keep.osc
+       the scenario's duration is [3s..20s]: finishing in a fraction of the time is rejected
+       30 steps, plan trace accepted, rejects clock scaled by 0.05
+
+Initial setup saved to temporary file /tmp/monitor_pekle9w8/instance.lp!
+Solving... t = 0
+Solving... t = 1
+Solving... t = 2
+Solving... t = 3
+Solving... t = 4
+Solving... t = 5
+Solving... t = 6
+Solving... t = 7
+Solving... t = 8
+Solving... t = 9
+[PASS] keep.osc
+       the same duration the other way: taking ten times as long is rejected
+       30 steps, plan trace accepted, rejects clock scaled by 10
+
+Initial setup saved to temporary file /tmp/monitor_fk1th_34/instance.lp!
+Solving... t = 0
+Solving... t = 1
+Solving... t = 2
+Solving... t = 3
+Solving... t = 4
+Solving... t = 5
+[PASS] duration_invocation.osc
+       a clock per run: B lasts [2s..5s] and starts mid-scenario. Twice as fast, A drops below its 3s
+       18 steps, plan trace accepted, rejects clock scaled by 0.5
+
+Initial setup saved to temporary file /tmp/monitor_d0i648sk/instance.lp!
+Solving... t = 0
+Solving... t = 1
+Solving... t = 2
+Solving... t = 3
+Solving... t = 4
+Solving... t = 5
+[PASS] duration_invocation.osc
+       a clock per run: B starts when A ends, at 3s, and must last 2s, so a trace that stops at 4s breaks it. Without the clock this went unchecked
+       18 steps, plan trace accepted, rejects trace cut after 4.0s
+
+Initial setup saved to temporary file /tmp/monitor_9vc02_nh/instance.lp!
+Solving... t = 0
+Solving... t = 1
+[PASS] speed_start_end.osc
+       a spec without any keep still accepts its own plan
+       6 steps, plan trace accepted
+
+11 passed, 0 failed

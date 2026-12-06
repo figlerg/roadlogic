@@ -1,0 +1,79 @@
+Running 8 cases, artifacts in /tmp/speed_tests_rdevh52p
+
+Initial setup saved to temporary file /tmp/speed_tests_rdevh52p/speed_start_end/instance.lp!
+Solving... t = 0
+Solving... t = 1
+Solving... t = 2
+[   PASS] speed_start_end.osc
+          point speed at both ends of a segment, no invariant machinery needed
+          3 plans, all satisfy ego.speed == 5mps at t=0 and 10mps at goal T1
+
+Initial setup saved to temporary file /tmp/speed_tests_rdevh52p/speed_constant/instance.lp!
+Solving... t = 0
+Solving... t = 1
+Solving... t = 2
+[   PASS] speed_constant.osc
+          fixed speed for the whole segment via at: all
+          1 plans, all satisfy ego.speed == 5 at every step, inside the keep windows
+
+Initial setup saved to temporary file /tmp/speed_tests_rdevh52p/speed_range/instance.lp!
+Solving... t = 0
+[   PASS] speed_range.osc
+          speed held inside a range, the 7.3.12.4.1 in-constraint desugaring
+          3 plans, all satisfy ego.speed in [5, 10] at every step, inside the keep windows
+
+Initial setup saved to temporary file /tmp/speed_tests_rdevh52p/speed_rampup_then_hold/instance.lp!
+Solving... t = 0
+Solving... t = 1
+Solving... t = 2
+Solving... t = 3
+Solving... t = 4
+[   PASS] speed_rampup_then_hold.osc
+          a segment to reach the speed, then a segment holding it. The shape a simulated speed keep needs, since every car starts from a standstill
+          3 plans, all satisfy car1.speed == 6 at goal T1 and car1.speed == 6 at every step, inside the keep windows
+
+Initial setup saved to temporary file /tmp/speed_tests_rdevh52p/speed_rampup_then_hold_timed/instance.lp!
+Solving... t = 0
+Solving... t = 1
+Solving... t = 2
+Solving... t = 3
+Solving... t = 4
+Solving... t = 5
+[   PASS] speed_rampup_then_hold_timed.osc
+          the same, with a duration on the ramp too, so the plan spends time accelerating like a car
+          3 plans, all satisfy 2 <= T1 - T0 <= 4 in every split and car1.speed == 6 at goal T1 and car1.speed == 6 at every step, inside the keep windows
+
+Initial setup saved to temporary file /tmp/speed_tests_rdevh52p/speed_reach_target/instance.lp!
+Solving... t = 0
+Solving... t = 1
+Solving... t = 2
+[   PASS] speed_reach_target.osc
+          does the plan reach a requested speed at the end of a segment
+          3 plans, all satisfy car1.speed == 8 at goal T1
+
+Initial setup saved to temporary file /tmp/speed_tests_rdevh52p/speed_overtake_keep/instance.lp!
+Solving... t = 0
+Solving... t = 1
+Solving... t = 2
+Solving... t = 3
+Solving... t = 4
+Solving... t = 5
+Solving... t = 6
+Solving... t = 7
+Solving... t = 8
+Solving... t = 9
+Solving... t = 10
+[   PASS] speed_overtake_keep.osc
+          overtake with car1 at constant speed, needs speed plus the keep work
+          3 plans, all satisfy car1.speed == 5 at every step, inside the keep windows
+
+Initial setup saved to temporary file /tmp/speed_tests_rdevh52p/speed_relative/instance.lp!
+Solving... t = 0
+Solving... t = 1
+Solving... t = 2
+Solving... t = 3
+[   PASS] speed_relative.osc
+          relative speed via faster_than at the phase goal, a RelativeConstraint with Modifier.SPEED
+          3 plans, all satisfy ego.speed > car1.speed at goal T1
+
+8 passed, 0 failed, 0 pending

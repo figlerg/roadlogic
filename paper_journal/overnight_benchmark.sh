@@ -1,9 +1,10 @@
 #!/bin/bash
-# Overnight on an idle machine, one phase after the other (about 10 hours):
+# Overnight on an idle machine, one phase after the other (about 12 hours):
 #   1. the test suites                                                                (about 10 min)
 #   2. the benchmark rerun on the current code, then results.md. The previous out/ is moved to
 #      out_before_<date>/ first                                                       (about 4 to 5 h)
 #   3. BeamNG on the plans of the experiments without variability, 10 each            (about 6 h)
+#   4. BeamNG on 10 instances of each variability experiment, last so it can be cut   (about 1.5 h)
 # Needs: Windows logged in (BeamNG starts on the Windows side), the machine awake.
 #
 # Start it from the repository root with
@@ -57,4 +58,7 @@ echo "$(date +%T) 2 done"
 echo "$(date +%T) 3: BeamNG"
 PLAIN=$(ls -d $B/out/*/ | grep -v "_b/$")
 python paper_journal/beamng/run_beamng.py $PLAIN --results paper_journal/beamng/beamng_${DAY}_plain.jsonl
+echo "$(date +%T) 4: BeamNG, variability"
+VARIABILITY=$(ls -d $B/out/*_b/)
+python paper_journal/beamng/run_beamng.py $VARIABILITY --per-exp 10 --results paper_journal/beamng/beamng_${DAY}_variability.jsonl
 echo "$(date +%T) all done"

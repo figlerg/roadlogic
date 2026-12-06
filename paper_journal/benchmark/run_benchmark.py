@@ -39,7 +39,10 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-OUT = os.path.join(HERE, "out")
+# ROADLOGIC_BENCH_OUT and ROADLOGIC_VARIABILITY_TIME_LIMIT (seconds per instance, the paper used 100) are for
+# side runs such as paper_journal/overnight_exp004b.sh, the benchmark itself uses the defaults
+OUT = os.environ.get("ROADLOGIC_BENCH_OUT", os.path.join(HERE, "out"))
+VARIABILITY_TIME_LIMIT = os.environ.get("ROADLOGIC_VARIABILITY_TIME_LIMIT", "100")
 SPECS = os.path.join(HERE, "specs")
 # The paper's seven specs in pure OpenSCENARIO: what the paper did with hand-written ASP (car1's lane in
 # exp_004, the static obstacle in exp_005 and exp_007) is written with keep and start modifiers here, so
@@ -178,7 +181,7 @@ def variability(name, sim_jobs):
                        "--input-folder", os.path.join(folder, "partitions"), "--osc-file",
                        os.path.join(folder, "in", "spec.osc"), "--cr-scenario", CR_SCENARIO,
                        "--rule-injection", os.path.join(folder, "in", "rule_injection.lp"),
-                       "--time-limit", "100"], log)
+                       "--time-limit", VARIABILITY_TIME_LIMIT], log)
     times = {"plan": seconds, "plan_failed": not ok}
     if glob.glob(os.path.join(folder, "cr_scenarios", "*.xml")):
         for config in CONFIGS:
