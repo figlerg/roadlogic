@@ -5,6 +5,7 @@ paper_journal/benchmark/out/ (run_benchmark.py) and paper_journal/beamng/beamng_
     python paper_journal/plots/paper_tables.py [--plain 2026-12-05_plain] [--variability 2026-12-06_variability_all]
 
 Frenetix columns use the defaults (sim_default). "d" counts positive runs that skipped a waypoint of the plan.
+Collisions count runs of any verdict in which two car outlines overlap (monitoring/collisions.py).
 BeamNG runs the same plans, all of them (Frenetix on the same plans in brackets for the variability experiments).
 """
 import argparse
@@ -41,6 +42,12 @@ def frenetix(exp):
     return f"{pos}/{ok}" + (f" ({dev} d)" if dev else "")
 
 
+def frenetix_collisions(exp):
+    """Frenetix runs (any verdict) in which two cars overlap, from the summary's collision check."""
+    log = R.load(os.path.join(R.OUT, exp, "sim_default", "summary_log.json"))
+    return str(len(log["collisions"])) if log and "collisions" in log else "-"
+
+
 def hscc(exp):
     log = R.load(os.path.join(ROOT, "experiments_src", exp, "out", "cr_simulations", "summary_log.json"), {})
     return f"{log['num_positive_traces']}/{log['successful_runs']}" if log else "-"
@@ -61,9 +68,9 @@ def benchmark_rows(bn_plain, bn_var):
         planned, noplan, timeout = R.planning_status(os.path.join(R.OUT, exp, "summary.json"), None if var else 10)
         rows.append([f"{exp[4:7]}{'-r' if var else '-b'}", NAMES[base] + (" (var.)" if var else ""),
                      f"{planned}/{noplan}/{timeout}", R.paper_planning_seconds(exp) or "-", seconds(exp),
-                     hscc(exp), frenetix(exp), bcell, str(b["collisions"]) if b else "-"])
+                     hscc(exp), frenetix(exp), frenetix_collisions(exp), bcell, str(b["collisions"]) if b else "-"])
     head = ["exp", "scenario", "planned/no plan/timeout", "plan s HSCC", "plan s now", "positive HSCC",
-            "positive Frenetix", "positive BeamNG", "BeamNG collisions"]
+            "positive Frenetix", "Frenetix collisions", "positive BeamNG", "BeamNG collisions"]
     return head, rows
 
 
@@ -71,9 +78,10 @@ def new_rows(bn_plain):
     rows = []
     for name, what in NEW.items():
         b = bn_plain.get(name)
-        rows.append([name, what, seconds(name), frenetix(name), f"{b['beamng']}/{b['n']}" if b else "-",
+        rows.append([name, what, seconds(name), frenetix(name), frenetix_collisions(name), f"{b['beamng']}/{b['n']}" if b else "-",
                      str(b["collisions"]) if b else "-"])
-    return ["example", "what it shows", "plan s", "positive Frenetix", "positive BeamNG", "BeamNG collisions"], rows
+    return ["example", "what it shows", "plan s", "positive Frenetix", "Frenetix collisions", "positive BeamNG",
+            "BeamNG collisions"], rows
 
 
 def inconsistent_rows():
