@@ -2,7 +2,7 @@
 paper_journal/benchmark/out/ (run_benchmark.py) and paper_journal/beamng/beamng_<date>_{plain,variability}.jsonl
 (run_beamng.py). Writes paper_journal/plots/tables/paper_tables.md (to read) and paper_tables.tex (booktabs).
 
-    python paper_journal/plots/paper_tables.py [--plain 2026-12-05_plain] [--variability 2026-12-06_variability_all]
+    python paper_journal/plots/paper_tables.py [--plain 2026-12-07_plain] [--variability 2026-12-07_variability_all]
 
 Frenetix columns use the defaults (sim_default). "d" counts positive runs that skipped a waypoint of the plan.
 Collisions count runs of any verdict in which two car outlines overlap (monitoring/collisions.py).
@@ -124,7 +124,7 @@ def main(plain, variability):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("--plain", default="2026-12-05_plain")
-    p.add_argument("--variability", default="2026-12-06_variability_all")
+    p.add_argument("--plain", default="2026-12-07_plain")
+    p.add_argument("--variability", default="2026-12-07_variability_all")
     a = p.parse_args()
     main(a.plain, a.variability)

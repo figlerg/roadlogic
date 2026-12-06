@@ -28,7 +28,7 @@ def test_speed_examples_start_from_rest(name):
 @pytest.mark.skipif(not os.path.isdir(os.path.join(BENCH, "out")), reason="needs the saved benchmark run")
 def test_paper_tables_rows():
     import paper_tables as T
-    head, rows = T.benchmark_rows(T.beamng("2026-12-05_plain"), T.beamng("2026-12-06_variability_all"))
+    head, rows = T.benchmark_rows(T.beamng("2026-12-07_plain"), T.beamng("2026-12-07_variability_all"))
     assert len(rows) == 14 and all(len(r) == len(head) for r in rows)
     assert "Frenetix collisions" in head
     head, rows = T.inconsistent_rows()

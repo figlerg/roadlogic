@@ -1,4 +1,4 @@
-# Result tables (benchmark out/, BeamNG 2026-12-05_plain and 2026-12-06_variability_all)
+# Result tables (benchmark out/, BeamNG 2026-12-07_plain and 2026-12-07_variability_all)
 
 Frenetix columns use the defaults (sim_default). "d" counts positive runs that skipped a waypoint of the plan.
 Collisions count runs of any verdict in which two car outlines overlap (monitoring/collisions.py).
@@ -16,7 +16,7 @@ BeamNG runs the same plans, all of them (Frenetix on the same plans in brackets 
 | 005-b | Overtake + obstacle | 10/0/0 | 95 | 42 | 10/10 | 10/10 | 0 | 0/10 | 10 |
 | 006-b | Change lane | 10/0/0 | 25 | 26 | 10/10 | 10/10 | 0 | 10/10 | 0 |
 | 007-b | Dodge obstacle | 10/0/0 | 19 | 29 | 10/10 | 7/10 | 8 | 10/10 | 1 |
-| 001-r | Follow (var.) | 50/0/0 | 377 | 145 | 50/50 | 45/50 (16 d) | 10 | 50/50 [45/50] | 3 |
+| 001-r | Follow (var.) | 50/0/0 | 377 | 145 | 50/50 | 45/50 (16 d) | 10 | 37/50 [45/50] | 3 |
 | 002-r | Overtake (var.) | 50/0/0 | 830 | 1083 | 35/50 | 37/50 (6 d) | 27 | 37/50 [37/50] | 42 |
 | 003-r | Overtake + 3rd actor (var.) | 50/0/0 | 1954 | 1927 | 39/50 | 36/50 (27 d) | 24 | 28/50 [36/50] | 47 |
 | 004-r | Overtake + fixed lane (var.) | 8/0/42 | 12140 | 12685 | 4/12 | 1/8 | 6 | 4/8 [1/8] | 4 |

@@ -4,7 +4,10 @@ The monitor accepts val1 < val2 + 0.001 for "<", so two cars in one lane satisfy
 This re-monitors the saved Frenetix traces of the benchmark (sim_default) twice, as the code is and with
 strict < and >, in a scratch copy, and lists every run whose verdict differs. Nothing in out/ is written.
 
-    python paper_journal/benchmark/strict_check.py [exp ...]
+    python paper_journal/benchmark/strict_check.py [--sim sim_beamng] [exp ...]
+
+Since the fix of S1 (2026-12-07) the code itself is strict, so the two columns agree and the useful
+output is the WARNING lines: runs whose verdict under the current monitor differs from the stored one.
 """
 import contextlib
 import csv
@@ -48,8 +51,8 @@ def verdict(folder, name):
     return min(float(rows[-1][c]) for c in finals) < 1e-3
 
 
-def check(exp):
-    sims = os.path.join(OUT, exp, "sim_default")
+def check(exp, sim="sim_default"):
+    sims = os.path.join(OUT, exp, sim)
     spec = os.path.join(OUT, exp, "in", "spec.osc")
     if not os.path.isdir(sims):
         return None
@@ -77,13 +80,17 @@ def check(exp):
     return {"experiment": exp, "runs": n, "flipped": len(flips), "runs_flipped": flips}
 
 
-def main(exps):
-    rows = [r for r in (check(e) for e in exps) if r]
+def main(exps, sim):
+    rows = [r for r in (check(e, sim) for e in exps) if r]
     for r in rows:
         print(f"{r['experiment']}: {r['flipped']} of {r['runs']} verdicts change")
-    with open(os.path.join(HERE, "strict_check.json"), "w") as f:
+    with open(os.path.join(HERE, f"strict_check_{sim}.json"), "w") as f:
         json.dump(rows, f, indent=1)
 
 
 if __name__ == "__main__":
-    main(sys.argv[1:] or PAPER_VANILLA + PAPER_VARIABILITY + list(NEW))
+    args = sys.argv[1:]
+    sim = "sim_default"
+    if args[:1] == ["--sim"]:
+        sim, args = args[1], args[2:]
+    main(args or PAPER_VANILLA + PAPER_VARIABILITY + list(NEW), sim)
