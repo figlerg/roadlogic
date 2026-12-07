@@ -8,6 +8,8 @@ command/simulation/beamng_launcher.py and beamng_client.py), without its drone m
     ROADLOGIC_BEAMNG_GFX    the renderer, "vk" (default) or "dx11". "null" (none) loads no terrain and
                             crashes on smallgrid (0.38.5), so the cars have no ground
     ROADLOGIC_BEAMNG_WINDOW "1" opens a window to watch, else it runs without one
+    ROADLOGIC_BEAMNG_CONSOLE "1" opens BeamNG's console window (Windows), else none. Off by default: every
+                            scenario starts a new process, and Windows put each console on the main screen
 
 BeamNG.tech 0.38.5 needs exactly beamngpy 1.35.1.
 """
@@ -55,7 +57,8 @@ def command(port, gfx):
     user.mkdir(parents=True, exist_ok=True)
     if in_wsl():
         win_user = subprocess.run(["wslpath", "-w", str(user)], capture_output=True, text=True, check=True).stdout.strip()
-        argv = [str(home / "Bin64" / "BeamNG.tech.x64.exe"), "-nosteam", "-userpath", win_user, "-console",
+        console = ["-console"] if os.environ.get("ROADLOGIC_BEAMNG_CONSOLE", "0") == "1" else []
+        argv = [str(home / "Bin64" / "BeamNG.tech.x64.exe"), "-nosteam", "-userpath", win_user] + console + [
                 "-tcom-listen-ip", "0.0.0.0", "-batch", "-lua",
                 f"extensions.load('tech/techCore');tech_techCore.openServer({port})", "-gfx", gfx] + headless
         return argv, home, windows_host()
