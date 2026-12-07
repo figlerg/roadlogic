@@ -43,7 +43,7 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 # side runs such as paper_journal/overnight_exp004b.sh, the benchmark itself uses the defaults
 OUT = os.environ.get("ROADLOGIC_BENCH_OUT", os.path.join(HERE, "out"))
 VARIABILITY_TIME_LIMIT = os.environ.get("ROADLOGIC_VARIABILITY_TIME_LIMIT", "100")
-SPECS = os.path.join(HERE, "specs")
+SPECS = os.environ.get("ROADLOGIC_BENCH_SPECS", os.path.join(HERE, "specs"))   # variants of the new examples
 # The paper's seven specs in pure OpenSCENARIO: what the paper did with hand-written ASP (car1's lane in
 # exp_004, the static obstacle in exp_005 and exp_007) is written with keep and start modifiers here, so
 # the vanilla runs need no rule injection. check_specs_paper.py compares them with the originals.

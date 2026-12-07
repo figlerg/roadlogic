@@ -86,7 +86,7 @@ CommonRoad and the end of the simulation. Plotting and experiment scripts are le
 **P1.8 keep bodies.** [TranslationGraphVisitor.py:247-487](planning/parse/TranslationGraphVisitor.py#L247-L487)
 - Parses `keep(a.lane|speed <op> value)`, `in [..]` ranges (two invariants), `keep(a.f == param)` as a
   stability keep, and `keep(a.space_gap(b, longitudinal) ...)` as a relational position keep. `default` is rejected.
-- Check: `!=` is accepted here but cannot be monitored (see S2). Sign convention of `space_gap`
+- Check: `!=` is accepted here but cannot be monitored (see S2, fixed). Sign convention of `space_gap`
   (receiver ahead is positive). Units are only checked by `visitPhysical_literal`, so is a keep against a
   bare integer accepted?
 - Commits: deaef02, e09818c, e3ea58b.
@@ -96,14 +96,14 @@ CommonRoad and the end of the simulation. Plotting and experiment scripts are le
 - A modifier without `at` (or with `at: all`) is now an invariant over the invocation. `keep_lane()` and
   `keep_speed()` become stability keeps.
 - Check: this changes the meaning of any old spec that omitted `at`. Do all paper specs give `at`? A
-  modifier in a composition's `with:` block is lost (S3). A modifier written as a scenario member is dropped (S8).
+  modifier in a composition's `with:` block was lost (S3, fixed). A modifier written as a scenario member is dropped (S8).
 - Commits: e09818c, 8c54ae4, 847b9f2.
 - Test: `run_keep_tests.py` (`keep_lane_modifier`, `keep_speed_modifier`, `keep_relational_modifier`, `keep_lane_args`).
 
 **P1.10 Scope of keeps and durations.** [TranslationGraphVisitor.py:152-211](planning/parse/TranslationGraphVisitor.py#L152-L211), [TranslationGraphVisitor.py:582-622](planning/parse/TranslationGraphVisitor.py#L582-L622), scenario members [TranslationGraphVisitor.py:44-75](planning/parse/TranslationGraphVisitor.py#L44-L75)
 - An invocation's keeps get `scope = behavior_node`. A composition's duration covers every label in its
   subgraph. Scenario-member keeps keep `scope = None`.
-- Check: `visitComposition` never visits the composition's `behavior_with_declaration` (S3).
+- Check: `visitComposition` visits the composition's `behavior_with_declaration` since the fix of S3, check `_composition_keeps`.
 - Commits: deaef02, 04ffd42.
 - Test: `run_duration_tests.py` (`duration_nested_deep`, `duration_invocation`).
 
@@ -128,7 +128,7 @@ CommonRoad and the end of the simulation. Plotting and experiment scripts are le
 **P1.13 Ring, strictness and equality tolerance.** [Monitor.py:33-95](monitoring/Monitor.py#L33-L95), [Monitor.py:883-979](monitoring/Monitor.py#L883-L979)
 - Default ring is now `TolerantBooleanMonitor` (was MinMax, which ignored its argument). Every comparison
   has slack `1e-3`. `==` on position or speed uses `|a-b| <= 0.5`.
-- Check: the slack makes `<` and `>` non-strict, also on lanes (S1). Is 0.5 m for `position(20m)` the intended reading?
+- Check: the slack makes `<` and `>` non-strict, also on lanes (S1, fixed: now strict). Is 0.5 m for `position(20m)` the intended reading?
 - Commits: 915b51f, 6023305.
 - Test: none checks strictness. `run_monitor_tests.py` perturbs values far beyond the tolerance.
 
@@ -238,22 +238,21 @@ once at import, and `Monitor.from_osc2_file` is `lru_cache`d per path.
 
 ## Suspicious or inconsistent (verified)
 
-- **S1. `<` and `>` are not strict in the monitor.** `TolerantBooleanEvaluator.d_less` accepts
-  `val1 < val2 + 1e-3`, so equal lanes satisfy `l(ego) < l(car1)`. Verified by evaluating
-  `convert_relative_constraint(RelativeConstraint("ego","car1",LANE,L))` with both lanes 1: not violated.
-  The docstring says lanes are unaffected and CHANGES.md section 1 says strict. Affects every
-  `left_of`, `right_of`, `faster_than`, `slower_than` and `keep(... < ...)`. [Monitor.py:70-77](monitoring/Monitor.py#L70-L77)
-  Impact measured 2026-12-06 with `paper_journal/benchmark/strict_check.py` (re-monitors the saved Frenetix
-  traces with strict `<` and `>`, writes nothing to out/): 0 of 412 verdicts change, on every benchmark
-  experiment and every new example. The strict check runs (about 3000 comparisons per experiment), but the
-  other goals of the same phase (positions) already rule out the equal-lane case. Proposed fix, not applied:
-  `d_less` returns `not val1 < val2`, `d_greater` returns `not val1 > val2`, plus a monitor test with equal lanes.
-- **S2. `!=` crashes the monitor.** The parser and the planner accept `keep(car1.lane != 2)`, the monitor
-  builds a `NotNode`, and syma-arv's evaluator raises "Cannot evaluate the Not node". Verified by
-  evaluating a `NotNode(EqualNode(...))` with `TolerantBooleanEvaluator`. No test uses `!=`.
-- **S3. A keep in a composition's `with:` block is silently dropped.** `visitComposition` never visits
-  `behavior_with_declaration`, which the grammar allows (`openscenario2.g4:187`). Verified by parsing a
-  `serial` with `with: keep(car1.lane == 3)`: the graph has no invariants and no error is raised.
+- **S1, S2, S3: fixed 2026-12-07** (commit 87eb127, tests in `tests/test_monitor_fixes.py` and the keep suite).
+  - **S1.** `<` and `>` in the monitor were not strict (`val1 < val2 + 1e-3`), so two cars in one lane
+    satisfied `lane(left_of: ...)`. Now strict. `<=`, `>=`, `==` keep their slack. All saved runs were
+    monitored again (`benchmark/remonitor.py`): every Frenetix verdict stays, BeamNG exp_001_b goes from
+    50/50 to 37/50. In those 13 runs car1 moved into the left lane first and ego followed 0.1 s later, so
+    ego was never left of car1, and the old monitor accepted the goal at t = 0 while both were in one lane.
+  - **S2.** `!=` built a `NotNode`, which no evaluator can evaluate. Now an inequality: different lanes,
+    or more than the equality tolerance apart for positions and speeds (the negation of what `==` means).
+  - **S3.** A keep in a composition's `with:` block was dropped. Now it holds for all members of the
+    composition (scope is the set of their labels, `scope_labels()` in Constraint.py, read by the planner
+    and the monitor). A modifier there is rejected with an error instead of ignored.
+  - **Found while testing S3:** a member of zero length has an empty keep window, so its keep holds
+    trivially. A plan may make A0 and A1 last 0 steps and then break a keep on them. This is the
+    existing rule for invocation keeps too ("a phase of length zero gives an empty window"). Whether a
+    keep should also hold at the single step of a zero-length invocation is a semantic decision.
 - **S4. First-edge constraints can be lost.** Init rules only contain the constraints of the one pair used
   to ground each actor, and edge 0 gets no goal rule. Verified by reading [Planner.py:531-593](planning/Planner.py#L531-L593).
   The grounding loop predates HSCC, but specs now have more actors and speed constraints at the start.

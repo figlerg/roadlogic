@@ -1,0 +1,24 @@
+# Tuning variant A: no overshoot, the speed stays at most 7 mps
+# Realistic shape for a speed keep: the car is given a segment to reach the speed, and only the
+# second segment asks it to hold it. Every simulated car starts from a standstill, so a keep on
+# the first segment can never hold in simulation, no matter how good the motion planner is.
+#
+# This is the spec to use when measuring how well a simulation tracks a requested speed, see
+# tests/check_speed_fluctuation.py.
+# The car starts from rest (speed(0mps, at: start)), as every simulated car does. Before 2026-12-04 the
+# start speed was free, and a speed keep later in the scenario let the planner start the car at speed.
+
+scenario ramp_up_then_hold:
+    car1: car
+
+    keep(car1.speed <= 7mps)
+
+    do serial:
+        A0: car1.drive() with:
+            lane(2, at: start)
+            position(0m, at: start)
+            speed(0mps, at: start)
+            speed(6mps, at: end)
+
+        A1: car1.drive(duration: [3s..6s]) with:
+            speed(6mps, at: all)
