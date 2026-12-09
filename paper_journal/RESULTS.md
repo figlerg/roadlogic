@@ -30,9 +30,11 @@ pattern matches HSCC: exp_006 50/50, exp_001_b 45/50, exp_002_b 37/50, exp_003_b
 exp_005_b 23/44. exp_004_b is the outlier, see below.
 
 **BeamNG on the same plans.** BeamNG is a second, physically simulated vehicle backend. On the
-variability plans it gives 251 of 291 positive against Frenetix's 218. It is better on exp_001_b
-(50 vs 45), exp_004_b (4 vs 1), exp_005_b (43 vs 23) and exp_007_b (39 vs 26), equal on exp_002_b and
-exp_006_b, and worse on exp_003_b (28 vs 36). So the verdicts depend on the vehicle model and
+variability plans it gives 238 of 291 positive against Frenetix's 218. It is better on exp_004_b
+(4 vs 1), exp_005_b (43 vs 23) and exp_007_b (39 vs 26), equal on exp_002_b and exp_006_b, and worse
+on exp_001_b (37 vs 45) and exp_003_b (28 vs 36). The 13 exp_001_b negatives came with the strict
+`left_of` fix (S1 in `CODE_REVIEW.md`): car1 changes lane first, ego follows 0.1 s later, and ego is
+never strictly left of car1. They are true negatives that the old 1e-3 slack let through. So the verdicts depend on the vehicle model and
 controller, but the generated scenarios are executable in both simulators, which is the claim.
 
 On the base plans BeamNG gives 41 of 70: 0/10 on exp_005, 1/10 on exp_003 and exp_004. This is not a
@@ -129,7 +131,7 @@ branches (366 s, the slow one, because every interleaving has to be ruled out).
 - **exp_001 spec fix.** Ego's last phase gets `duration: [2s..5s]`. Without it the plan may change lane
   back within 1 s at 12 m/s, which no simulated car can drive. HSCC's 10/10 was a monitor bug: the old
   monitor accepted every run at t = 0.2 s, and ego never changed lane. Now 8/10 (base) and 45/50
-  (variability), BeamNG 10/10 and 50/50.
+  (variability), BeamNG 10/10 and 37/50.
 - **Speed examples start from rest** (`speed(0mps, at: start)`) and their ramps have a duration. They are
   new examples, so this is a fix to our own specs.
 - **Monitor and planner changes since HSCC** are listed with their effect in `benchmark/CHANGES.md`.
