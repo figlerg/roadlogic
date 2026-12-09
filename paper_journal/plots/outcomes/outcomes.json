@@ -1,0 +1,426 @@
+{
+ "vanilla": {
+  "exp_001": {
+   "HSCC": {
+    "requested": 10,
+    "positive": 10,
+    "positive_collision": 0,
+    "rejected": 0,
+    "no_plan": 0,
+    "timeout": 0
+   },
+   "Frenetix": {
+    "requested": 10,
+    "positive": 8,
+    "positive_collision": 0,
+    "rejected": 2,
+    "no_plan": 0,
+    "timeout": 0
+   },
+   "BeamNG": {
+    "requested": 10,
+    "positive": 10,
+    "positive_collision": 0,
+    "rejected": 0,
+    "no_plan": 0,
+    "timeout": 0
+   }
+  },
+  "exp_002": {
+   "HSCC": {
+    "requested": 10,
+    "positive": 10,
+    "positive_collision": 0,
+    "rejected": 0,
+    "no_plan": 0,
+    "timeout": 0
+   },
+   "Frenetix": {
+    "requested": 10,
+    "positive": 7,
+    "positive_collision": 3,
+    "rejected": 0,
+    "no_plan": 0,
+    "timeout": 0
+   },
+   "BeamNG": {
+    "requested": 10,
+    "positive": 0,
+    "positive_collision": 9,
+    "rejected": 1,
+    "no_plan": 0,
+    "timeout": 0
+   }
+  },
+  "exp_003": {
+   "HSCC": {
+    "requested": 10,
+    "positive": 10,
+    "positive_collision": 0,
+    "rejected": 0,
+    "no_plan": 0,
+    "timeout": 0
+   },
+   "Frenetix": {
+    "requested": 10,
+    "positive": 0,
+    "positive_collision": 10,
+    "rejected": 0,
+    "no_plan": 0,
+    "timeout": 0
+   },
+   "BeamNG": {
+    "requested": 10,
+    "positive": 0,
+    "positive_collision": 1,
+    "rejected": 9,
+    "no_plan": 0,
+    "timeout": 0
+   }
+  },
+  "exp_004": {
+   "HSCC": {
+    "requested": 10,
+    "positive": 10,
+    "positive_collision": 0,
+    "rejected": 0,
+    "no_plan": 0,
+    "timeout": 0
+   },
+   "Frenetix": {
+    "requested": 10,
+    "positive": 5,
+    "positive_collision": 4,
+    "rejected": 1,
+    "no_plan": 0,
+    "timeout": 0
+   },
+   "BeamNG": {
+    "requested": 10,
+    "positive": 1,
+    "positive_collision": 0,
+    "rejected": 9,
+    "no_plan": 0,
+    "timeout": 0
+   }
+  },
+  "exp_005": {
+   "HSCC": {
+    "requested": 10,
+    "positive": 10,
+    "positive_collision": 0,
+    "rejected": 0,
+    "no_plan": 0,
+    "timeout": 0
+   },
+   "Frenetix": {
+    "requested": 10,
+    "positive": 10,
+    "positive_collision": 0,
+    "rejected": 0,
+    "no_plan": 0,
+    "timeout": 0
+   },
+   "BeamNG": {
+    "requested": 10,
+    "positive": 0,
+    "positive_collision": 0,
+    "rejected": 10,
+    "no_plan": 0,
+    "timeout": 0
+   }
+  },
+  "exp_006": {
+   "HSCC": {
+    "requested": 10,
+    "positive": 10,
+    "positive_collision": 0,
+    "rejected": 0,
+    "no_plan": 0,
+    "timeout": 0
+   },
+   "Frenetix": {
+    "requested": 10,
+    "positive": 10,
+    "positive_collision": 0,
+    "rejected": 0,
+    "no_plan": 0,
+    "timeout": 0
+   },
+   "BeamNG": {
+    "requested": 10,
+    "positive": 10,
+    "positive_collision": 0,
+    "rejected": 0,
+    "no_plan": 0,
+    "timeout": 0
+   }
+  },
+  "exp_007": {
+   "HSCC": {
+    "requested": 10,
+    "positive": 10,
+    "positive_collision": 0,
+    "rejected": 0,
+    "no_plan": 0,
+    "timeout": 0
+   },
+   "Frenetix": {
+    "requested": 10,
+    "positive": 2,
+    "positive_collision": 5,
+    "rejected": 3,
+    "no_plan": 0,
+    "timeout": 0
+   },
+   "BeamNG": {
+    "requested": 10,
+    "positive": 9,
+    "positive_collision": 1,
+    "rejected": 0,
+    "no_plan": 0,
+    "timeout": 0
+   }
+  }
+ },
+ "variability": {
+  "exp_001_b": {
+   "HSCC": {
+    "requested": 50,
+    "positive": 50,
+    "positive_collision": 0,
+    "rejected": 0,
+    "no_plan": 0,
+    "timeout": 0
+   },
+   "restarts, Frenetix": {
+    "requested": 50,
+    "positive": 40,
+    "positive_collision": 5,
+    "rejected": 5,
+    "no_plan": 0,
+    "timeout": 0
+   },
+   "restarts, BeamNG": {
+    "requested": 50,
+    "positive": 34,
+    "positive_collision": 3,
+    "rejected": 13,
+    "no_plan": 0,
+    "timeout": 0
+   },
+   "rise0.7, Frenetix": {
+    "requested": 50,
+    "positive": 40,
+    "positive_collision": 1,
+    "rejected": 9,
+    "no_plan": 0,
+    "timeout": 0
+   }
+  },
+  "exp_002_b": {
+   "HSCC": {
+    "requested": 50,
+    "positive": 35,
+    "positive_collision": 0,
+    "rejected": 15,
+    "no_plan": 0,
+    "timeout": 0
+   },
+   "restarts, Frenetix": {
+    "requested": 50,
+    "positive": 22,
+    "positive_collision": 15,
+    "rejected": 13,
+    "no_plan": 0,
+    "timeout": 0
+   },
+   "restarts, BeamNG": {
+    "requested": 50,
+    "positive": 8,
+    "positive_collision": 29,
+    "rejected": 13,
+    "no_plan": 0,
+    "timeout": 0
+   },
+   "rise0.7, Frenetix": {
+    "requested": 50,
+    "positive": 13,
+    "positive_collision": 2,
+    "rejected": 35,
+    "no_plan": 0,
+    "timeout": 0
+   }
+  },
+  "exp_003_b": {
+   "HSCC": {
+    "requested": 50,
+    "positive": 39,
+    "positive_collision": 0,
+    "rejected": 11,
+    "no_plan": 0,
+    "timeout": 0
+   },
+   "restarts, Frenetix": {
+    "requested": 50,
+    "positive": 24,
+    "positive_collision": 12,
+    "rejected": 14,
+    "no_plan": 0,
+    "timeout": 0
+   },
+   "restarts, BeamNG": {
+    "requested": 50,
+    "positive": 3,
+    "positive_collision": 25,
+    "rejected": 22,
+    "no_plan": 0,
+    "timeout": 0
+   },
+   "rise0.7, Frenetix": {
+    "requested": 50,
+    "positive": 48,
+    "positive_collision": 1,
+    "rejected": 1,
+    "no_plan": 0,
+    "timeout": 0
+   }
+  },
+  "exp_004_b": {
+   "HSCC": {
+    "requested": 50,
+    "positive": 4,
+    "positive_collision": 0,
+    "rejected": 8,
+    "no_plan": 0,
+    "timeout": 38
+   },
+   "restarts, Frenetix": {
+    "requested": 50,
+    "positive": 1,
+    "positive_collision": 0,
+    "rejected": 7,
+    "no_plan": 0,
+    "timeout": 42
+   },
+   "restarts, BeamNG": {
+    "requested": 50,
+    "positive": 1,
+    "positive_collision": 3,
+    "rejected": 4,
+    "no_plan": 0,
+    "timeout": 42
+   },
+   "rise0.7, Frenetix": {
+    "requested": 50,
+    "positive": 8,
+    "positive_collision": 15,
+    "rejected": 27,
+    "no_plan": 0,
+    "timeout": 0
+   }
+  },
+  "exp_005_b": {
+   "HSCC": {
+    "requested": 50,
+    "positive": 24,
+    "positive_collision": 0,
+    "rejected": 12,
+    "no_plan": 13,
+    "timeout": 1
+   },
+   "restarts, Frenetix": {
+    "requested": 50,
+    "positive": 8,
+    "positive_collision": 15,
+    "rejected": 21,
+    "no_plan": 6,
+    "timeout": 0
+   },
+   "restarts, BeamNG": {
+    "requested": 50,
+    "positive": 3,
+    "positive_collision": 40,
+    "rejected": 1,
+    "no_plan": 6,
+    "timeout": 0
+   },
+   "rise0.7, Frenetix": {
+    "requested": 50,
+    "positive": 7,
+    "positive_collision": 3,
+    "rejected": 40,
+    "no_plan": 0,
+    "timeout": 0
+   }
+  },
+  "exp_006_b": {
+   "HSCC": {
+    "requested": 50,
+    "positive": 50,
+    "positive_collision": 0,
+    "rejected": 0,
+    "no_plan": 0,
+    "timeout": 0
+   },
+   "restarts, Frenetix": {
+    "requested": 50,
+    "positive": 50,
+    "positive_collision": 0,
+    "rejected": 0,
+    "no_plan": 0,
+    "timeout": 0
+   },
+   "restarts, BeamNG": {
+    "requested": 50,
+    "positive": 49,
+    "positive_collision": 1,
+    "rejected": 0,
+    "no_plan": 0,
+    "timeout": 0
+   },
+   "rise0.7, Frenetix": {
+    "requested": 50,
+    "positive": 50,
+    "positive_collision": 0,
+    "rejected": 0,
+    "no_plan": 0,
+    "timeout": 0
+   }
+  },
+  "exp_007_b": {
+   "HSCC": {
+    "requested": 50,
+    "positive": 26,
+    "positive_collision": 0,
+    "rejected": 13,
+    "no_plan": 11,
+    "timeout": 0
+   },
+   "restarts, Frenetix": {
+    "requested": 50,
+    "positive": 5,
+    "positive_collision": 21,
+    "rejected": 13,
+    "no_plan": 11,
+    "timeout": 0
+   },
+   "restarts, BeamNG": {
+    "requested": 50,
+    "positive": 15,
+    "positive_collision": 24,
+    "rejected": 0,
+    "no_plan": 11,
+    "timeout": 0
+   },
+   "rise0.7, Frenetix": {
+    "requested": 50,
+    "positive": 9,
+    "positive_collision": 13,
+    "rejected": 28,
+    "no_plan": 0,
+    "timeout": 0
+   }
+  }
+ }
+}
