@@ -283,28 +283,32 @@
     "clean": 50,
     "skipped": 0,
     "collided": 0,
-    "checked": true
+    "checked": true,
+    "unplanned": 0
    },
    "Frenetix": {
     "requested": 50,
     "clean": 24,
     "skipped": 16,
     "collided": 5,
-    "checked": true
+    "checked": true,
+    "unplanned": 0
    },
    "BeamNG": {
     "requested": 50,
     "clean": 34,
     "skipped": 0,
     "collided": 3,
-    "checked": true
+    "checked": true,
+    "unplanned": 0
    },
    "rise0.7, Frenetix": {
     "requested": 50,
     "clean": 35,
     "skipped": 5,
     "collided": 1,
-    "checked": true
+    "checked": true,
+    "unplanned": 0
    }
   },
   "exp_002_b": {
@@ -313,28 +317,32 @@
     "clean": 35,
     "skipped": 0,
     "collided": 0,
-    "checked": true
+    "checked": true,
+    "unplanned": 0
    },
    "Frenetix": {
     "requested": 50,
     "clean": 18,
     "skipped": 4,
     "collided": 15,
-    "checked": true
+    "checked": true,
+    "unplanned": 0
    },
    "BeamNG": {
     "requested": 50,
     "clean": 8,
     "skipped": 0,
     "collided": 29,
-    "checked": true
+    "checked": true,
+    "unplanned": 0
    },
    "rise0.7, Frenetix": {
     "requested": 50,
     "clean": 12,
     "skipped": 1,
     "collided": 2,
-    "checked": true
+    "checked": true,
+    "unplanned": 0
    }
   },
   "exp_003_b": {
@@ -343,28 +351,32 @@
     "clean": 39,
     "skipped": 0,
     "collided": 0,
-    "checked": true
+    "checked": true,
+    "unplanned": 0
    },
    "Frenetix": {
     "requested": 50,
     "clean": 5,
     "skipped": 19,
     "collided": 12,
-    "checked": true
+    "checked": true,
+    "unplanned": 0
    },
    "BeamNG": {
     "requested": 50,
     "clean": 3,
     "skipped": 0,
     "collided": 25,
-    "checked": true
+    "checked": true,
+    "unplanned": 0
    },
    "rise0.7, Frenetix": {
     "requested": 50,
     "clean": 45,
     "skipped": 3,
     "collided": 1,
-    "checked": true
+    "checked": true,
+    "unplanned": 0
    }
   },
   "exp_004_b": {
@@ -373,28 +385,32 @@
     "clean": 4,
     "skipped": 0,
     "collided": 0,
-    "checked": true
+    "checked": true,
+    "unplanned": 38
    },
    "Frenetix": {
     "requested": 50,
     "clean": 1,
     "skipped": 0,
     "collided": 0,
-    "checked": true
+    "checked": true,
+    "unplanned": 42
    },
    "BeamNG": {
     "requested": 50,
     "clean": 1,
     "skipped": 0,
     "collided": 3,
-    "checked": true
+    "checked": true,
+    "unplanned": 42
    },
    "rise0.7, Frenetix": {
     "requested": 50,
     "clean": 5,
     "skipped": 3,
     "collided": 15,
-    "checked": true
+    "checked": true,
+    "unplanned": 0
    }
   },
   "exp_005_b": {
@@ -403,28 +419,32 @@
     "clean": 24,
     "skipped": 0,
     "collided": 0,
-    "checked": true
+    "checked": true,
+    "unplanned": 14
    },
    "Frenetix": {
     "requested": 50,
     "clean": 5,
     "skipped": 3,
     "collided": 15,
-    "checked": true
+    "checked": true,
+    "unplanned": 6
    },
    "BeamNG": {
     "requested": 50,
     "clean": 3,
     "skipped": 0,
     "collided": 40,
-    "checked": true
+    "checked": true,
+    "unplanned": 6
    },
    "rise0.7, Frenetix": {
     "requested": 50,
     "clean": 3,
     "skipped": 4,
     "collided": 3,
-    "checked": true
+    "checked": true,
+    "unplanned": 0
    }
   },
   "exp_006_b": {
@@ -433,28 +453,32 @@
     "clean": 50,
     "skipped": 0,
     "collided": 0,
-    "checked": true
+    "checked": true,
+    "unplanned": 0
    },
    "Frenetix": {
     "requested": 50,
     "clean": 50,
     "skipped": 0,
     "collided": 0,
-    "checked": true
+    "checked": true,
+    "unplanned": 0
    },
    "BeamNG": {
     "requested": 50,
     "clean": 49,
     "skipped": 0,
     "collided": 1,
-    "checked": true
+    "checked": true,
+    "unplanned": 0
    },
    "rise0.7, Frenetix": {
     "requested": 50,
     "clean": 50,
     "skipped": 0,
     "collided": 0,
-    "checked": true
+    "checked": true,
+    "unplanned": 0
    }
   },
   "exp_007_b": {
@@ -463,28 +487,32 @@
     "clean": 26,
     "skipped": 0,
     "collided": 0,
-    "checked": true
+    "checked": true,
+    "unplanned": 11
    },
    "Frenetix": {
     "requested": 50,
     "clean": 5,
     "skipped": 0,
     "collided": 21,
-    "checked": true
+    "checked": true,
+    "unplanned": 11
    },
    "BeamNG": {
     "requested": 50,
     "clean": 15,
     "skipped": 0,
     "collided": 24,
-    "checked": true
+    "checked": true,
+    "unplanned": 11
    },
    "rise0.7, Frenetix": {
     "requested": 50,
     "clean": 9,
     "skipped": 0,
     "collided": 13,
-    "checked": true
+    "checked": true,
+    "unplanned": 0
    }
   }
  }

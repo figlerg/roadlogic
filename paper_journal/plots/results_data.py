@@ -4,12 +4,13 @@
 
 Writes paper_journal/plots/result_bars/results.json, read by results_figs.py. Each bar counts the
 requested runs as clean positive, positive with a skipped waypoint, positive with a collision, and
-not positive (rejected, no plan or timeout). A positive run with both a collision and a skipped
+rejected by the monitor, and not planned (no plan exists, or planning timed out). A positive run with both a collision and a skipped
 waypoint counts as a collision. Skipped waypoints are only detected for Frenetix. The HSCC runs were
 not checked for either.
 """
 import json
 import os
+import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -17,6 +18,8 @@ BENCH = os.path.join(ROOT, "paper_journal", "benchmark", "out")
 TUNED = os.path.join(ROOT, "paper_journal", "tuning", "C", "out")
 HSCC = os.path.join(ROOT, "experiments_src")
 OUT = os.path.join(HERE, "result_bars")
+sys.path[:0] = [os.path.join(ROOT, "paper_journal", "benchmark")]
+import report as R  # noqa: E402
 
 OLD = ["exp_001", "exp_002", "exp_003", "exp_004", "exp_005", "exp_006", "exp_007"]
 # the selection of SELECTED_EXAMPLES.md, with the round C specs where they are used
@@ -54,6 +57,23 @@ def sim(base, exp, simulator, requested, complete=False):
     return bar
 
 
+def with_planned(bar, planned):
+    """Mark the runs that never got a plan. bar counts are of the requested runs."""
+    if bar is not None:
+        bar["unplanned"] = bar["requested"] - planned
+    return bar
+
+
+def planned_restarts(exp, hscc_run=False):
+    folder = os.path.join(HSCC, exp, "out") if hscc_run else os.path.join(BENCH, exp)
+    planned, _, _ = R.planning_status(os.path.join(folder, "summary.json"))
+    return planned
+
+
+def planned_rise(rise):
+    return R.load(os.path.join(BENCH, rise, "times.json"), {}).get("plans", 0)
+
+
 def collect():
     data = {"old": {}, "new": {}, "variability": {}}
     for exp in OLD:
@@ -63,11 +83,14 @@ def collect():
         data["new"][exp] = {"Frenetix": sim(base, exp, "default", 10), "BeamNG": sim(base, exp, "beamng", 10)}
     for exp in VARIABILITY:
         rise = f"{exp[:7]}_rise"
-        bars = {"HSCC": hscc(exp, 50), "Frenetix": sim(BENCH, exp, "default", 50),
-                "BeamNG": sim(BENCH, exp, "beamng", 50), "rise0.7, Frenetix": sim(BENCH, rise, "default", 50)}
+        p, pr = planned_restarts(exp), planned_rise(rise)
+        bars = {"HSCC": with_planned(hscc(exp, 50), planned_restarts(exp, hscc_run=True)),
+                "Frenetix": with_planned(sim(BENCH, exp, "default", 50), p),
+                "BeamNG": with_planned(sim(BENCH, exp, "beamng", 50), p),
+                "rise0.7, Frenetix": with_planned(sim(BENCH, rise, "default", 50), pr)}
         rb = sim(BENCH, rise, "beamng", 50, complete=True)
         if rb:
-            bars["rise0.7, BeamNG"] = rb
+            bars["rise0.7, BeamNG"] = with_planned(rb, pr)
         data["variability"][exp] = bars
     return data
 
@@ -78,4 +101,4 @@ if __name__ == "__main__":
     json.dump(data, open(os.path.join(OUT, "results.json"), "w"), indent=1)
     for group, exps in data.items():
         for exp, bars in exps.items():
-            print(group, exp, {m: (b["clean"], b["skipped"], b["collided"]) if b else None for m, b in bars.items()})
+            print(group, exp, {m: (b["clean"], b["skipped"], b["collided"], b.get("unplanned", 0)) if b else None for m, b in bars.items()})

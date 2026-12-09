@@ -5,7 +5,8 @@
 Writes result_bars/fig_examples.{pdf,png} (HSCC's examples and the new ones, 10 plans each) and
 result_bars/fig_variability.{pdf,png} (50 runs each), at the TCPS column width. Bar colour: who drove.
 Bar length: positive runs, solid when clean, light when a car skipped a waypoint, hatched when two
-cars collided. The rest of the bar, up to the requested runs, is not positive.
+cars collided. The rest of the bar, up to the requested runs: rejected by the monitor, and
+(variability only) runs that never got a plan.
 """
 import json
 import os
@@ -21,7 +22,7 @@ OUT = os.path.join(HERE, "result_bars")
 WIDTH = 395.8225 / 72
 COLOURS = {"HSCC": "#8c8c8c", "Frenetix": "#257de0", "BeamNG": "#f47230",
            "rise0.7, Frenetix": "#00b894", "rise0.7, BeamNG": "#6a4ce2"}
-REST, TEXT = "#ececec", "#191919"
+REST, UNPLANNED, TEXT = "#d9d9d9", "#f4f4f4", "#191919"
 OLD = {"exp_001": "Follow", "exp_002": "Overtake", "exp_003": "Overtake + 3rd actor",
        "exp_004": "Overtake + fixed lane", "exp_005": "Overtake + obstacle", "exp_006": "Change lane",
        "exp_007": "Dodge obstacle"}
@@ -49,8 +50,10 @@ def panel(ax, group, names, title):
             c = COLOURS[method]
             n = b["requested"]
             left = 0
+            unplanned = b.get("unplanned", 0)
+            rejected = n - b["clean"] - b["skipped"] - b["collided"] - unplanned
             for w, colour, hatch in ((b["clean"], c, None), (b["skipped"], light(c), None),
-                                     (b["collided"], c, "//////"), (n - b["clean"] - b["skipped"] - b["collided"], REST, None)):
+                                     (b["collided"], c, "//////"), (rejected, REST, None), (unplanned, UNPLANNED, None)):
                 if w:
                     ax.barh(y, w, left=left, height=0.78, color=colour, hatch=hatch, edgecolor="white", linewidth=0.5)
                 left += w
@@ -74,11 +77,13 @@ def panel(ax, group, names, title):
     ax.set_title(title, loc="left", fontsize=7.5)
 
 
-def legend(fig, y):
+def legend(fig, y, planning=False):
     key = [Patch(facecolor="#555555", label="positive"), Patch(facecolor=light("#555555"), label="positive, skipped a waypoint"),
            Patch(facecolor="#555555", hatch="//////", edgecolor="white", label="positive, cars collided"),
-           Patch(facecolor=REST, label="not positive")]
-    fig.legend(handles=key, loc="upper center", bbox_to_anchor=(0.5, y), ncol=4, frameon=False, fontsize=6.5,
+           Patch(facecolor=REST, label="rejected by the monitor")]
+    if planning:
+        key.append(Patch(facecolor=UNPLANNED, edgecolor="#bbbbbb", linewidth=0.5, label="no plan or timeout"))
+    fig.legend(handles=key, loc="upper center", bbox_to_anchor=(0.5, y), ncol=len(key), frameon=False, fontsize=6.5,
                handlelength=1.5, columnspacing=1.0)
 
 
@@ -101,9 +106,9 @@ def variability(data):
     group = data["variability"]
     n_bars = sum(1 for bars in group.values() for b in bars.values() if b)
     fig, ax = plt.subplots(figsize=(WIDTH, 0.6 + 0.135 * (n_bars + 1.35 * len(group))))
-    panel(ax, group, {e: OLD[e[:7]] for e in group}, "variability experiments, 50 runs each")
+    panel(ax, group, {e: OLD[e[:7]] for e in group}, "variability experiments, 50 runs requested each")
     fig.tight_layout()
-    legend(fig, 0.0)
+    legend(fig, 0.0, planning=True)
     save(fig, "fig_variability")
 
 
