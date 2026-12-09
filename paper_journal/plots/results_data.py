@@ -92,6 +92,9 @@ def collect():
         if rb:
             bars["rise0.7, BeamNG"] = with_planned(rb, pr)
         data["variability"][exp] = bars
+    data["planning"] = {exp: {"HSCC": R.paper_planning_seconds(exp),
+                              "now": R.load(os.path.join(BENCH, exp, "times.json"), {}).get("plan")}
+                        for exp in OLD + VARIABILITY}
     return data
 
 
@@ -100,5 +103,7 @@ if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     json.dump(data, open(os.path.join(OUT, "results.json"), "w"), indent=1)
     for group, exps in data.items():
+        if group == "planning":
+            continue
         for exp, bars in exps.items():
             print(group, exp, {m: (b["clean"], b["skipped"], b["collided"], b.get("unplanned", 0)) if b else None for m, b in bars.items()})

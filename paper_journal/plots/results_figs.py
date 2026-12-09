@@ -112,7 +112,42 @@ def variability(data):
     save(fig, "fig_variability")
 
 
+def planning(data):
+    times = data["planning"]
+    exps = list(times)
+    fig, ax = plt.subplots(figsize=(WIDTH, 2.9))
+    y = 0.0
+    ticks, labels = [], []
+    for k, exp in enumerate(exps):
+        if k == len(OLD):
+            y += 0.6
+        old, new = times[exp]["HSCC"], times[exp]["now"]
+        ax.barh(y - 0.2, old, height=0.38, color=COLOURS["HSCC"])
+        ax.barh(y + 0.2, new, height=0.38, color=COLOURS["Frenetix"])
+        ratio = old / new
+        note = f"{ratio:.1f}x faster" if ratio >= 1.1 else (f"{1 / ratio:.1f}x slower" if ratio <= 0.9 else "same")
+        ax.text(max(old, new) * 1.15, y, note, va="center", fontsize=6.5, color=TEXT)
+        ticks.append(y)
+        labels.append(OLD[exp[:7]] + (" (var.)" if exp.endswith("_b") else ""))
+        y += 1
+    ax.set_yticks(ticks, labels, fontsize=6.5)
+    ax.tick_params(axis="y", length=0)
+    ax.set_ylim(y - 0.4, -0.7)
+    ax.set_xscale("log")
+    ax.set_xlim(8, 1.5e5)
+    ax.set_xlabel("planning time for all plans of an experiment [s], log scale", fontsize=6.5)
+    for s in ("top", "right", "left"):
+        ax.spines[s].set_visible(False)
+    ax.spines["bottom"].set_color("#9c9c9c")
+    ax.legend(handles=[Patch(facecolor=COLOURS["HSCC"], label="HSCC"), Patch(facecolor=COLOURS["Frenetix"], label="now")],
+              loc="lower right", frameon=False, fontsize=6.5)
+    ax.set_title("planning time, HSCC against now (same machine)", loc="left", fontsize=7.5)
+    fig.tight_layout()
+    save(fig, "fig_planning")
+
+
 if __name__ == "__main__":
     data = json.load(open(os.path.join(OUT, "results.json")))
     examples(data)
     variability(data)
+    planning(data)

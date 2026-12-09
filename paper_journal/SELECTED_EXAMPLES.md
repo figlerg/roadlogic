@@ -17,6 +17,12 @@ simulators.
 | 6 | duration_nested | durations on two nested levels, a serial of two timed parallels | 10/10 (5 d) | 10/10 | [spec](benchmark/specs/duration_nested.osc) |
 | 7 | one_of_first_impossible | `one_of` whose first alternative is impossible: only planning every path finds a plan | 8/10 | 10/10 | [spec](benchmark/specs/one_of_first_impossible.osc) |
 
+![results of the seven, next to HSCC's examples](plots/result_bars/fig_examples.png)
+
+Right panel: the seven. Bar colour is who drove (Frenetix blue, BeamNG orange), length is positive
+runs: solid when clean, light when a car skipped a waypoint, hatched when two cars collided, grey not
+positive. Left panel, for comparison: HSCC's examples on the same code.
+
 \* Round C of the spec tuning: ego's two phases get `duration: [3s..6s]` and ego is behind car1 at
 the end of A, so it no longer changes lane right beside car1. The benchmark versions gave 9/10 and
 10/10 in Frenetix but 4/10 in BeamNG. Adopting them means copying the two specs to
