@@ -104,6 +104,13 @@ driving constants, which this scenario responds to.
 rise0.7 is not used in the RQ1 benchmark. The benchmark keeps HSCC's strategies so its numbers compare
 to the HSCC paper. rise0.7 is a separate result for RQ2 (the full study is `path_modes/README.md`).
 
+**The rise0.7 plans in simulation** (Frenetix, defaults, `benchmark/run_rise.py`), positive runs out of
+50 requested, against the restarts: 001 41 vs 45, 002 15 vs 37, 003 49 vs 36, 004 23 vs 1, 005 10 vs
+23, 006 50 vs 50, 007 22 vs 26. In total 210 of 350 against 218 of 350. rise0.7 never fails to plan.
+The restarts lose 42 runs on 004, 6 on 005 and 11 on 007 to timeouts or instances without a plan. Per
+planned run, rise0.7 is only ahead on 003 and 004. Why it is much worse on 002 and 005 is not analysed
+yet. BeamNG on the rise0.7 plans is running. Figure: `plots/result_bars/fig_variability.png`.
+
 ## RQ3 (new): keep, durations, and inconsistency detection
 
 **New examples (10 plans each, Frenetix / BeamNG).** All plan in under 1 minute.
