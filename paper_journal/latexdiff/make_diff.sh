@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# Build a latexdiff PDF of two versions of a paper.
+#
+# Usage: make_diff.sh OLD_DIR NEW_DIR OUT_DIR [MATH_MARKUP]
+#
+# OLD_DIR and NEW_DIR each hold a main.tex. NEW_DIR is copied to OUT_DIR, so
+# figures and the bibliography come from the new version. The diff is written
+# to OUT_DIR/diff.tex and compiled to OUT_DIR/diff.pdf. MATH_MARKUP is passed to
+# latexdiff --math-markup (fine by default, use coarse or whole if fine breaks
+# a formula). Accept revdiff marks first with accept_revdiff.py, latexdiff does
+# not know them.
+
+OLD=${1:?old dir}
+NEW=${2:?new dir}
+OUT=${3:?out dir}
+MATH=${4:-fine}
+TYPE=${TYPE:-CCHANGEBAR}
+MAIN=${MAIN:-main.tex}
+
+[ -e "$OUT" ] && { echo "$OUT exists, choose a new directory"; exit 1; }
+cp -r "$NEW" "$OUT" || exit 1
+OLD=$(cd "$OLD" && pwd)
+cd "$OUT" || exit 1
+
+latexdiff --flatten --encoding=utf8 --math-markup="$MATH" --type="$TYPE" \
+    "$OLD/$MAIN" "$MAIN" > diff.tex 2> latexdiff.log \
+    || { echo "latexdiff failed, see $OUT/latexdiff.log"; exit 1; }
+latexmk -pdf -interaction=nonstopmode -halt-on-error diff.tex > diff_build.log 2>&1 \
+    || { echo "compile failed, see $OUT/diff_build.log"; grep -m3 -A3 '^!' diff_build.log; exit 1; }
+echo "wrote $OUT/diff.pdf"
