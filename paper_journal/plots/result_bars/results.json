@@ -1,0 +1,491 @@
+{
+ "old": {
+  "exp_001": {
+   "HSCC": {
+    "requested": 10,
+    "clean": 10,
+    "skipped": 0,
+    "collided": 0,
+    "checked": true
+   },
+   "Frenetix": {
+    "requested": 10,
+    "clean": 8,
+    "skipped": 0,
+    "collided": 0,
+    "checked": true
+   },
+   "BeamNG": {
+    "requested": 10,
+    "clean": 10,
+    "skipped": 0,
+    "collided": 0,
+    "checked": true
+   }
+  },
+  "exp_002": {
+   "HSCC": {
+    "requested": 10,
+    "clean": 10,
+    "skipped": 0,
+    "collided": 0,
+    "checked": true
+   },
+   "Frenetix": {
+    "requested": 10,
+    "clean": 7,
+    "skipped": 0,
+    "collided": 3,
+    "checked": true
+   },
+   "BeamNG": {
+    "requested": 10,
+    "clean": 0,
+    "skipped": 0,
+    "collided": 9,
+    "checked": true
+   }
+  },
+  "exp_003": {
+   "HSCC": {
+    "requested": 10,
+    "clean": 10,
+    "skipped": 0,
+    "collided": 0,
+    "checked": true
+   },
+   "Frenetix": {
+    "requested": 10,
+    "clean": 0,
+    "skipped": 0,
+    "collided": 10,
+    "checked": true
+   },
+   "BeamNG": {
+    "requested": 10,
+    "clean": 0,
+    "skipped": 0,
+    "collided": 1,
+    "checked": true
+   }
+  },
+  "exp_004": {
+   "HSCC": {
+    "requested": 10,
+    "clean": 10,
+    "skipped": 0,
+    "collided": 0,
+    "checked": true
+   },
+   "Frenetix": {
+    "requested": 10,
+    "clean": 0,
+    "skipped": 5,
+    "collided": 4,
+    "checked": true
+   },
+   "BeamNG": {
+    "requested": 10,
+    "clean": 1,
+    "skipped": 0,
+    "collided": 0,
+    "checked": true
+   }
+  },
+  "exp_005": {
+   "HSCC": {
+    "requested": 10,
+    "clean": 10,
+    "skipped": 0,
+    "collided": 0,
+    "checked": true
+   },
+   "Frenetix": {
+    "requested": 10,
+    "clean": 10,
+    "skipped": 0,
+    "collided": 0,
+    "checked": true
+   },
+   "BeamNG": {
+    "requested": 10,
+    "clean": 0,
+    "skipped": 0,
+    "collided": 0,
+    "checked": true
+   }
+  },
+  "exp_006": {
+   "HSCC": {
+    "requested": 10,
+    "clean": 10,
+    "skipped": 0,
+    "collided": 0,
+    "checked": true
+   },
+   "Frenetix": {
+    "requested": 10,
+    "clean": 10,
+    "skipped": 0,
+    "collided": 0,
+    "checked": true
+   },
+   "BeamNG": {
+    "requested": 10,
+    "clean": 10,
+    "skipped": 0,
+    "collided": 0,
+    "checked": true
+   }
+  },
+  "exp_007": {
+   "HSCC": {
+    "requested": 10,
+    "clean": 10,
+    "skipped": 0,
+    "collided": 0,
+    "checked": true
+   },
+   "Frenetix": {
+    "requested": 10,
+    "clean": 2,
+    "skipped": 0,
+    "collided": 5,
+    "checked": true
+   },
+   "BeamNG": {
+    "requested": 10,
+    "clean": 9,
+    "skipped": 0,
+    "collided": 1,
+    "checked": true
+   }
+  }
+ },
+ "new": {
+  "keep_scenario_scope": {
+   "Frenetix": {
+    "requested": 10,
+    "clean": 10,
+    "skipped": 0,
+    "collided": 0,
+    "checked": true
+   },
+   "BeamNG": {
+    "requested": 10,
+    "clean": 10,
+    "skipped": 0,
+    "collided": 0,
+    "checked": true
+   }
+  },
+  "keep_phase_scope": {
+   "Frenetix": {
+    "requested": 10,
+    "clean": 7,
+    "skipped": 3,
+    "collided": 0,
+    "checked": true
+   },
+   "BeamNG": {
+    "requested": 10,
+    "clean": 10,
+    "skipped": 0,
+    "collided": 0,
+    "checked": true
+   }
+  },
+  "keep_lane_modifier": {
+   "Frenetix": {
+    "requested": 10,
+    "clean": 4,
+    "skipped": 6,
+    "collided": 0,
+    "checked": true
+   },
+   "BeamNG": {
+    "requested": 10,
+    "clean": 10,
+    "skipped": 0,
+    "collided": 0,
+    "checked": true
+   }
+  },
+  "keep_relational_distance": {
+   "Frenetix": {
+    "requested": 10,
+    "clean": 10,
+    "skipped": 0,
+    "collided": 0,
+    "checked": true
+   },
+   "BeamNG": {
+    "requested": 10,
+    "clean": 10,
+    "skipped": 0,
+    "collided": 0,
+    "checked": true
+   }
+  },
+  "speed_relative": {
+   "Frenetix": {
+    "requested": 10,
+    "clean": 10,
+    "skipped": 0,
+    "collided": 0,
+    "checked": true
+   },
+   "BeamNG": {
+    "requested": 10,
+    "clean": 8,
+    "skipped": 0,
+    "collided": 2,
+    "checked": true
+   }
+  },
+  "duration_nested": {
+   "Frenetix": {
+    "requested": 10,
+    "clean": 5,
+    "skipped": 5,
+    "collided": 0,
+    "checked": true
+   },
+   "BeamNG": {
+    "requested": 10,
+    "clean": 8,
+    "skipped": 0,
+    "collided": 2,
+    "checked": true
+   }
+  },
+  "one_of_first_impossible": {
+   "Frenetix": {
+    "requested": 10,
+    "clean": 8,
+    "skipped": 0,
+    "collided": 0,
+    "checked": true
+   },
+   "BeamNG": {
+    "requested": 10,
+    "clean": 10,
+    "skipped": 0,
+    "collided": 0,
+    "checked": true
+   }
+  }
+ },
+ "variability": {
+  "exp_001_b": {
+   "HSCC": {
+    "requested": 50,
+    "clean": 50,
+    "skipped": 0,
+    "collided": 0,
+    "checked": true
+   },
+   "Frenetix": {
+    "requested": 50,
+    "clean": 24,
+    "skipped": 16,
+    "collided": 5,
+    "checked": true
+   },
+   "BeamNG": {
+    "requested": 50,
+    "clean": 34,
+    "skipped": 0,
+    "collided": 3,
+    "checked": true
+   },
+   "rise0.7, Frenetix": {
+    "requested": 50,
+    "clean": 35,
+    "skipped": 5,
+    "collided": 1,
+    "checked": true
+   }
+  },
+  "exp_002_b": {
+   "HSCC": {
+    "requested": 50,
+    "clean": 35,
+    "skipped": 0,
+    "collided": 0,
+    "checked": true
+   },
+   "Frenetix": {
+    "requested": 50,
+    "clean": 18,
+    "skipped": 4,
+    "collided": 15,
+    "checked": true
+   },
+   "BeamNG": {
+    "requested": 50,
+    "clean": 8,
+    "skipped": 0,
+    "collided": 29,
+    "checked": true
+   },
+   "rise0.7, Frenetix": {
+    "requested": 50,
+    "clean": 12,
+    "skipped": 1,
+    "collided": 2,
+    "checked": true
+   }
+  },
+  "exp_003_b": {
+   "HSCC": {
+    "requested": 50,
+    "clean": 39,
+    "skipped": 0,
+    "collided": 0,
+    "checked": true
+   },
+   "Frenetix": {
+    "requested": 50,
+    "clean": 5,
+    "skipped": 19,
+    "collided": 12,
+    "checked": true
+   },
+   "BeamNG": {
+    "requested": 50,
+    "clean": 3,
+    "skipped": 0,
+    "collided": 25,
+    "checked": true
+   },
+   "rise0.7, Frenetix": {
+    "requested": 50,
+    "clean": 45,
+    "skipped": 3,
+    "collided": 1,
+    "checked": true
+   }
+  },
+  "exp_004_b": {
+   "HSCC": {
+    "requested": 50,
+    "clean": 4,
+    "skipped": 0,
+    "collided": 0,
+    "checked": true
+   },
+   "Frenetix": {
+    "requested": 50,
+    "clean": 1,
+    "skipped": 0,
+    "collided": 0,
+    "checked": true
+   },
+   "BeamNG": {
+    "requested": 50,
+    "clean": 1,
+    "skipped": 0,
+    "collided": 3,
+    "checked": true
+   },
+   "rise0.7, Frenetix": {
+    "requested": 50,
+    "clean": 5,
+    "skipped": 3,
+    "collided": 15,
+    "checked": true
+   }
+  },
+  "exp_005_b": {
+   "HSCC": {
+    "requested": 50,
+    "clean": 24,
+    "skipped": 0,
+    "collided": 0,
+    "checked": true
+   },
+   "Frenetix": {
+    "requested": 50,
+    "clean": 5,
+    "skipped": 3,
+    "collided": 15,
+    "checked": true
+   },
+   "BeamNG": {
+    "requested": 50,
+    "clean": 3,
+    "skipped": 0,
+    "collided": 40,
+    "checked": true
+   },
+   "rise0.7, Frenetix": {
+    "requested": 50,
+    "clean": 3,
+    "skipped": 4,
+    "collided": 3,
+    "checked": true
+   }
+  },
+  "exp_006_b": {
+   "HSCC": {
+    "requested": 50,
+    "clean": 50,
+    "skipped": 0,
+    "collided": 0,
+    "checked": true
+   },
+   "Frenetix": {
+    "requested": 50,
+    "clean": 50,
+    "skipped": 0,
+    "collided": 0,
+    "checked": true
+   },
+   "BeamNG": {
+    "requested": 50,
+    "clean": 49,
+    "skipped": 0,
+    "collided": 1,
+    "checked": true
+   },
+   "rise0.7, Frenetix": {
+    "requested": 50,
+    "clean": 50,
+    "skipped": 0,
+    "collided": 0,
+    "checked": true
+   }
+  },
+  "exp_007_b": {
+   "HSCC": {
+    "requested": 50,
+    "clean": 26,
+    "skipped": 0,
+    "collided": 0,
+    "checked": true
+   },
+   "Frenetix": {
+    "requested": 50,
+    "clean": 5,
+    "skipped": 0,
+    "collided": 21,
+    "checked": true
+   },
+   "BeamNG": {
+    "requested": 50,
+    "clean": 15,
+    "skipped": 0,
+    "collided": 24,
+    "checked": true
+   },
+   "rise0.7, Frenetix": {
+    "requested": 50,
+    "clean": 9,
+    "skipped": 0,
+    "collided": 13,
+    "checked": true
+   }
+  }
+ }
+}
