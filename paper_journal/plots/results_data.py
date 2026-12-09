@@ -22,7 +22,7 @@ sys.path[:0] = [os.path.join(ROOT, "paper_journal", "benchmark")]
 import report as R  # noqa: E402
 
 OLD = ["exp_001", "exp_002", "exp_003", "exp_004", "exp_005", "exp_006", "exp_007"]
-# the selection of SELECTED_EXAMPLES.md, with the round C specs where they are used
+# the selection in section B of tests/demo.ipynb, with the round C specs where they are used
 NEW = [("keep_scenario_scope", BENCH), ("keep_phase_scope", TUNED), ("keep_lane_modifier", TUNED),
        ("keep_relational_distance", BENCH), ("speed_relative", BENCH), ("duration_nested", BENCH),
        ("one_of_first_impossible", BENCH)]
