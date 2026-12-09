@@ -1,5 +1,7 @@
 # What the journal results say
 
+As PDF: [pdf/RESULTS.pdf](pdf/RESULTS.pdf). Rebuild with `bash paper_journal/render_docs.sh`.
+
 One claim per point, each with its evidence. Numbers: Frenetix with the defaults, final benchmark of
 2026-12-05, BeamNG on the same plans. All numbers and their derivation:
 [RESULTS_detailed.md](RESULTS_detailed.md). Where we are below HSCC and how to frame it:

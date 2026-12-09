@@ -1,5 +1,7 @@
 # New examples for the paper: proposed selection
 
+As PDF: [pdf/SELECTED_EXAMPLES.pdf](pdf/SELECTED_EXAMPLES.pdf). Rebuild with `bash paper_journal/render_docs.sh`.
+
 Seven examples that drive in simulation, one per feature, plus the four inconsistent specifications
 (planning only). Results: positive runs out of 10, Frenetix (defaults) and BeamNG on the same plans.
 "d" counts positives in which a car skipped a waypoint. All of them have a 10/10 or near in both

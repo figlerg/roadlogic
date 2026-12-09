@@ -1,5 +1,7 @@
 # What the journal results say
 
+As PDF: [pdf/RESULTS_detailed.pdf](pdf/RESULTS_detailed.pdf). Rebuild with `bash paper_journal/render_docs.sh`.
+
 A reading of the final results for writing the experiments chapter. All numbers come from saved
 results: the benchmark of 2026-12-05 (`benchmark/out/`, tables in `plots/tables/paper_tables.md`),
 BeamNG on the same plans (`beamng/beamng_2026-12-05_plain.jsonl`, `beamng/beamng_2026-12-06_variability_all.jsonl`)

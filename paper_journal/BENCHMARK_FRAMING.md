@@ -1,5 +1,7 @@
 # The HSCC benchmark rerun: where the numbers differ from HSCC, and how to frame it
 
+As PDF: [pdf/BENCHMARK_FRAMING.pdf](pdf/BENCHMARK_FRAMING.pdf). Rebuild with `bash paper_journal/render_docs.sh`.
+
 For the experiments chapter. Numbers are Frenetix with the default settings, from the final benchmark
 (2026-12-05, `plots/tables/paper_tables.md`). Every change since HSCC and its effect is in
 [benchmark/CHANGES.md](benchmark/CHANGES.md).
