@@ -43,7 +43,17 @@ The HSCC source in `docs/paper` (22 `\rnew`, 13 `\rold`, 31 `\rchange`, 1 `\rcom
   dropped mark reproduces the `[clean]` PDF pixel for pixel, so the parser itself is exact.
 - A changed inline formula plus added text in Section 4.2 gives a correct diff PDF.
 
+## On Overleaf
+
+`diff.tex` is flattened (all `\input` files inlined), so it can be uploaded on its own into the journal's
+Overleaf project, next to `main.tex`. It uses the project's figures and `bibliography.bib`. Compile it by
+choosing it as the main document (Menu, Main document), and switch back to `main.tex` afterwards.
+
 ## Known limits
+
+- acmart's `acks` and `CCSXML` and the `comment` environment only end at a line that holds nothing but
+  `\end{name}`. latexdiff can put its marks on that line, which swallows the rest of the file.
+  `make_diff.sh` moves them off (found on the TCPS freeze of 2026-12-10).
 
 - latexdiff treats inline math `$...$` as one word, so a change anywhere in it shows the whole
   old and new formula. Token-level markup (`--math-markup=fine`) applies to display math only.

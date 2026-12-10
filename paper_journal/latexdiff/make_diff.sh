@@ -25,6 +25,12 @@ cd "$OUT" || exit 1
 latexdiff --flatten --encoding=utf8 --math-markup="$MATH" --type="$TYPE" \
     "$OLD/$MAIN" "$MAIN" > diff.tex 2> latexdiff.log \
     || { echo "latexdiff failed, see $OUT/latexdiff.log"; exit 1; }
+# Environments of the comment package (comment, and acmart's CCSXML and acks) only end at a line that holds
+# nothing but \end{name}. latexdiff appends "%DIF >" to such lines in added text, which swallows the rest of
+# the file. The mark is dropped from every line that only begins or ends an environment.
+sed -i -E 's/^[[:space:]]*(\\(begin|end)\{[A-Za-z*]+\})[[:space:]]*%DIF.*$/\1/' diff.tex
+# latexdiff can also put text in front of such an \end (its own closing brace), so it goes on a line of its own.
+sed -i -E 's/^(.*[^[:space:]].*)(\\end\{(comment|CCSXML|acks)\})[[:space:]]*$/\1\n\2/' diff.tex
 latexmk -pdf -interaction=nonstopmode -halt-on-error diff.tex > diff_build.log 2>&1 \
     || { echo "compile failed, see $OUT/diff_build.log"; grep -m3 -A3 '^!' diff_build.log; exit 1; }
 echo "wrote $OUT/diff.pdf"
