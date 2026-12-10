@@ -16,12 +16,12 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 from matplotlib.colors import to_rgb  # noqa: E402
 from matplotlib.patches import Patch  # noqa: E402
+from plot_config import COLUMN_IN, METHOD_COLOURS, paper_style, tex  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "result_bars")
-WIDTH = 395.8225 / 72
-COLOURS = {"HSCC": "#8c8c8c", "Frenetix": "#257de0", "BeamNG": "#f47230",
-           "rise0.7, Frenetix": "#00b894", "rise0.7, BeamNG": "#6a4ce2"}
+WIDTH = COLUMN_IN
+COLOURS = METHOD_COLOURS
 REST, UNPLANNED, TEXT = "#d9d9d9", "#f4f4f4", "#191919"
 OLD = {"exp_001": "Follow", "exp_002": "Overtake", "exp_003": "Overtake + 3rd actor",
        "exp_004": "Overtake + fixed lane", "exp_005": "Overtake + obstacle", "exp_006": "Change lane",
@@ -31,7 +31,7 @@ NEW = {"keep_scenario_scope": "keep, whole scenario", "keep_phase_scope": "keep,
        "speed_relative": "relative speed", "duration_nested": "nested durations",
        "one_of_first_impossible": "one_of, first impossible"}
 
-plt.rcParams.update({"font.size": 7, "font.family": "serif", "hatch.color": "white", "hatch.linewidth": 0.8})
+paper_style(**{"hatch.color": "white", "hatch.linewidth": 0.8})
 
 
 def light(colour, amount=0.55):
@@ -63,10 +63,10 @@ def panel(ax, group, names, title):
             labels.append(method)
             y += 1
         y += 0.35
-    ax.set_yticks(ticks, labels, fontsize=6.5)
+    ax.set_yticks(ticks, [tex(l) for l in labels], fontsize=6.5)
     ax.tick_params(axis="y", length=0)
     for h, name in heads:
-        ax.text(0, h + 0.15, name, fontsize=7, fontweight="bold", va="center", color=TEXT)
+        ax.text(0, h + 0.15, r"\textbf{" + tex(name) + "}", fontsize=7, va="center", color=TEXT)
     ax.set_ylim(y - 0.6, -0.8)
     n = next(b for bars in group.values() for b in bars.values() if b)["requested"]
     ax.set_xlim(0, n * 1.07)

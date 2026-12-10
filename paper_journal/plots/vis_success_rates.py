@@ -19,13 +19,8 @@ from collections import defaultdict
 import numpy as np
 
 # LaTeX-friendly settings
-rcParams.update({
-    "text.usetex": True,
-    "font.family": "serif",
-    "font.serif": ["Computer Modern Roman"],
-    "pdf.fonttype": 42,
-    "ps.fonttype": 42,
-})
+from plot_config import latex_fonts  # noqa: E402  the paper's fonts (acmart), never Type 3
+rcParams.update(latex_fonts())
 
 # Compact ACM-like sizing
 rcParams.update({

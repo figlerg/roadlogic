@@ -64,7 +64,7 @@ def total_seconds(folder, pattern):
     return max(totals, default=0)
 
 
-COLUMN_IN = 395.8225 / 72.27     # TCPS column width in inches
+from plot_config import COLUMN_IN  # noqa: E402  TCPS column width in inches
 
 
 def draw(folder, split_deviated, time_ymax, journal=False):
