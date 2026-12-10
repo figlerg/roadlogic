@@ -44,7 +44,7 @@ query(H) for their horizon and added again when the horizon grows. The step-1 co
 strict do not depend on the horizon.
 
 Prints one JSON line: plans, seconds, mean and max pairwise similarity with the paper's matrix code,
-the plan lengths, and for rise the theta each plan was found under. Plans along the shortest path.
+the plan lengths, and per plan in order the bound it was found under and its horizon (per_plan). Plans along the shortest path.
 Run from the repository root with the venv active.
 """
 import contextlib, io, json, os, sys, tempfile, time, warnings
@@ -269,4 +269,5 @@ print(json.dumps({"spec": SPEC.split("/")[-3] if "experiments_src" in SPEC else 
                   "mean_similarity": mean, "max_similarity": worst,
                   "lengths": sorted({p.max_t for p in plans}),
                   "thetas": sorted(set(thetas)) if METHOD.startswith("rise") else None,
+                  "per_plan": [[t, p.max_t] for t, p in zip(thetas, plans)],  # bound and horizon of each plan, in order
                   "controller": os.path.basename(RULES[0]), "curve": curve}))
