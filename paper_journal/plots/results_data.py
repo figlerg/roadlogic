@@ -5,8 +5,8 @@
 Writes paper_journal/plots/result_bars/results.json, read by results_figs.py. Each bar counts the
 requested runs as clean positive, positive with a skipped waypoint, positive with a collision, and
 rejected by the monitor, and not planned (no plan exists, or planning timed out). A positive run with both a collision and a skipped
-waypoint counts as a collision. Skipped waypoints are only detected for Frenetix. The HSCC runs were
-not checked for either.
+waypoint counts as a collision. Skipped waypoints are only detected for Frenetix. HSCC's runs got the
+collision check afterwards (benchmark/hscc_collisions.py), skipped waypoints were not recorded for them.
 """
 import json
 import os
@@ -29,13 +29,14 @@ NEW = [("keep_scenario_scope", BENCH), ("keep_phase_scope", TUNED), ("keep_lane_
 VARIABILITY = [f"{e}_b" for e in OLD]
 
 
-def counts(log_path, requested):
-    """One bar from a summary_log.json, or None if there is none."""
+def counts(log_path, requested, crashed=None):
+    """One bar from a summary_log.json, or None if there is none. crashed: run names with a collision,
+    for runs whose summary predates the collision check (HSCC)."""
     if not os.path.exists(log_path):
         return None
     log = json.load(open(log_path))
     pos = set(log.get("positive traces", []))
-    collided = set(log.get("positive collided traces", [])) & pos
+    collided = set(log.get("positive collided traces", crashed or [])) & pos
     skipped = (set(log.get("positive deviated traces", [])) & pos) - collided
     if not pos and log.get("num_positive_traces"):  # HSCC logs only have the count
         return {"requested": requested, "clean": log["num_positive_traces"], "skipped": 0, "collided": 0,
@@ -44,8 +45,13 @@ def counts(log_path, requested):
             "collided": len(collided), "checked": True}
 
 
+HSCC_COLLISIONS = os.path.join(ROOT, "paper_journal", "benchmark", "hscc_collisions.json")
+
+
 def hscc(exp, requested):
-    return counts(os.path.join(HSCC, exp, "out", "cr_simulations", "summary_log.json"), requested)
+    """HSCC's runs, with the current collision check run on them afterwards (hscc_collisions.py)."""
+    crashed = json.load(open(HSCC_COLLISIONS)).get(exp, {}) if os.path.exists(HSCC_COLLISIONS) else {}
+    return counts(os.path.join(HSCC, exp, "out", "cr_simulations", "summary_log.json"), requested, set(crashed))
 
 
 def sim(base, exp, simulator, requested, complete=False):
