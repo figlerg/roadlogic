@@ -6,7 +6,8 @@ backend writes, so metrics, monitor and summary run on it unchanged.
 The road is the CommonRoad road (road.py) on a flat part of a BeamNG level (road.LEVELS), in the same x, y coordinates. Each
 moving car follows its plan as a timed script with BeamNG's AI (map_plan_beamng), a static one is parked.
 The simulation runs in fixed steps (deterministic, PHYSICS_HZ) and records every car every 0.1 s: the
-centre of its bounding box, its heading and its speed. Output: <out>/simulation_00001/executed_scenario.xml
+centre of its bounding box, its heading, its speed and its damage (BeamNG's damage sensor). Two cars collide
+when both take damage at the same time while close (contacts()). Output: <out>/simulation_00001/executed_scenario.xml
 (cut where the first car leaves the CommonRoad lanes), beamng_trace.json (the whole recording, with the
 scripts) and beamng_NNN.log, the simulator's log. Session runs many scenarios, one BeamNG process each.
 """
@@ -41,12 +42,14 @@ def build_scenario(bng, layout, agents, name="roadlogic"):
     # This build and make the scenario in BeamNG
     # TODO For complex scenarios, we need to ensure the map is rebuilt
     from beamngpy import Scenario, Vehicle
+    from beamngpy.sensors import Damage
     from commonroad_extensions.beamng.road import add_to_scenario
     scenario = Scenario(layout["level"], name)
     add_to_scenario(scenario, layout)
     vehicles = {}
     for k, (name, a) in enumerate(agents.items()):          # colours as in the plots: C0, C1, ...
         vehicles[name] = Vehicle(f"rl_{name}", model=MODEL, color=COLOURS[k % len(COLOURS)])   # the level may have an object called "obstacle"
+        vehicles[name].sensors.attach("damage", Damage())      # read with every poll in observe(), no extra round trip
         s = a["spawn"]
         scenario.add_vehicle(vehicles[name], pos=(s["x"], s["y"], layout["z"] + SPAWN_Z), rot_quat=heading_quat(s["heading"]))
     scenario.make(bng)
@@ -129,17 +132,40 @@ def observe(vehicle, offset, ground_z):
     return float(centre[0]), float(centre[1]), math.atan2(fwd[1], fwd[0]), float(math.hypot(v[0], v[1]))
 
 
+DAMAGE_RISE = 1.0             # damage sensor units, a rise above this between two samples is a contact
+CONTACT_RANGE = CAR_LENGTH + 1.0   # centres closer than this [m] when two cars take damage together
+
+
+def contacts(trace, damage, window=1):
+    """The first time [s] each pair of cars touched, as {"car_a/car_b": t}, from BeamNG's damage sensor: both
+    cars' damage rises by more than DAMAGE_RISE within `window` samples of each other while their centres are
+    closer than CONTACT_RANGE. A car that hits a kerb or a barrier alone has no partner, so it does not count."""
+    rises = {car: [k for (k, d0), (_, d1) in zip(rows, rows[1:]) if d1 - d0 > DAMAGE_RISE] for car, rows in damage.items()}
+    where = {car: {r[0]: r for r in rows} for car, rows in trace.items()}
+    names, out = list(damage), {}
+    for i, a in enumerate(names):
+        for b in names[i + 1:]:
+            for k in rises[a]:
+                partner = [m for m in rises[b] if abs(m - k) <= window]
+                ra, rb = where[a].get(k), where[b].get(k)
+                if partner and ra and rb and math.hypot(ra[1] - rb[1], ra[2] - rb[2]) < CONTACT_RANGE:
+                    out[f"{a}/{b}"] = round(min(k, partner[0]) / 10, 1)
+                    break
+    return out
+
+
 def run(bng, layout, plan, dt=0.1, recorder=None, name="roadlogic", max_wall=900):
-    """Drive the plan and return {agent: [(time step, x, y, heading, speed), ...]}. A video.Recorder
-    takes a frame per step. Fails after max_wall seconds of wall time."""
+    """Drive the plan and return the trace {agent: [(time step, x, y, heading, speed), ...]} and the damage
+    {agent: [(time step, damage), ...]}. A video.Recorder takes a frame per step. Fails after max_wall seconds
+    of wall time."""
     import time
     start = time.time()
     agents = plan["agents"]
 
     # Make the scenario in BeamNG and return the vehicles in it
     # TODO Add Timer and Damage sensors
-    #  CLAUDE REPLY: agreed, the damage sensor is the next step (now collisions() checks car outlines in the trace,
-    #  which also flags near misses). No timer needed: deterministic mode, we step the simulation ourselves
+    #  CLAUDE REPLY: the damage sensor is attached in build_scenario() and gives the collisions (contacts()). No
+    #  timer needed: deterministic mode, we step the simulation ourselves
     vehicles = build_scenario(bng, layout, agents, name)
 
     # Initialization of the AIs.
@@ -168,14 +194,16 @@ def run(bng, layout, plan, dt=0.1, recorder=None, name="roadlogic", max_wall=900
     #  CLAUDE REPLY: in deterministic mode simulated time only moves when we step, a sample is exactly every dt
     steps = int(round(end / dt))
     trace = {name: [] for name in agents}
+    damage = {name: [] for name in agents}
     focus = "ego" if "ego" in agents else next(iter(agents))       # the car the video follows
     followed = vehicles[focus]
     road_y = [r for r in layout["roads"] if r["name"] == "asphalt"][0]["nodes"][0][1]
     for k in range(steps + 1):
         for name, veh in vehicles.items():
             # TODO observe misses the damage sensor/collision
-            #  CLAUDE REPLY: see above, collisions come from the trace for now (collisions())
+            #  CLAUDE REPLY: observe() polls the sensors, the damage sensor is read from the same poll
             trace[name].append((k,) + observe(veh, offsets[name], layout["z"]))
+            damage[name].append((k, float(veh.sensors["damage"]["damage"] or 0.0)))
         if recorder:                          # extra frames between the recorded steps, for a smooth video
             for sub in range(recorder.substeps):
                 x = trace[focus][-1][1] if not sub else centre_x(followed, offsets[focus])   # the same point as the trace
@@ -186,7 +214,7 @@ def run(bng, layout, plan, dt=0.1, recorder=None, name="roadlogic", max_wall=900
             bng.control.step(int(round(PHYSICS_HZ * dt)))
         if time.time() - start > max_wall:
             raise TimeoutError(f"{name}: over {max_wall} s of wall time at step {k} of {steps}")
-    return trace
+    return trace, damage
 
 
 def on_road_steps(scenario, trace):
@@ -277,7 +305,7 @@ class Session:
         self.since_start += 1
         try:
             recorder = Recorder(self.bng, os.path.splitext(video)[0] + "_frames") if video else None
-            trace = run(self.bng, self.layout, plan, recorder=recorder, name=f"roadlogic_{self.count:04d}")
+            trace, damage = run(self.bng, self.layout, plan, recorder=recorder, name=f"roadlogic_{self.count:04d}")
             if recorder:
                 recorder.finish(video)
         except Exception:
@@ -286,8 +314,8 @@ class Session:
         sim = os.path.join(out, "simulation_00001")
         os.makedirs(sim, exist_ok=True)
         with open(os.path.join(sim, "beamng_trace.json"), "w") as f:
-            json.dump({"agents": plan["agents"], "trace": trace, "off_road": off_road(self.layout, trace),
-                       "collisions": collisions(trace)}, f)
+            json.dump({"agents": plan["agents"], "trace": trace, "damage": damage, "off_road": off_road(self.layout, trace),
+                       "collisions": contacts(trace, damage), "collisions_outline": collisions(trace)}, f)
         write_executed(cr_scenario, plan["agents"], trace, os.path.join(sim, "executed_scenario.xml"))
         return os.path.join(sim, "executed_scenario.xml")
 

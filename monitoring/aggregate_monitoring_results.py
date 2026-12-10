@@ -10,11 +10,17 @@ from monitoring.plan_deviation import missed_waypoints
 
 
 def run_collisions(gen_folder):
-    """Pairs of cars whose outlines overlap in a run, {"a/b": first time [s]}, from its executed scenario.
-    The monitor checks the specification, not safety, so this is reported next to the verdict."""
+    """Pairs of cars that touched in a run, {"a/b": first time [s]}. The monitor checks the specification, not
+    safety, so this is reported next to the verdict. A simulator that reports its own collisions (BeamNG's damage
+    sensor, in beamng_trace.json) is taken at its word. Otherwise the car outlines in the executed scenario are
+    checked, with the car size stored there."""
     found = {}
     for xml in sorted(glob.glob(os.path.join(gen_folder, "simulation_*", "executed_scenario.xml"))):
         try:
+            own = os.path.join(os.path.dirname(xml), "beamng_trace.json")
+            if os.path.exists(own):
+                found.update(json.load(open(own)).get("collisions", {}))
+                continue
             found.update(collisions(trace_from_executed(xml), sizes_from_executed(xml)))
         except Exception as e:      # a broken trace must not stop the summary
             print(f"collision check failed for {xml}: {e!r}")
