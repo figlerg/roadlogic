@@ -132,18 +132,26 @@ This repository is maintained by Felix Gigler and Alessio Gambi.
 
 ## Citation
 
-If you use RoadLogic in academic work, please cite our forthcoming paper:
+If you use RoadLogic in academic work, please cite our HSCC'26 paper:
 
 ````bibtex
-@inproceedings{bartocci2026roadlogic,
-  title     = {Declarative Scenario-based Testing with RoadLogic},
-  author    = {Bartocci, Ezio and Gambi, Alessio and Gigler, Felix and Mateis, Cristinel and Ni\v{c}kovi\'{c}, Dejan},
-  booktitle = {Proceedings of the 29th ACM International Conference on Hybrid Systems: Computation and Control (HSCC)},
-  year      = {2026},
-  note      = {To appear}
+@inproceedings{roadlogic2026,
+author = {Bartocci, Ezio and Gambi, Alessio and Gigler, Felix and Mateis, Cristinel and Ni{\v c}kovi{\'c}, Dejan},
+title = {Declarative Scenario-based Testing with RoadLogic},
+year = {2026},
+isbn = {9798400725661},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+url = {https://doi.org/10.1145/3801146.3805660},
+doi = {10.1145/3801146.3805660},
+abstract = {Scenario-based testing is a key method for cost-effective and safe validation of autonomous vehicles (AVs). Existing approaches rely on imperative scenario definitions, requiring developers to manually enumerate numerous variants to achieve coverage. Declarative languages, such as ASAM OpenSCENARIO DSL (OS2), raise the abstraction level but lack systematic methods for instantiating concrete and specification-compliant scenarios. To our knowledge, currently, no open-source solution provides this capability. We present RoadLogic that bridges declarative OS2 specifications and executable scenarios. It uses Answer Set Programming to generate abstract plans satisfying scenario constraints, motion planning to refine the plans into feasible trajectories, and specification-based monitoring to verify correctness. We evaluate RoadLogic on instantiating representative OS2 scenarios executed in the CommonRoad framework. Results show that RoadLogic consistently produces realistic, specification-satisfying simulations within minutes and captures diverse behavioral variants through parameter sampling, thus opening the door to systematic scenario-based testing for autonomous driving systems.},
+booktitle = {Proceedings of the 29th ACM International Conference on Hybrid Systems: Computation and Control},
+articleno = {4},
+numpages = {11},
+location = {Saint Malo, France},
+series = {HSCC '26}
 }
 ````
-Read the preprint [here](https://arxiv.org/pdf/2603.09455). Will be updated once the HSCC proceedings are available. 
 
 ---
 
