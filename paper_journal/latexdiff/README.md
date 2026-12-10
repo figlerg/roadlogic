@@ -2,6 +2,19 @@
 
 Two scripts to replace revdiff marks with a latexdiff PDF against the HSCC version.
 
+## The everyday way
+
+Edit in Overleaf as usual, without revdiff marks. For a diff PDF, download the source (Overleaf: Menu,
+Download, Source), put the zip in `exports/` and run
+
+```
+bash paper_journal/latexdiff/diff_from_zip.sh exports/<download>.zip
+```
+
+This writes `exports/<download>_diff.pdf`. The baseline is the HSCC camera-ready source in `docs/paper`
+(local only, gitignored, the HSCC Overleaf project is its backup). The rest of this file is what the
+script does underneath.
+
 ## Switching over, once
 
 1. Freeze the baseline. Take the HSCC camera-ready source and accept its revdiff marks:
