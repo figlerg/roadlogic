@@ -10,26 +10,26 @@ BeamNG runs the same plans, all of them (Frenetix on the same plans in brackets 
 | exp | scenario | planned/no plan/timeout | plan s HSCC | plan s now | positive HSCC | positive Frenetix | Frenetix collisions | positive BeamNG | BeamNG collisions |
 |---|---|---|---|---|---|---|---|---|---|
 | 001-b | Follow | 10/0/0 | 24 | 25 | 10/10 | 8/10 | 0 | 10/10 | 0 |
-| 002-b | Overtake | 10/0/0 | 39 | 25 | 10/10 | 10/10 | 3 | 9/10 | 10 |
-| 003-b | Overtake + 3rd actor | 10/0/0 | 54 | 36 | 10/10 | 10/10 | 10 | 1/10 | 10 |
-| 004-b | Overtake + fixed lane | 10/0/0 | 2731 | 319 | 10/10 | 9/10 (9 d) | 5 | 1/10 | 1 |
+| 002-b | Overtake | 10/0/0 | 39 | 25 | 10/10 | 10/10 | 0 | 9/10 | 10 |
+| 003-b | Overtake + 3rd actor | 10/0/0 | 54 | 36 | 10/10 | 10/10 | 0 | 1/10 | 10 |
+| 004-b | Overtake + fixed lane | 10/0/0 | 2731 | 319 | 10/10 | 9/10 (9 d) | 1 | 1/10 | 1 |
 | 005-b | Overtake + obstacle | 10/0/0 | 95 | 42 | 10/10 | 10/10 | 0 | 0/10 | 10 |
 | 006-b | Change lane | 10/0/0 | 25 | 26 | 10/10 | 10/10 | 0 | 10/10 | 0 |
-| 007-b | Dodge obstacle | 10/0/0 | 19 | 29 | 10/10 | 7/10 | 8 | 10/10 | 1 |
-| 001-r | Follow (var.) | 50/0/0 | 377 | 145 | 50/50 | 45/50 (16 d) | 10 | 37/50 [45/50] | 3 |
-| 002-r | Overtake (var.) | 50/0/0 | 830 | 1083 | 35/50 | 37/50 (6 d) | 27 | 37/50 [37/50] | 42 |
-| 003-r | Overtake + 3rd actor (var.) | 50/0/0 | 1954 | 1927 | 39/50 | 36/50 (27 d) | 24 | 28/50 [36/50] | 47 |
+| 007-b | Dodge obstacle | 10/0/0 | 19 | 29 | 10/10 | 7/10 | 3 | 10/10 | 1 |
+| 001-r | Follow (var.) | 50/0/0 | 377 | 145 | 50/50 | 45/50 (16 d) | 8 | 37/50 [45/50] | 3 |
+| 002-r | Overtake (var.) | 50/0/0 | 830 | 1083 | 35/50 | 37/50 (6 d) | 12 | 37/50 [37/50] | 42 |
+| 003-r | Overtake + 3rd actor (var.) | 50/0/0 | 1954 | 1927 | 39/50 | 36/50 (27 d) | 12 | 28/50 [36/50] | 47 |
 | 004-r | Overtake + fixed lane (var.) | 8/0/42 | 12140 | 12685 | 4/12 | 1/8 | 6 | 4/8 [1/8] | 4 |
-| 005-r | Overtake + obstacle (var.) | 44/6/0 | 1390 | 673 | 24/36 | 23/44 (6 d) | 36 | 43/44 [23/44] | 41 |
+| 005-r | Overtake + obstacle (var.) | 44/6/0 | 1390 | 673 | 24/36 | 23/44 (6 d) | 34 | 43/44 [23/44] | 41 |
 | 006-r | Change lane (var.) | 50/0/0 | 78 | 73 | 50/50 | 50/50 | 0 | 50/50 [50/50] | 1 |
-| 007-r | Dodge obstacle (var.) | 39/11/0 | 92 | 1102 | 26/39 | 26/39 | 34 | 39/39 [26/39] | 24 |
+| 007-r | Dodge obstacle (var.) | 39/11/0 | 92 | 1102 | 26/39 | 26/39 | 13 | 39/39 [26/39] | 24 |
 
 ## New examples, 10 plans each
 
 | example | what it shows | plan s | positive Frenetix | Frenetix collisions | positive BeamNG | BeamNG collisions |
 |---|---|---|---|---|---|---|
 | keep_scenario_scope | the overtake, while car1 keeps its lane for the whole scenario | 229 | 10/10 | 0 | 10/10 | 0 |
-| keep_phase_scope | car1 changes lane, then keeps lane 2 for its second segment only | 19 | 9/10 (7 d) | 9 | 4/10 | 4 |
+| keep_phase_scope | car1 changes lane, then keeps lane 2 for its second segment only | 19 | 9/10 (7 d) | 1 | 4/10 | 4 |
 | keep_lane_change_from_rest | lane 1 for one segment, lane 2 for the next, windows that tile the plan | 22 | 10/10 | 0 | 10/10 | 0 |
 | keep_lane_modifier | the keep_lane() shorthand on car1 during the overtake | 24 | 10/10 | 0 | 4/10 | 8 |
 | keep_relational_distance | a keep on the gap between two cars, through space_gap | 20 | 10/10 | 0 | 10/10 | 0 |

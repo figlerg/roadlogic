@@ -12,9 +12,9 @@ import pytest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path[:0] = [ROOT]
-from monitoring.collisions import CAR_LENGTH, CAR_WIDTH, collisions, corners, overlap, trace_from_executed  # noqa: E402
+from monitoring.collisions import CAR_LENGTH, CAR_WIDTH, collisions, corners, overlap, sizes_from_executed, trace_from_executed  # noqa: E402
 
-SAVED_RUN = os.path.join(ROOT, "paper_journal", "benchmark", "out", "exp_003", "sim_default")
+SAVED_RUN = os.path.join(ROOT, "paper_journal", "benchmark", "out", "exp_005_b", "sim_default")
 
 
 def car(x, y, h=0.0):
@@ -24,6 +24,13 @@ def car(x, y, h=0.0):
 def test_overlap_same_lane_bumper_to_bumper():
     assert overlap(car(0, 0), car(CAR_LENGTH - 0.1, 0))
     assert not overlap(car(0, 0), car(CAR_LENGTH + 0.1, 0))
+
+
+def test_size_per_car():
+    """A gap of 0.3 m between CommonRoad cars (4.508 m long) is a collision only for the default size."""
+    trace = {"a": [(0, 0.0, 0.0, 0.0, 0.0)], "b": [(0, 4.808, 0.0, 0.0, 0.0)]}
+    assert collisions(trace) == {"a/b": 0.0}
+    assert collisions(trace, {"a": (4.508, 1.61), "b": (4.508, 1.61)}) == {}
 
 
 def test_overlap_side_by_side():
@@ -53,11 +60,12 @@ def test_collisions_only_same_time_step():
 
 @pytest.mark.skipif(not os.path.isdir(SAVED_RUN), reason="needs the saved benchmark run")
 def test_saved_frenetix_run_matches_summary():
-    """exp_003: the summary lists the collision the check finds in the executed scenario."""
+    """exp_005_b: the summary lists the collision the check finds in the executed scenario, with the car size
+    stored in the scenario."""
     summary = json.load(open(os.path.join(SAVED_RUN, "summary_log.json")))
     name, found = next(iter(summary["collisions"].items()))
     xml = os.path.join(SAVED_RUN, name, "simulation_00001", "executed_scenario.xml")
-    assert collisions(trace_from_executed(xml)) == found
+    assert collisions(trace_from_executed(xml), sizes_from_executed(xml)) == found
 
 
 @pytest.mark.skipif(not os.path.isdir(SAVED_RUN), reason="needs the saved benchmark run")
@@ -66,7 +74,7 @@ def test_aggregate_adds_collision_fields(tmp_path):
     from click.testing import CliRunner
     from monitoring.aggregate_monitoring_results import aggregate_monitoring_results
     before = json.load(open(os.path.join(SAVED_RUN, "summary_log.json")))
-    name = next(iter(before["collisions"]))
+    name = before["positive collided traces"][0]
     shutil.copytree(os.path.join(SAVED_RUN, name), tmp_path / name)
     result = CliRunner().invoke(aggregate_monitoring_results, [str(tmp_path)])
     assert result.exit_code == 0, result.output

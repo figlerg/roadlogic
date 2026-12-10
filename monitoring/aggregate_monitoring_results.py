@@ -5,7 +5,7 @@ import click
 import glob
 import math
 
-from monitoring.collisions import collisions, trace_from_executed
+from monitoring.collisions import collisions, sizes_from_executed, trace_from_executed
 from monitoring.plan_deviation import missed_waypoints
 
 
@@ -15,7 +15,7 @@ def run_collisions(gen_folder):
     found = {}
     for xml in sorted(glob.glob(os.path.join(gen_folder, "simulation_*", "executed_scenario.xml"))):
         try:
-            found.update(collisions(trace_from_executed(xml)))
+            found.update(collisions(trace_from_executed(xml), sizes_from_executed(xml)))
         except Exception as e:      # a broken trace must not stop the summary
             print(f"collision check failed for {xml}: {e!r}")
     return found

@@ -1,341 +1,171 @@
 {
  "exp_001": {},
- "exp_002": {
-  "scenario_0001": {
-   "6645615/1667330609": 4.1
-  },
-  "scenario_0002": {
-   "6645615/1667330609": 4.1
-  },
-  "scenario_0003": {
-   "6645615/1667330609": 4.1
-  },
-  "scenario_0004": {
-   "6645615/1667330609": 4.1
-  },
-  "scenario_0005": {
-   "6645615/1667330609": 4.1
-  },
-  "scenario_0006": {
-   "6645615/1667330609": 4.1
-  },
-  "scenario_0007": {
-   "6645615/1667330609": 4.1
-  },
-  "scenario_0008": {
-   "6645615/1667330609": 4.1
-  },
-  "scenario_0009": {
-   "6645615/1667330609": 4.1
-  },
-  "scenario_0010": {
-   "6645615/1667330609": 4.1
-  }
- },
+ "exp_002": {},
  "exp_003": {},
- "exp_004": {
-  "scenario_0001": {
-   "6645615/1667330609": 2.7
-  },
-  "scenario_0002": {
-   "6645615/1667330609": 2.7
-  },
-  "scenario_0003": {
-   "6645615/1667330609": 2.7
-  },
-  "scenario_0004": {
-   "6645615/1667330609": 2.7
-  },
-  "scenario_0005": {
-   "6645615/1667330609": 2.7
-  },
-  "scenario_0006": {
-   "6645615/1667330609": 2.7
-  },
-  "scenario_0007": {
-   "6645615/1667330609": 2.7
-  },
-  "scenario_0008": {
-   "6645615/1667330609": 2.7
-  },
-  "scenario_0009": {
-   "6645615/1667330609": 2.7
-  },
-  "scenario_0010": {
-   "6645615/1667330609": 2.7
-  }
- },
+ "exp_004": {},
  "exp_005": {},
  "exp_006": {},
  "exp_007": {},
- "exp_001_b": {
-  "scenario_change_dur_3__init_distance_12__max_acceleration_while_turning_0__max_braking_speed_while_turning_4__max_lane_3__max_segment_300__safety_distance_5": {
-   "6645615/1667330609": 4.8
-  }
- },
+ "exp_001_b": {},
  "exp_002_b": {
-  "scenario_change_dur_3__init_distance_11__max_acceleration_while_turning_0__max_braking_speed_while_turning_2__max_lane_3__max_segment_300__safety_distance_5": {
-   "6645615/1667330609": 4.1
-  },
   "scenario_change_dur_3__init_distance_11__max_acceleration_while_turning_0__max_braking_speed_while_turning_5__max_lane_3__max_segment_300__safety_distance_5": {
-   "6645615/1667330609": 4.1
+   "6645615/1667330609": 4.2
   },
   "scenario_change_dur_3__init_distance_11__max_acceleration_while_turning_2__max_braking_speed_while_turning_2__max_lane_3__max_segment_300__safety_distance_5": {
-   "6645615/1667330609": 2.4
+   "6645615/1667330609": 2.5
   },
   "scenario_change_dur_3__init_distance_11__max_acceleration_while_turning_2__max_braking_speed_while_turning_5__max_lane_3__max_segment_300__safety_distance_5": {
-   "6645615/1667330609": 2.3
+   "6645615/1667330609": 2.4
   },
   "scenario_change_dur_3__init_distance_12__max_acceleration_while_turning_0__max_braking_speed_while_turning_5__max_lane_3__max_segment_300__safety_distance_5": {
-   "6645615/1667330609": 6.6
+   "6645615/1667330609": 6.7
   },
   "scenario_change_dur_3__init_distance_12__max_acceleration_while_turning_2__max_braking_speed_while_turning_3__max_lane_3__max_segment_300__safety_distance_5": {
-   "6645615/1667330609": 4.3
+   "6645615/1667330609": 4.4
   },
   "scenario_change_dur_3__init_distance_12__max_acceleration_while_turning_2__max_braking_speed_while_turning_4__max_lane_3__max_segment_300__safety_distance_5": {
-   "6645615/1667330609": 4.4
+   "6645615/1667330609": 4.5
   },
   "scenario_change_dur_3__init_distance_13__max_acceleration_while_turning_2__max_braking_speed_while_turning_2__max_lane_3__max_segment_300__safety_distance_5": {
    "6645615/1667330609": 8.0
   },
-  "scenario_change_dur_3__init_distance_14__max_acceleration_while_turning_0__max_braking_speed_while_turning_2__max_lane_3__max_segment_300__safety_distance_5": {
-   "6645615/1667330609": 4.2
-  },
-  "scenario_change_dur_3__init_distance_14__max_acceleration_while_turning_0__max_braking_speed_while_turning_5__max_lane_3__max_segment_300__safety_distance_5": {
-   "6645615/1667330609": 4.2
-  },
   "scenario_change_dur_3__init_distance_14__max_acceleration_while_turning_2__max_braking_speed_while_turning_4__max_lane_3__max_segment_300__safety_distance_5": {
-   "6645615/1667330609": 4.4
-  },
-  "scenario_change_dur_3__init_distance_15__max_acceleration_while_turning_0__max_braking_speed_while_turning_4__max_lane_3__max_segment_300__safety_distance_5": {
-   "6645615/1667330609": 4.2
-  },
-  "scenario_change_dur_3__init_distance_15__max_acceleration_while_turning_0__max_braking_speed_while_turning_5__max_lane_3__max_segment_300__safety_distance_5": {
-   "6645615/1667330609": 4.2
-  },
-  "scenario_change_dur_3__init_distance_16__max_acceleration_while_turning_0__max_braking_speed_while_turning_2__max_lane_3__max_segment_300__safety_distance_5": {
-   "6645615/1667330609": 4.2
-  },
-  "scenario_change_dur_3__init_distance_16__max_acceleration_while_turning_0__max_braking_speed_while_turning_3__max_lane_3__max_segment_300__safety_distance_5": {
-   "6645615/1667330609": 4.2
-  },
-  "scenario_change_dur_3__init_distance_16__max_acceleration_while_turning_0__max_braking_speed_while_turning_4__max_lane_3__max_segment_300__safety_distance_5": {
-   "6645615/1667330609": 4.2
-  },
-  "scenario_change_dur_3__init_distance_16__max_acceleration_while_turning_0__max_braking_speed_while_turning_5__max_lane_3__max_segment_300__safety_distance_5": {
-   "6645615/1667330609": 4.2
+   "6645615/1667330609": 4.6
   },
   "scenario_change_dur_3__init_distance_16__max_acceleration_while_turning_1__max_braking_speed_while_turning_4__max_lane_3__max_segment_300__safety_distance_5": {
-   "6645615/1667330609": 4.4
-  },
-  "scenario_change_dur_3__init_distance_16__max_acceleration_while_turning_2__max_braking_speed_while_turning_4__max_lane_3__max_segment_300__safety_distance_5": {
-   "6645615/1667330609": 5.0
+   "6645615/1667330609": 4.6
   },
   "scenario_change_dur_3__init_distance_16__max_acceleration_while_turning_2__max_braking_speed_while_turning_5__max_lane_3__max_segment_300__safety_distance_5": {
-   "6645615/1667330609": 4.7
-  },
-  "scenario_change_dur_3__init_distance_17__max_acceleration_while_turning_0__max_braking_speed_while_turning_2__max_lane_3__max_segment_300__safety_distance_5": {
-   "6645615/1667330609": 4.3
-  },
-  "scenario_change_dur_3__init_distance_17__max_acceleration_while_turning_1__max_braking_speed_while_turning_2__max_lane_3__max_segment_300__safety_distance_5": {
-   "6645615/1667330609": 4.5
-  },
-  "scenario_change_dur_3__init_distance_17__max_acceleration_while_turning_1__max_braking_speed_while_turning_4__max_lane_3__max_segment_300__safety_distance_5": {
-   "6645615/1667330609": 5.1
+   "6645615/1667330609": 4.8
   },
   "scenario_change_dur_3__init_distance_17__max_acceleration_while_turning_2__max_braking_speed_while_turning_3__max_lane_3__max_segment_300__safety_distance_5": {
-   "6645615/1667330609": 4.5
-  },
-  "scenario_change_dur_3__init_distance_18__max_acceleration_while_turning_0__max_braking_speed_while_turning_2__max_lane_3__max_segment_300__safety_distance_5": {
-   "6645615/1667330609": 4.9
+   "6645615/1667330609": 4.7
   },
   "scenario_change_dur_3__init_distance_18__max_acceleration_while_turning_0__max_braking_speed_while_turning_5__max_lane_3__max_segment_300__safety_distance_5": {
-   "6645615/1667330609": 4.5
+   "6645615/1667330609": 4.7
   },
   "scenario_change_dur_3__init_distance_18__max_acceleration_while_turning_2__max_braking_speed_while_turning_2__max_lane_3__max_segment_300__safety_distance_5": {
-   "6645615/1667330609": 4.6
+   "6645615/1667330609": 4.7
   },
   "scenario_change_dur_3__init_distance_18__max_acceleration_while_turning_2__max_braking_speed_while_turning_4__max_lane_3__max_segment_300__safety_distance_5": {
-   "6645615/1667330609": 4.6
+   "6645615/1667330609": 4.7
   }
  },
  "exp_003_b": {
   "scenario_change_dur_3__init_distance_11__max_acceleration_while_turning_2__max_braking_speed_while_turning_5__max_lane_3__max_segment_300__safety_distance_5": {
-   "6645615/1667330609": 4.5
-  },
-  "scenario_change_dur_3__init_distance_12__max_acceleration_while_turning_0__max_braking_speed_while_turning_5__max_lane_3__max_segment_300__safety_distance_5": {
-   "6645615/1667330609": 4.2
+   "6645615/1667330609": 4.7
   },
   "scenario_change_dur_3__init_distance_12__max_acceleration_while_turning_2__max_braking_speed_while_turning_4__max_lane_3__max_segment_300__safety_distance_5": {
-   "6645615/1667330609": 2.4
-  },
-  "scenario_change_dur_3__init_distance_13__max_acceleration_while_turning_0__max_braking_speed_while_turning_2__max_lane_3__max_segment_300__safety_distance_5": {
-   "6645615/1667330609": 4.2
+   "6645615/1667330609": 2.5
   },
   "scenario_change_dur_3__init_distance_13__max_acceleration_while_turning_2__max_braking_speed_while_turning_2__max_lane_3__max_segment_300__safety_distance_5": {
-   "6645615/1667330609": 4.5
-  },
-  "scenario_change_dur_3__init_distance_14__max_acceleration_while_turning_0__max_braking_speed_while_turning_3__max_lane_3__max_segment_300__safety_distance_5": {
-   "6645615/1667330609": 4.2
-  },
-  "scenario_change_dur_3__init_distance_15__max_acceleration_while_turning_0__max_braking_speed_while_turning_4__max_lane_3__max_segment_300__safety_distance_5": {
-   "6645615/1667330609": 4.2
-  },
-  "scenario_change_dur_3__init_distance_16__max_acceleration_while_turning_0__max_braking_speed_while_turning_2__max_lane_3__max_segment_300__safety_distance_5": {
-   "6645615/1667330609": 4.2
-  },
-  "scenario_change_dur_3__init_distance_16__max_acceleration_while_turning_0__max_braking_speed_while_turning_3__max_lane_3__max_segment_300__safety_distance_5": {
-   "6645615/1667330609": 4.2
-  },
-  "scenario_change_dur_3__init_distance_16__max_acceleration_while_turning_0__max_braking_speed_while_turning_4__max_lane_3__max_segment_300__safety_distance_5": {
-   "6645615/1667330609": 4.2
-  },
-  "scenario_change_dur_3__init_distance_16__max_acceleration_while_turning_0__max_braking_speed_while_turning_5__max_lane_3__max_segment_300__safety_distance_5": {
-   "6645615/1667330609": 4.2
-  },
-  "scenario_change_dur_3__init_distance_16__max_acceleration_while_turning_2__max_braking_speed_while_turning_4__max_lane_3__max_segment_300__safety_distance_5": {
    "6645615/1667330609": 4.7
-  },
-  "scenario_change_dur_3__init_distance_16__max_acceleration_while_turning_2__max_braking_speed_while_turning_5__max_lane_3__max_segment_300__safety_distance_5": {
-   "6645615/1667330609": 4.5
-  },
-  "scenario_change_dur_3__init_distance_17__max_acceleration_while_turning_0__max_braking_speed_while_turning_2__max_lane_3__max_segment_300__safety_distance_5": {
-   "6645615/1667330609": 4.4
   },
   "scenario_change_dur_3__init_distance_17__max_acceleration_while_turning_1__max_braking_speed_while_turning_3__max_lane_3__max_segment_300__safety_distance_5": {
-   "6645615/1667330609": 7.4
+   "6645615/1667330609": 7.5
   },
   "scenario_change_dur_3__init_distance_17__max_acceleration_while_turning_1__max_braking_speed_while_turning_4__max_lane_3__max_segment_300__safety_distance_5": {
-   "6645615/1667330609": 4.7
-  },
-  "scenario_change_dur_3__init_distance_18__max_acceleration_while_turning_0__max_braking_speed_while_turning_2__max_lane_3__max_segment_300__safety_distance_5": {
-   "6645615/1667330609": 4.6
+   "6645615/1667330609": 4.9
   },
   "scenario_change_dur_3__init_distance_18__max_acceleration_while_turning_0__max_braking_speed_while_turning_5__max_lane_3__max_segment_300__safety_distance_5": {
-   "6645615/1667330609": 4.4
+   "6645615/1667330609": 4.6
   },
   "scenario_change_dur_3__init_distance_18__max_acceleration_while_turning_2__max_braking_speed_while_turning_2__max_lane_3__max_segment_300__safety_distance_5": {
-   "6645615/1667330609": 4.5
+   "6645615/1667330609": 4.7
   },
   "scenario_change_dur_3__init_distance_18__max_acceleration_while_turning_2__max_braking_speed_while_turning_4__max_lane_3__max_segment_300__safety_distance_5": {
-   "6645615/1667330609": 4.6
+   "6645615/1667330609": 4.7
   }
  },
  "exp_004_b": {
   "scenario_change_dur_3__init_distance_11__max_acceleration_while_turning_0__max_braking_speed_while_turning_2__max_lane_3__max_segment_300__safety_distance_5": {
-   "6645615/1667330609": 2.6
+   "6645615/1667330609": 2.7
   },
   "scenario_change_dur_3__init_distance_11__max_acceleration_while_turning_0__max_braking_speed_while_turning_4__max_lane_3__max_segment_300__safety_distance_5": {
    "6645615/1667330609": 2.2
   },
   "scenario_change_dur_3__init_distance_11__max_acceleration_while_turning_1__max_braking_speed_while_turning_4__max_lane_3__max_segment_300__safety_distance_5": {
-   "6645615/1667330609": 6.5
+   "6645615/1667330609": 7.0
   },
   "scenario_change_dur_3__init_distance_11__max_acceleration_while_turning_2__max_braking_speed_while_turning_2__max_lane_3__max_segment_300__safety_distance_5": {
-   "6645615/1667330609": 2.4
+   "6645615/1667330609": 2.5
   },
   "scenario_change_dur_3__init_distance_12__max_acceleration_while_turning_2__max_braking_speed_while_turning_3__max_lane_3__max_segment_300__safety_distance_5": {
-   "6645615/1667330609": 6.0
+   "6645615/1667330609": 6.3
   },
   "scenario_change_dur_3__init_distance_12__max_acceleration_while_turning_2__max_braking_speed_while_turning_4__max_lane_3__max_segment_300__safety_distance_5": {
-   "6645615/1667330609": 5.7
+   "6645615/1667330609": 6.1
   },
   "scenario_change_dur_3__init_distance_13__max_acceleration_while_turning_2__max_braking_speed_while_turning_2__max_lane_3__max_segment_300__safety_distance_5": {
-   "6645615/1667330609": 6.8
+   "6645615/1667330609": 7.1
   },
   "scenario_change_dur_3__init_distance_14__max_acceleration_while_turning_1__max_braking_speed_while_turning_2__max_lane_3__max_segment_300__safety_distance_5": {
    "6645615/1667330609": 2.6
-  },
-  "scenario_change_dur_3__init_distance_16__max_acceleration_while_turning_2__max_braking_speed_while_turning_2__max_lane_3__max_segment_300__safety_distance_5": {
-   "6645615/1667330609": 3.1
   }
  },
  "exp_005_b": {
   "scenario_change_dur_3__init_distance_11__max_acceleration_while_turning_0__max_braking_speed_while_turning_3__max_lane_3__max_segment_300__safety_distance_5": {
-   "6645615/1667330609": 2.1
+   "6645615/1667330609": 2.2
   },
   "scenario_change_dur_3__init_distance_11__max_acceleration_while_turning_1__max_braking_speed_while_turning_2__max_lane_3__max_segment_300__safety_distance_5": {
-   "6645615/1667330609": 2.2
+   "6645615/1667330609": 2.3
   },
   "scenario_change_dur_3__init_distance_11__max_acceleration_while_turning_1__max_braking_speed_while_turning_3__max_lane_3__max_segment_300__safety_distance_5": {
-   "1667330609/161867879": 8.5
+   "1667330609/161867879": 9.0
   },
   "scenario_change_dur_3__init_distance_11__max_acceleration_while_turning_1__max_braking_speed_while_turning_4__max_lane_3__max_segment_300__safety_distance_5": {
-   "1667330609/161867879": 8.5
-  },
-  "scenario_change_dur_3__init_distance_11__max_acceleration_while_turning_2__max_braking_speed_while_turning_3__max_lane_3__max_segment_300__safety_distance_5": {
-   "6645615/1667330609": 2.4,
-   "1667330609/161867879": 8.7
+   "1667330609/161867879": 9.0
   },
   "scenario_change_dur_3__init_distance_11__max_acceleration_while_turning_2__max_braking_speed_while_turning_4__max_lane_3__max_segment_300__safety_distance_5": {
-   "6645615/1667330609": 2.2
+   "6645615/1667330609": 2.3
   },
   "scenario_change_dur_3__init_distance_11__max_acceleration_while_turning_2__max_braking_speed_while_turning_5__max_lane_3__max_segment_300__safety_distance_5": {
-   "6645615/1667330609": 2.5,
-   "1667330609/161867879": 7.6
-  },
-  "scenario_change_dur_3__init_distance_12__max_acceleration_while_turning_0__max_braking_speed_while_turning_2__max_lane_3__max_segment_300__safety_distance_5": {
-   "1667330609/161867879": 8.9
+   "1667330609/161867879": 8.1
   },
   "scenario_change_dur_3__init_distance_12__max_acceleration_while_turning_1__max_braking_speed_while_turning_3__max_lane_3__max_segment_300__safety_distance_5": {
-   "6645615/1667330609": 2.3
-  },
-  "scenario_change_dur_3__init_distance_12__max_acceleration_while_turning_2__max_braking_speed_while_turning_5__max_lane_3__max_segment_300__safety_distance_5": {
-   "6645615/1667330609": 2.3
-  },
-  "scenario_change_dur_3__init_distance_13__max_acceleration_while_turning_0__max_braking_speed_while_turning_4__max_lane_3__max_segment_300__safety_distance_5": {
-   "1667330609/161867879": 8.9
-  },
-  "scenario_change_dur_3__init_distance_13__max_acceleration_while_turning_1__max_braking_speed_while_turning_2__max_lane_3__max_segment_300__safety_distance_5": {
-   "6645615/161867879": 5.0
-  },
-  "scenario_change_dur_3__init_distance_13__max_acceleration_while_turning_1__max_braking_speed_while_turning_5__max_lane_3__max_segment_300__safety_distance_5": {
-   "1667330609/161867879": 5.3
-  },
-  "scenario_change_dur_3__init_distance_13__max_acceleration_while_turning_2__max_braking_speed_while_turning_4__max_lane_3__max_segment_300__safety_distance_5": {
-   "6645615/1667330609": 2.5
-  },
-  "scenario_change_dur_3__init_distance_13__max_acceleration_while_turning_2__max_braking_speed_while_turning_5__max_lane_3__max_segment_300__safety_distance_5": {
    "6645615/1667330609": 2.4
   },
-  "scenario_change_dur_3__init_distance_14__max_acceleration_while_turning_1__max_braking_speed_while_turning_2__max_lane_3__max_segment_300__safety_distance_5": {
-   "6645615/1667330609": 2.5
+  "scenario_change_dur_3__init_distance_12__max_acceleration_while_turning_2__max_braking_speed_while_turning_5__max_lane_3__max_segment_300__safety_distance_5": {
+   "6645615/1667330609": 2.4
   },
-  "scenario_change_dur_3__init_distance_14__max_acceleration_while_turning_2__max_braking_speed_while_turning_2__max_lane_3__max_segment_300__safety_distance_5": {
-   "6645615/1667330609": 2.5
-  },
-  "scenario_change_dur_3__init_distance_14__max_acceleration_while_turning_2__max_braking_speed_while_turning_3__max_lane_3__max_segment_300__safety_distance_5": {
-   "6645615/1667330609": 2.5
-  },
-  "scenario_change_dur_3__init_distance_14__max_acceleration_while_turning_2__max_braking_speed_while_turning_4__max_lane_3__max_segment_300__safety_distance_5": {
-   "6645615/1667330609": 2.5
-  },
-  "scenario_change_dur_3__init_distance_15__max_acceleration_while_turning_0__max_braking_speed_while_turning_3__max_lane_3__max_segment_300__safety_distance_5": {
-   "1667330609/161867879": 5.2
-  },
-  "scenario_change_dur_3__init_distance_15__max_acceleration_while_turning_0__max_braking_speed_while_turning_5__max_lane_3__max_segment_300__safety_distance_5": {
+  "scenario_change_dur_3__init_distance_13__max_acceleration_while_turning_2__max_braking_speed_while_turning_4__max_lane_3__max_segment_300__safety_distance_5": {
    "6645615/1667330609": 2.6
   },
-  "scenario_change_dur_3__init_distance_15__max_acceleration_while_turning_2__max_braking_speed_while_turning_2__max_lane_3__max_segment_300__safety_distance_5": {
+  "scenario_change_dur_3__init_distance_13__max_acceleration_while_turning_2__max_braking_speed_while_turning_5__max_lane_3__max_segment_300__safety_distance_5": {
+   "6645615/1667330609": 2.5
+  },
+  "scenario_change_dur_3__init_distance_14__max_acceleration_while_turning_1__max_braking_speed_while_turning_2__max_lane_3__max_segment_300__safety_distance_5": {
+   "6645615/1667330609": 2.6
+  },
+  "scenario_change_dur_3__init_distance_14__max_acceleration_while_turning_2__max_braking_speed_while_turning_2__max_lane_3__max_segment_300__safety_distance_5": {
+   "6645615/1667330609": 2.6
+  },
+  "scenario_change_dur_3__init_distance_14__max_acceleration_while_turning_2__max_braking_speed_while_turning_3__max_lane_3__max_segment_300__safety_distance_5": {
+   "6645615/1667330609": 2.6
+  },
+  "scenario_change_dur_3__init_distance_14__max_acceleration_while_turning_2__max_braking_speed_while_turning_4__max_lane_3__max_segment_300__safety_distance_5": {
+   "6645615/1667330609": 2.6
+  },
+  "scenario_change_dur_3__init_distance_15__max_acceleration_while_turning_0__max_braking_speed_while_turning_5__max_lane_3__max_segment_300__safety_distance_5": {
    "6645615/1667330609": 2.7
   }
  },
  "exp_006_b": {},
  "exp_007_b": {
   "scenario_change_dur_3__init_distance_12__max_acceleration_while_turning_0__max_braking_speed_while_turning_4__max_lane_3__max_segment_300__safety_distance_5": {
-   "6645615/161867879": 2.2
+   "6645615/161867879": 2.3
   },
   "scenario_change_dur_3__init_distance_12__max_acceleration_while_turning_0__max_braking_speed_while_turning_5__max_lane_3__max_segment_300__safety_distance_5": {
-   "6645615/161867879": 2.2
+   "6645615/161867879": 2.3
   },
   "scenario_change_dur_3__init_distance_13__max_acceleration_while_turning_0__max_braking_speed_while_turning_2__max_lane_3__max_segment_300__safety_distance_5": {
-   "6645615/161867879": 2.3
+   "6645615/161867879": 2.4
   },
   "scenario_change_dur_3__init_distance_13__max_acceleration_while_turning_1__max_braking_speed_while_turning_2__max_lane_3__max_segment_300__safety_distance_5": {
-   "6645615/161867879": 2.3
+   "6645615/161867879": 2.4
   },
   "scenario_change_dur_3__init_distance_13__max_acceleration_while_turning_1__max_braking_speed_while_turning_5__max_lane_3__max_segment_300__safety_distance_5": {
-   "6645615/161867879": 2.3
+   "6645615/161867879": 2.4
   },
   "scenario_change_dur_3__init_distance_14__max_acceleration_while_turning_0__max_braking_speed_while_turning_2__max_lane_3__max_segment_300__safety_distance_5": {
    "6645615/161867879": 2.5
@@ -360,69 +190,6 @@
   },
   "scenario_change_dur_3__init_distance_14__max_acceleration_while_turning_2__max_braking_speed_while_turning_4__max_lane_3__max_segment_300__safety_distance_5": {
    "6645615/161867879": 2.4
-  },
-  "scenario_change_dur_3__init_distance_15__max_acceleration_while_turning_0__max_braking_speed_while_turning_2__max_lane_3__max_segment_300__safety_distance_5": {
-   "6645615/161867879": 2.6
-  },
-  "scenario_change_dur_3__init_distance_15__max_acceleration_while_turning_0__max_braking_speed_while_turning_4__max_lane_3__max_segment_300__safety_distance_5": {
-   "6645615/161867879": 2.6
-  },
-  "scenario_change_dur_3__init_distance_15__max_acceleration_while_turning_0__max_braking_speed_while_turning_5__max_lane_3__max_segment_300__safety_distance_5": {
-   "6645615/161867879": 2.6
-  },
-  "scenario_change_dur_3__init_distance_15__max_acceleration_while_turning_2__max_braking_speed_while_turning_5__max_lane_3__max_segment_300__safety_distance_5": {
-   "6645615/161867879": 2.6
-  },
-  "scenario_change_dur_3__init_distance_16__max_acceleration_while_turning_0__max_braking_speed_while_turning_2__max_lane_3__max_segment_300__safety_distance_5": {
-   "6645615/161867879": 2.7
-  },
-  "scenario_change_dur_3__init_distance_16__max_acceleration_while_turning_0__max_braking_speed_while_turning_3__max_lane_3__max_segment_300__safety_distance_5": {
-   "6645615/161867879": 2.7
-  },
-  "scenario_change_dur_3__init_distance_16__max_acceleration_while_turning_0__max_braking_speed_while_turning_4__max_lane_3__max_segment_300__safety_distance_5": {
-   "6645615/161867879": 2.7
-  },
-  "scenario_change_dur_3__init_distance_16__max_acceleration_while_turning_0__max_braking_speed_while_turning_5__max_lane_3__max_segment_300__safety_distance_5": {
-   "6645615/161867879": 2.7
-  },
-  "scenario_change_dur_3__init_distance_16__max_acceleration_while_turning_1__max_braking_speed_while_turning_4__max_lane_3__max_segment_300__safety_distance_5": {
-   "6645615/161867879": 2.7
-  },
-  "scenario_change_dur_3__init_distance_16__max_acceleration_while_turning_1__max_braking_speed_while_turning_5__max_lane_3__max_segment_300__safety_distance_5": {
-   "6645615/161867879": 2.7
-  },
-  "scenario_change_dur_3__init_distance_16__max_acceleration_while_turning_2__max_braking_speed_while_turning_2__max_lane_3__max_segment_300__safety_distance_5": {
-   "6645615/161867879": 2.7
-  },
-  "scenario_change_dur_3__init_distance_16__max_acceleration_while_turning_2__max_braking_speed_while_turning_4__max_lane_3__max_segment_300__safety_distance_5": {
-   "6645615/161867879": 2.7
-  },
-  "scenario_change_dur_3__init_distance_16__max_acceleration_while_turning_2__max_braking_speed_while_turning_5__max_lane_3__max_segment_300__safety_distance_5": {
-   "6645615/161867879": 2.7
-  },
-  "scenario_change_dur_3__init_distance_17__max_acceleration_while_turning_0__max_braking_speed_while_turning_2__max_lane_3__max_segment_300__safety_distance_5": {
-   "6645615/161867879": 2.8
-  },
-  "scenario_change_dur_3__init_distance_17__max_acceleration_while_turning_0__max_braking_speed_while_turning_3__max_lane_3__max_segment_300__safety_distance_5": {
-   "6645615/161867879": 2.8
-  },
-  "scenario_change_dur_3__init_distance_17__max_acceleration_while_turning_0__max_braking_speed_while_turning_4__max_lane_3__max_segment_300__safety_distance_5": {
-   "6645615/161867879": 2.8
-  },
-  "scenario_change_dur_3__init_distance_17__max_acceleration_while_turning_1__max_braking_speed_while_turning_2__max_lane_3__max_segment_300__safety_distance_5": {
-   "6645615/161867879": 2.8
-  },
-  "scenario_change_dur_3__init_distance_17__max_acceleration_while_turning_1__max_braking_speed_while_turning_3__max_lane_3__max_segment_300__safety_distance_5": {
-   "6645615/161867879": 2.8
-  },
-  "scenario_change_dur_3__init_distance_17__max_acceleration_while_turning_1__max_braking_speed_while_turning_4__max_lane_3__max_segment_300__safety_distance_5": {
-   "6645615/161867879": 2.8
-  },
-  "scenario_change_dur_3__init_distance_17__max_acceleration_while_turning_2__max_braking_speed_while_turning_3__max_lane_3__max_segment_300__safety_distance_5": {
-   "6645615/161867879": 2.8
-  },
-  "scenario_change_dur_3__init_distance_17__max_acceleration_while_turning_2__max_braking_speed_while_turning_4__max_lane_3__max_segment_300__safety_distance_5": {
-   "6645615/161867879": 2.8
   }
  }
 }
