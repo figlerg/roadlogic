@@ -22,7 +22,7 @@ RISE = os.path.join(ROOT, "paper_journal", "path_modes", "out_journal")
 EXPS = [f"exp_00{i}" for i in range(1, 8)]
 
 
-def run_rise(exp, per_exp, sim_jobs, plans_dir=RISE):
+def run_rise(exp, per_exp, sim_jobs, plans_dir=RISE, cr_scenario=None):
     plans = sorted(glob.glob(os.path.join(plans_dir, f"rise_{exp}", "*.pkl")))[:per_exp]
     source = os.path.join(OUT, exp, "in")
     name = f"{exp}_rise"
@@ -35,7 +35,8 @@ def run_rise(exp, per_exp, sim_jobs, plans_dir=RISE):
     times = {"plan": result["seconds"], "plans": len(plans), "mean_similarity": result["mean_similarity"]}
     ok, times["map"] = run([PYTHON, os.path.join(os.path.dirname(__file__), "remap.py"), "--exp-out", folder,
                             "--osc-file", os.path.join(folder, "in", "spec.osc"),
-                            "--target", os.path.join(folder, "cr_scenarios")], log)
+                            "--target", os.path.join(folder, "cr_scenarios")]
+                           + (["--cr-scenario", cr_scenario] if cr_scenario else []), log)
     if ok:
         times.update(simulate(folder, os.path.join(folder, "cr_scenarios"), "default", sim_jobs, log))
     with open(os.path.join(folder, "times.json"), "w") as f:
@@ -49,9 +50,11 @@ def main():
     ap.add_argument("--per-exp", type=int, default=50, help="the first N plans of each, in the order found")
     ap.add_argument("--sim-jobs", type=int, default=6)
     ap.add_argument("--plans", default=RISE, help="folder with rise_exp_00k/*.pkl and rise_exp_00k.json")
+    ap.add_argument("--cr-scenario", help="road map, default cr_scenarios/threelanes.xml. Plans without a horizon "
+                                          "limit can drive past its end, use threelanes_long.xml for those")
     a = ap.parse_args()
     for exp in a.only:
-        t = run_rise(exp, a.per_exp, a.sim_jobs, a.plans)
+        t = run_rise(exp, a.per_exp, a.sim_jobs, a.plans, a.cr_scenario)
         s = os.path.join(OUT, f"{exp}_rise", "sim_default", "summary_log.json")
         v = json.load(open(s)) if os.path.exists(s) else None
         print(exp, f"{v['num_positive_traces']}/{v['successful_runs']}" if v else "no summary", t)
