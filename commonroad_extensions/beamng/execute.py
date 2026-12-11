@@ -272,6 +272,17 @@ class Session:
     def __exit__(self, *exc):
         self.stop()
 
+    def use_road_of(self, cr_scenario):
+        """Map and drive on the road of the plan's own CommonRoad scenario. Plans without a horizon limit are
+        mapped onto threelanes_long.xml (remap.py --cr-scenario), and the 100 m road cannot place their far
+        waypoints. For every other scenario the road is threelanes.xml, so nothing changes."""
+        from commonroad.common.file_reader import CommonRoadFileReader
+        from commonroad_extensions.beamng.road import road_layout
+        road, _ = CommonRoadFileReader(cr_scenario).open()
+        end = lambda r: max(float(l.center_vertices[-1][0]) for l in r.lanelet_network.lanelets)
+        if abs(end(road) - end(self.road)) > 1e-6:
+            self.road, self.layout = road, road_layout(road)
+
     def start(self):
         from beamngpy import BeamNGpy
         from commonroad_extensions.beamng.server import BeamNGServer
@@ -299,6 +310,7 @@ class Session:
         if self.bng is None or self.since_start >= self.RESTART_EVERY:
             self.stop()
             self.start()
+        self.use_road_of(cr_scenario)
         with open(plan_pkl, "rb") as f:
             plan = map_plan_beamng(self.road, pickle.load(f), anchor_lane_idx=1)
         self.count += 1
