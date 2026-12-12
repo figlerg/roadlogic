@@ -33,6 +33,8 @@ Settings from the environment:
                   step (clasp --forget-on-step), keeping grounding and learned nogoods, so it is not
                   drawn back towards its previous plan
   DIVERSE_SAVE    a folder to pickle the plans into, 0001.pkl, ... in the order found
+  DIVERSE_WALL    stop after this many seconds (checked between solve calls) and report the plans found so
+                  far, for comparing settings in equal time. 0 (default) means no limit
   DIVERSE_HEUR    1: clingo's domain heuristic, told to prefer leaving the cells of earlier plans empty
                   (#heuristic fp(X,L,T) : b_k(X,L). [1, false]), for the footprint methods
 
@@ -67,6 +69,7 @@ HEUR = os.environ.get("DIVERSE_HEUR", "0") == "1"
 CONFLICTS = int(os.environ.get("DIVERSE_CONFLICTS", "0"))
 CAP = Fraction(os.environ.get("DIVERSE_CAP", "1")).limit_denominator(20)
 IMAX = int(os.environ.get("DIVERSE_IMAX", "25"))
+WALL = float(os.environ.get("DIVERSE_WALL", "0"))
 ENC = os.path.join("planning", "asp", "encoding")
 BASE = [os.path.join(ENC, f) for f in ("constants.lp", "facts.lp", "dynamics.lp")]
 
@@ -186,6 +189,7 @@ def limit(on):
 
 
 start, plans, thetas, first_horizon, count = time.time(), [], [], None, 0
+out_of_time = lambda: WALL > 0 and time.time() - start > WALL
 found_at = []  # seconds at which each plan was found
 for step in range(imax):
     if first_horizon is not None and EXTRA >= 0 and step > first_horizon + EXTRA:
@@ -220,7 +224,7 @@ for step in range(imax):
                 count += 1
     else:
         # one solve call per plan, the steering constraint added in between
-        while len(plans) < N:
+        while len(plans) < N and not out_of_time():
             limit(first_horizon is not None)
             with ctl.solve(yield_=True, async_=True) as handle:
                 model = next_plan(handle)
@@ -241,7 +245,7 @@ for step in range(imax):
             found_at.append(time.time() - start)
             thetas.append(float(theta) if theta is not None else None)
             steer_away(model, step)
-    if len(plans) >= N:
+    if len(plans) >= N or out_of_time():
         break
 seconds = round(time.time() - start, 1)
 if os.environ.get("DIVERSE_SAVE"):
@@ -264,7 +268,7 @@ for k in (5, 10, 20, 30, 40, 50):
         sub = matrix[:k, :k]
         curve[k] = [round(float(sub[~np.eye(k, dtype=bool)].mean()), 3), round(found_at[k - 1], 1)]
 print(json.dumps({"spec": SPEC.split("/")[-3] if "experiments_src" in SPEC else os.path.basename(SPEC),
-                  "method": METHOD, "extra": EXTRA, "budget": BUDGET, "heur": HEUR, "cap": float(CAP), "conflicts": CONFLICTS, "forget": FORGET, "n": N, "plans": len(plans),
+                  "method": METHOD, "extra": EXTRA, "budget": BUDGET, "heur": HEUR, "cap": float(CAP), "conflicts": CONFLICTS, "forget": FORGET, "wall": WALL, "n": N, "plans": len(plans),
                   "seconds": seconds, "seconds_per_plan": round(seconds / max(len(plans), 1), 2),
                   "mean_similarity": mean, "max_similarity": worst,
                   "lengths": sorted({p.max_t for p in plans}),

@@ -7,8 +7,9 @@ Strategies, all on the current code and the benchmark's specs:
             HSCC's base strategy, every 60th model of one solver
   restarts  the plans of the variability experiment (out/exp_00k_b/serialized_models), HSCC's refined
             strategy, one restarted solver per sampled instance, in file name order as in HSCC
-  rise      rise0.7 with 10000 conflicts (paper_journal/path_modes/out_journal/rise_exp_00k, from
-            run_journal_rise.sh), one open solver, in the order found
+  rise      rise0.7 with 10000 conflicts, bound capped at 0.9, no horizon limit
+            (paper_journal/path_modes/out_journal_cap09/rise_exp_00k, from rise_capped.sh), one open solver,
+            in the order found
 
 The similarity of two plans is the IoU of their footprints (map_plan.compute_similarity_matrix), as in
 HSCC. Writes paper_journal/plots/similarity/<strategy>_exp_00k.txt. similarity_fig.py draws them.
@@ -24,7 +25,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path[:0] = [ROOT]
 BENCH = os.path.join(ROOT, "paper_journal", "benchmark", "out")
-RISE = os.path.join(ROOT, "paper_journal", "path_modes", "out_journal")
+RISE = os.path.join(ROOT, "paper_journal", "path_modes", "out_journal_cap09")
 OUT = os.path.join(HERE, "similarity")
 EXPS = [f"exp_00{i}" for i in range(1, 8)]
 SOURCES = {"base": lambda e: os.path.join(BENCH, e, "serialized_models"),

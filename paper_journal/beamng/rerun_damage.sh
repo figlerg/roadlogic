@@ -3,7 +3,8 @@
 #
 #     bash paper_journal/beamng/rerun_damage.sh [GROUP...]
 #
-# GROUP is plain, variability or rise, all three in that order by default (a restart only needs the rest).
+# GROUP is plain, variability or rise, all three in that order by default (a restart only needs the rest),
+# or conf40k, the plans of path_modes/rise_conf40k.sh, never by default.
 # Order: the base plans and the seven new examples (two with the round C specs), the variability plans, the
 # rise0.7 plans (last, they may be regenerated with a capped bound). The earlier results (collisions from car outlines) are kept, each sim_beamng/ is moved to
 # sim_beamng_outline/ before its first run. A group is restarted with --skip-done when run_beamng.py exits
@@ -20,6 +21,8 @@ RISE="$O/exp_001_rise $O/exp_002_rise $O/exp_003_rise $O/exp_004_rise $O/exp_005
 PLAIN="$O/exp_001 $O/exp_002 $O/exp_003 $O/exp_004 $O/exp_005 $O/exp_006 $O/exp_007 $O/keep_scenario_scope
        $T/keep_phase_scope $T/keep_lane_modifier $O/keep_relational_distance $O/speed_relative $O/duration_nested
        $O/one_of_first_impossible"
+CONF40K="$O/exp_001_conf40k $O/exp_002_conf40k $O/exp_003_conf40k $O/exp_004_conf40k $O/exp_005_conf40k
+         $O/exp_006_conf40k $O/exp_007_conf40k"
 VARIABILITY="$O/exp_001_b $O/exp_002_b $O/exp_003_b $O/exp_004_b $O/exp_005_b $O/exp_006_b $O/exp_007_b"
 
 say() { echo "$(date '+%m-%d %H:%M') $*" >> "$LOG"; }
@@ -52,7 +55,7 @@ group() {      # group NAME EXPERIMENTS...: run until nothing is missing, at mos
     local name=$1 try pid newest dirs
     shift
     # the rise folders are made new by run_rise.py, so their sim_beamng/ already has the new results
-    [ "$name" = rise ] || keep_old "$@"
+    [ "$name" = rise ] || [ "$name" = conf40k ] || keep_old "$@"
     for try in 1 2 3 4 5 6 7 8; do
         [ "$(missing "$@")" = 0 ] && break
         say "$name: start $try, $(missing "$@") plans to run"
@@ -88,4 +91,6 @@ wants rise && for wait in $(seq 1 288); do
     sleep 300
 done
 wants rise && group rise $RISE
+# the conf40k plans (path_modes/rise_conf40k.sh), only when asked for: bash rerun_damage.sh conf40k
+wants conf40k && group conf40k $CONF40K
 say "all done"

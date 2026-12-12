@@ -22,10 +22,10 @@ RISE = os.path.join(ROOT, "paper_journal", "path_modes", "out_journal")
 EXPS = [f"exp_00{i}" for i in range(1, 8)]
 
 
-def run_rise(exp, per_exp, sim_jobs, plans_dir=RISE, cr_scenario=None):
+def run_rise(exp, per_exp, sim_jobs, plans_dir=RISE, cr_scenario=None, suffix="rise"):
     plans = sorted(glob.glob(os.path.join(plans_dir, f"rise_{exp}", "*.pkl")))[:per_exp]
     source = os.path.join(OUT, exp, "in")
-    name = f"{exp}_rise"
+    name = f"{exp}_{suffix}"
     folder = prepare(name, os.path.join(source, "spec.osc"), os.path.join(source, "rule_injection.lp"))
     log = os.path.join(folder, "log.txt")
     os.makedirs(os.path.join(folder, "serialized_models"))
@@ -52,10 +52,11 @@ def main():
     ap.add_argument("--plans", default=RISE, help="folder with rise_exp_00k/*.pkl and rise_exp_00k.json")
     ap.add_argument("--cr-scenario", help="road map, default cr_scenarios/threelanes.xml. Plans without a horizon "
                                           "limit can drive past its end, use threelanes_long.xml for those")
+    ap.add_argument("--suffix", default="rise", help="writes out/exp_00k_<suffix>, e.g. conf40k for a second plan set")
     a = ap.parse_args()
     for exp in a.only:
-        t = run_rise(exp, a.per_exp, a.sim_jobs, a.plans, a.cr_scenario)
-        s = os.path.join(OUT, f"{exp}_rise", "sim_default", "summary_log.json")
+        t = run_rise(exp, a.per_exp, a.sim_jobs, a.plans, a.cr_scenario, a.suffix)
+        s = os.path.join(OUT, f"{exp}_{a.suffix}", "sim_default", "summary_log.json")
         v = json.load(open(s)) if os.path.exists(s) else None
         print(exp, f"{v['num_positive_traces']}/{v['successful_runs']}" if v else "no summary", t)
 

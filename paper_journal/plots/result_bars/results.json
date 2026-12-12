@@ -65,7 +65,7 @@
     "requested": 10,
     "clean": 0,
     "skipped": 0,
-    "collided": 1,
+    "collided": 0,
     "checked": true
    }
   },
@@ -155,9 +155,9 @@
    },
    "BeamNG": {
     "requested": 10,
-    "clean": 9,
+    "clean": 10,
     "skipped": 0,
-    "collided": 1,
+    "collided": 0,
     "checked": true
    }
   }
@@ -253,9 +253,9 @@
    },
    "BeamNG": {
     "requested": 10,
-    "clean": 8,
+    "clean": 9,
     "skipped": 0,
-    "collided": 2,
+    "collided": 1,
     "checked": true
    }
   },
@@ -296,9 +296,9 @@
    },
    "BeamNG": {
     "requested": 50,
-    "clean": 34,
+    "clean": 36,
     "skipped": 0,
-    "collided": 3,
+    "collided": 1,
     "checked": true,
     "unplanned": 0
    },
@@ -338,17 +338,25 @@
    },
    "BeamNG": {
     "requested": 50,
-    "clean": 8,
+    "clean": 12,
     "skipped": 0,
-    "collided": 29,
+    "collided": 26,
     "checked": true,
     "unplanned": 0
    },
    "rise0.7, Frenetix": {
     "requested": 50,
-    "clean": 14,
-    "skipped": 1,
+    "clean": 10,
+    "skipped": 3,
     "collided": 0,
+    "checked": true,
+    "unplanned": 0
+   },
+   "rise0.7, BeamNG": {
+    "requested": 50,
+    "clean": 13,
+    "skipped": 0,
+    "collided": 20,
     "checked": true,
     "unplanned": 0
    }
@@ -372,9 +380,9 @@
    },
    "BeamNG": {
     "requested": 50,
-    "clean": 3,
+    "clean": 12,
     "skipped": 0,
-    "collided": 25,
+    "collided": 15,
     "checked": true,
     "unplanned": 0
    },
@@ -383,6 +391,14 @@
     "clean": 45,
     "skipped": 4,
     "collided": 0,
+    "checked": true,
+    "unplanned": 0
+   },
+   "rise0.7, BeamNG": {
+    "requested": 50,
+    "clean": 0,
+    "skipped": 0,
+    "collided": 37,
     "checked": true,
     "unplanned": 0
    }
@@ -406,19 +422,27 @@
    },
    "BeamNG": {
     "requested": 50,
-    "clean": 1,
+    "clean": 3,
     "skipped": 0,
-    "collided": 3,
+    "collided": 1,
     "checked": true,
     "unplanned": 42
    },
    "rise0.7, Frenetix": {
     "requested": 50,
-    "clean": 19,
-    "skipped": 4,
+    "clean": 5,
+    "skipped": 0,
     "collided": 0,
     "checked": true,
-    "unplanned": 0
+    "unplanned": 32
+   },
+   "rise0.7, BeamNG": {
+    "requested": 50,
+    "clean": 5,
+    "skipped": 0,
+    "collided": 9,
+    "checked": true,
+    "unplanned": 32
    }
   },
   "exp_005_b": {
@@ -440,17 +464,25 @@
    },
    "BeamNG": {
     "requested": 50,
-    "clean": 3,
+    "clean": 14,
     "skipped": 0,
-    "collided": 40,
+    "collided": 29,
     "checked": true,
     "unplanned": 6
    },
    "rise0.7, Frenetix": {
     "requested": 50,
-    "clean": 4,
-    "skipped": 6,
+    "clean": 14,
+    "skipped": 7,
     "collided": 0,
+    "checked": true,
+    "unplanned": 0
+   },
+   "rise0.7, BeamNG": {
+    "requested": 50,
+    "clean": 20,
+    "skipped": 0,
+    "collided": 7,
     "checked": true,
     "unplanned": 0
    }
@@ -474,9 +506,9 @@
    },
    "BeamNG": {
     "requested": 50,
-    "clean": 49,
+    "clean": 50,
     "skipped": 0,
-    "collided": 1,
+    "collided": 0,
     "checked": true,
     "unplanned": 0
    },
@@ -485,6 +517,14 @@
     "clean": 50,
     "skipped": 0,
     "collided": 0,
+    "checked": true,
+    "unplanned": 0
+   },
+   "rise0.7, BeamNG": {
+    "requested": 50,
+    "clean": 49,
+    "skipped": 0,
+    "collided": 1,
     "checked": true,
     "unplanned": 0
    }
@@ -508,19 +548,27 @@
    },
    "BeamNG": {
     "requested": 50,
-    "clean": 15,
+    "clean": 19,
     "skipped": 0,
-    "collided": 24,
+    "collided": 20,
     "checked": true,
     "unplanned": 11
    },
    "rise0.7, Frenetix": {
     "requested": 50,
-    "clean": 22,
+    "clean": 14,
     "skipped": 0,
     "collided": 0,
     "checked": true,
-    "unplanned": 0
+    "unplanned": 9
+   },
+   "rise0.7, BeamNG": {
+    "requested": 50,
+    "clean": 36,
+    "skipped": 0,
+    "collided": 0,
+    "checked": true,
+    "unplanned": 9
    }
   }
  },

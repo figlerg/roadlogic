@@ -16,10 +16,14 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 from matplotlib.colors import to_rgb  # noqa: E402
 from matplotlib.patches import Patch  # noqa: E402
-from plot_config import COLUMN_IN, METHOD_COLOURS, paper_style, tex  # noqa: E402
+import numpy as np  # noqa: E402
+from plot_config import COLUMN_IN, METHOD_COLOURS, display, paper_style, tex  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "result_bars")
+SIMILARITY = os.path.join(HERE, "similarity")
+# whose plans a variability bar drove: the rerun of HSCC's restarts, or rise. HSCC's own plans have no matrix.
+PLANS = {"Frenetix": "restarts", "BeamNG": "restarts", "rise0.7, Frenetix": "rise", "rise0.7, BeamNG": "rise"}
 WIDTH = COLUMN_IN
 COLOURS = METHOD_COLOURS
 REST, UNPLANNED, TEXT = "#d9d9d9", "#f4f4f4", "#191919"
@@ -39,11 +43,36 @@ def light(colour, amount=0.55):
     return (r + (1 - r) * amount, g + (1 - g) * amount, b + (1 - b) * amount)
 
 
-def panel(ax, group, names, title):
+def mean_similarity(strategy, exp):
+    """Mean pairwise IoU (off the diagonal) of similarity_data.py's matrix, None without one."""
+    path = os.path.join(SIMILARITY, f"{strategy}_{exp}.txt")
+    if not os.path.exists(path):
+        return None
+    m = np.atleast_2d(np.loadtxt(path))
+    return m[~np.eye(len(m), dtype=bool)].mean() if len(m) > 1 else None
+
+
+def similarity_column(ax, n, exp, rows):
+    """One mean similarity per plan set, next to a bracket over the bars that drove it. The lower (more
+    varied) of the two sets is coloured, the other grey."""
+    sims = {k: mean_similarity(k, exp) for k in rows}
+    sims = {k: v for k, v in sims.items() if v is not None}
+    best = min(sims, key=sims.get) if len(sims) > 1 else None
+    for k, v in sims.items():
+        top, bottom = min(rows[k]) - 0.35, max(rows[k]) + 0.35
+        ax.plot([n * 1.075] * 2, [top, bottom], color="#9c9c9c", linewidth=0.6, clip_on=False)
+        win = k == best
+        ax.text(n * 1.13, (top + bottom) / 2, (r"\textbf{%.2f}" if win else "%.2f") % v, va="center", ha="right",
+                fontsize=6.5, color=COLOURS["rise0.7, Frenetix" if k == "rise" else "Frenetix"] if win else "#8c8c8c")
+
+
+def panel(ax, group, names, title, similarity=False):
     y, ticks, labels, heads = 0.0, [], [], []
+    n = next(b for bars in group.values() for b in bars.values() if b)["requested"]
     for exp, bars in group.items():
         heads.append((y, names[exp]))
         y += 1
+        rows = {}  # plan set -> y of its bars, for the similarity column
         for method, b in bars.items():
             if b is None:
                 continue
@@ -59,17 +88,22 @@ def panel(ax, group, names, title):
                 left += w
             pos = b["clean"] + b["skipped"] + b["collided"]
             ax.text(n * 1.015, y, str(pos), va="center", fontsize=6.5, color=TEXT)
+            if method in PLANS:
+                rows.setdefault(PLANS[method], []).append(y)
             ticks.append(y)
             labels.append(method)
             y += 1
+        if similarity:
+            similarity_column(ax, n, exp[:7], rows)
         y += 0.35
-    ax.set_yticks(ticks, [tex(l) for l in labels], fontsize=6.5)
+    ax.set_yticks(ticks, [tex(display(l)) for l in labels], fontsize=6.5)
     ax.tick_params(axis="y", length=0)
     for h, name in heads:
         ax.text(0, h + 0.15, r"\textbf{" + tex(name) + "}", fontsize=7, va="center", color=TEXT)
     ax.set_ylim(y - 0.6, -0.8)
-    n = next(b for bars in group.values() for b in bars.values() if b)["requested"]
-    ax.set_xlim(0, n * 1.07)
+    ax.set_xlim(0, n * (1.13 if similarity else 1.07))
+    if similarity:
+        ax.text(n * 1.13, -0.8, "sim.", va="bottom", ha="right", fontsize=6.5, color="#6b6b6b")
     ax.set_xticks([0, n / 2, n], [0, int(n / 2), n])
     for s in ("top", "right", "left"):
         ax.spines[s].set_visible(False)
@@ -106,7 +140,8 @@ def variability(data):
     group = data["variability"]
     n_bars = sum(1 for bars in group.values() for b in bars.values() if b)
     fig, ax = plt.subplots(figsize=(WIDTH, 0.6 + 0.135 * (n_bars + 1.35 * len(group))))
-    panel(ax, group, {e: OLD[e[:7]] for e in group}, "variability experiments, 50 runs requested each")
+    panel(ax, group, {e: OLD[e[:7]] for e in group}, "variability experiments, 50 runs requested each",
+          similarity=True)
     fig.tight_layout()
     legend(fig, 0.0, planning=True)
     save(fig, "fig_variability")

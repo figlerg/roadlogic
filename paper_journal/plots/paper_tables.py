@@ -124,7 +124,7 @@ def main(plain, variability):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("--plain", default="2026-12-07_plain")
-    p.add_argument("--variability", default="2026-12-07_variability_all")
+    p.add_argument("--plain", default="2026-12-10_plain")
+    p.add_argument("--variability", default="2026-12-10_variability")
     a = p.parse_args()
     main(a.plain, a.variability)

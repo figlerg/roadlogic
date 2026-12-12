@@ -54,11 +54,12 @@ def hscc(exp, requested):
     return counts(os.path.join(HSCC, exp, "out", "cr_simulations", "summary_log.json"), requested, set(crashed))
 
 
-def sim(base, exp, simulator, requested, complete=False):
+def sim(base, exp, simulator, requested, complete=None):
+    """complete: the number of plans, below that many runs the simulator is still running and there is no bar."""
     bar = counts(os.path.join(base, exp, f"sim_{simulator}", "summary_log.json"), requested)
-    if bar and complete:
+    if bar and complete is not None:
         log = json.load(open(os.path.join(base, exp, f"sim_{simulator}", "summary_log.json")))
-        if log["total_runs"] < requested:
+        if log["total_runs"] < min(requested, complete):
             return None  # still running
     return bar
 
@@ -94,7 +95,7 @@ def collect():
                 "Frenetix": with_planned(sim(BENCH, exp, "default", 50), p),
                 "BeamNG": with_planned(sim(BENCH, exp, "beamng", 50), p),
                 "rise0.7, Frenetix": with_planned(sim(BENCH, rise, "default", 50), pr)}
-        rb = sim(BENCH, rise, "beamng", 50, complete=True)
+        rb = sim(BENCH, rise, "beamng", 50, complete=pr)
         if rb:
             bars["rise0.7, BeamNG"] = with_planned(rb, pr)
         data["variability"][exp] = bars

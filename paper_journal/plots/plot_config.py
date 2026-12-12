@@ -18,6 +18,15 @@ COLUMN_PT = 395.8225                 # \the\columnwidth in the TCPS paper
 COLUMN_IN = COLUMN_PT / 72.27        # TeX points per inch
 FONT_PT = 7                          # body text of the paper is 10 pt, figure text a little smaller
 
+# the paper's name for the diversity strategy (\diverse), shown in figures instead of the code's "rise0.7"
+DIVERSE = "feedback"
+
+
+def display(label):
+    """A data label as the figures show it."""
+    return label.replace("rise0.7", DIVERSE)
+
+
 # who drove, in every result figure
 METHOD_COLOURS = {"HSCC": "#8c8c8c", "Frenetix": "#257de0", "BeamNG": "#f47230",
                   "rise0.7, Frenetix": "#00b894", "rise0.7, BeamNG": "#6a4ce2"}
