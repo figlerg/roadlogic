@@ -12,7 +12,8 @@ Strategies, all on the current code and the benchmark's specs:
             in the order found
 
 The similarity of two plans is the IoU of their footprints (map_plan.compute_similarity_matrix), as in
-HSCC. Writes paper_journal/plots/similarity/<strategy>_exp_00k.txt. similarity_fig.py draws them.
+HSCC. The base strategy also on the seven new examples (base_<name>.txt).
+Writes paper_journal/plots/similarity/<strategy>_exp_00k.txt. similarity_fig.py draws them.
 """
 import os
 import pickle
@@ -28,7 +29,12 @@ BENCH = os.path.join(ROOT, "paper_journal", "benchmark", "out")
 RISE = os.path.join(ROOT, "paper_journal", "path_modes", "out_journal_conf40k")
 OUT = os.path.join(HERE, "similarity")
 EXPS = [f"exp_00{i}" for i in range(1, 8)]
-SOURCES = {"base": lambda e: os.path.join(BENCH, e, "serialized_models"),
+TUNED = os.path.join(ROOT, "paper_journal", "tuning", "C", "out")
+# the seven new examples have base plans only (10 each), two of them from the tuned specs (round C)
+NEW = {"keep_scenario_scope": BENCH, "keep_phase_scope": TUNED, "keep_lane_modifier": TUNED,
+       "keep_relational_distance": BENCH, "speed_relative": BENCH, "duration_nested": BENCH,
+       "one_of_first_impossible": BENCH}
+SOURCES = {"base": lambda e: os.path.join(NEW.get(e, BENCH), e, "serialized_models"),
            "restarts": lambda e: os.path.join(BENCH, e + "_b", "serialized_models"),
            "rise": lambda e: os.path.join(RISE, "rise_" + e)}
 
@@ -47,7 +53,7 @@ def main():
     from commonroad_extensions.plan_execution.map_plan import compute_similarity_matrix
     os.makedirs(OUT, exist_ok=True)
     for strategy, folder in SOURCES.items():
-        for exp in EXPS:
+        for exp in EXPS + (list(NEW) if strategy == "base" else []):
             plans = load_plans(folder(exp))
             if len(plans) < 2:
                 print(f"skip {strategy} {exp}: {len(plans)} plans")

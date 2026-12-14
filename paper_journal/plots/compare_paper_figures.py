@@ -14,6 +14,7 @@ experiments at a time with 3 simulations each, the paper one simulation at a tim
 instrumentation and monitoring times are not comparable. The rerun reuses the paper's sampled
 instances for the variability experiments, so it has no sampling step.
 """
+import glob
 import json
 import os
 import shutil
@@ -72,25 +73,41 @@ def beamng_seconds(suffix):
     return {exp: sum(s.values()) for exp, s in per_plan.items()}
 
 
-def stage_journal(folder, simulator, suffix=""):
+JUDGE_TIMES = os.path.join(BEAMNG, "judge_times.json")   # BeamNG's metrics and monitor, timed afterwards
+TUNED = os.path.join(ROOT, "paper_journal", "tuning", "C", "out")
+# the new examples, staged after the seven of HSCC as exp_008 .. exp_014 so the figures number them on
+NEW = [("keep_scenario_scope", RERUN, "keep, whole scenario"), ("keep_phase_scope", TUNED, "keep, one behavior"),
+       ("keep_lane_modifier", TUNED, "keep\\_lane() modifier"), ("keep_relational_distance", RERUN, "keep on a gap"),
+       ("speed_relative", RERUN, "relative speed"), ("duration_nested", RERUN, "nested durations"),
+       ("one_of_first_impossible", RERUN, "one\\_of, first impossible")]
+NEW_NAMES = {f"exp_{i:03d}": label for i, (_, _, label) in enumerate(NEW, 8)}
+
+
+def stage_journal(folder, simulator, suffix="", with_new=False):
     """The current runs in the input format of vis_success_rates.py. simulator: default (Frenetix) or beamng.
     suffix: "" for the base and variability experiments, or a feedback plan set (rise, conf40k), staged under
     the variability names so the figures label them like the variability experiments."""
     beamng = beamng_seconds(suffix) if simulator == "beamng" else {}
+    judged = json.load(open(JUDGE_TIMES)) if simulator == "beamng" and os.path.exists(JUDGE_TIMES) else {}
     exps = EXPS if not suffix else [f"exp_00{i}_{suffix}" for i in range(1, 8)]
-    for exp in exps:
-        out = os.path.join(RERUN, exp)
+    folders = [(exp, os.path.join(RERUN, exp), None) for exp in exps]
+    if with_new:
+        folders += [(exp, os.path.join(base, exp), f"exp_{i:03d}") for i, (exp, base, _) in enumerate(NEW, 8)]
+    for exp, out, staged in folders:
         summary = os.path.join(out, f"sim_{simulator}", "summary_log.json")
         times_file = os.path.join(out, "times.json")
         if not (os.path.exists(summary) and os.path.exists(times_file)):
             continue
-        staged = exp.replace(f"_{suffix}", "_b") if suffix else exp
+        staged = staged or (exp.replace(f"_{suffix}", "_b") if suffix else exp)
         shutil.copy(summary, os.path.join(folder, "logs", f"{staged}.json"))
         times = json.load(open(times_file))
         plan_step = "variability_experiments" if staged.endswith("_b") else "generate-osc-scenarios"
         rows = [{"step": plan_step, "seconds": times["plan"]}]
         if simulator == "beamng":
             rows.append({"step": "execute-all-scenarios", "seconds": beamng.get(exp, 0)})
+            if exp in judged:
+                rows += [{"step": "compute-metrics", "seconds": judged[exp]["metrics"]},
+                         {"step": "generate-summary", "seconds": judged[exp]["monitor"]}]
         else:
             rows += [{"step": step, "seconds": times[f"{simulator}_{key}"]} for key, step in STEPS.items()
                      if f"{simulator}_{key}" in times]
@@ -110,12 +127,12 @@ def total_seconds(folder, pattern):
 from plot_config import COLUMN_IN  # noqa: E402  TCPS column width in inches
 
 
-def draw(folder, split_deviated, time_ymax, journal=False):
+def draw(folder, split_deviated, time_ymax, journal=False, names=None):
     """journal: own time axis per figure, the TCPS column width, the journal's outcome names, collisions
     hatched, and the variability figure a second time with a log time axis."""
     script = os.path.join(HERE, "vis_success_rates.py")
     logs = os.path.join(folder, "logs")
-    figures = [("vanilla_combined", "exp_00[0-9].json", "combined", []),
+    figures = [("vanilla_combined", "exp_0[0-9][0-9].json", "combined", []),
                ("fig8_variability_combined_outcome", "exp_*_b.json", "combined_outcome", [])]
     if journal:
         figures.append(("fig8_variability_combined_outcome_log", "exp_*_b.json", "combined_outcome", ["--time-log"]))
@@ -131,6 +148,8 @@ def draw(folder, split_deviated, time_ymax, journal=False):
             ["--width", "5.5", "--time-ymax", str(time_ymax[pattern_dir])]
         if split_deviated:
             cmd.append("--split-deviated")
+        if names:
+            cmd += ["--names", json.dumps(names)]
         subprocess.run(cmd, check=True, cwd=ROOT, stdout=subprocess.DEVNULL)
         # the PNG for viewing, rendered from the PDF at a readable resolution
         subprocess.run(["pdftoppm", "-png", "-r", "220", "-singlefile", pdf, pdf[:-4]], check=True)
@@ -155,6 +174,16 @@ def main():
     draw(journal, split_deviated=True, time_ymax=None, journal=True)
     print("wrote", journal)
     # the same journal figures for BeamNG, and for the feedback plan sets (variability figure only)
+    # all 14 examples in the base pipeline figure, HSCC's seven and the new ones
+    for name, simulator in [("journal_all", "default"), ("journal_all_beamng", "beamng")]:
+        folder = os.path.join(OUT, name)
+        shutil.rmtree(folder, ignore_errors=True)
+        os.makedirs(os.path.join(folder, "logs"))
+        stage_journal(folder, simulator, with_new=True)
+        for f in glob.glob(os.path.join(folder, "logs", "exp_*_b.json")):
+            os.remove(f)
+        draw(folder, split_deviated=True, time_ymax=None, journal=True, names=NEW_NAMES)
+        print("wrote", folder)
     for name, simulator, suffix in [("journal_beamng", "beamng", ""),
                                     ("journal_feedback", "default", "rise"),
                                     ("journal_feedback_beamng", "beamng", "rise"),

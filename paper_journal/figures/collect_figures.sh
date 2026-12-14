@@ -1,0 +1,64 @@
+#!/usr/bin/env bash
+# Every journal figure under one roof, named after the figure it replaces in the paper, so the folder can go
+# to Overleaf as it is. Only copies, each figure is made by the script named next to it.
+#
+#     bash paper_journal/figures/collect_figures.sh
+#
+# Names: figNN_ is the figure's number in the HSCC-based draft (OS2Sim_TCPS_journal_version, Fig. 1 to 10).
+# An updated figure keeps the draft's file name with _journal appended. A new figure gets a name of its own
+# and the number of the figure it belongs with plus a letter. Variants end in _beamng (BeamNG instead of
+# Frenetix), _nohscc (without HSCC's own runs), _nobeamng, or _all (the seven new examples too).
+#
+# Not here, unchanged or drawn in LaTeX: Fig. 3 and 4 (TikZ in 4.2_translation_automaton.tex), Fig. 5
+# (files/model_frames), Fig. 10 (unknown.png). Still to make: Fig. 1 as a whole (CommonRoad and BeamNG side by
+# side) and Fig. 8 (three feedback simulations of Scenario 5).
+cd "$(dirname "$0")/../.." || exit 1
+DEST=paper_journal/figures
+P=paper_journal/plots
+C=$P/compare
+B=paper_journal/beamng/figure1
+O=paper_journal/overview
+
+put() {    # put SOURCE NAME
+    [ -f "$1" ] || { echo "missing $1, run its script first"; exit 1; }
+    cp "$1" "$DEST/$2" || exit 1
+}
+
+find "$DEST" -maxdepth 1 -type f ! -name collect_figures.sh -delete
+
+# Fig. 1, working example: the BeamNG half so far (figure1_compose.py), with the run as GIF and video
+put $B/beamng_overtake_beside.png             fig01a_working-example_beamng.png
+put $B/beamng_overtake.png                    fig01a_working-example_beamng_behind.png
+put $B/beamng_overtake.gif                    fig01a_working-example_beamng.gif
+put $B/beamng_overtake.mp4                    fig01a_working-example_beamng.mp4
+# Fig. 2, overview (reproduce_overview.sh)
+put $O/overview_beamng.pdf                    fig02_overview_journal.pdf
+put $O/overview.pdf                           fig02_overview_journal_nobeamng.pdf
+# Fig. 6, base pipeline: outcome and time (compare_paper_figures.py), and the new result bars (results_figs.py)
+put $C/journal/vanilla_combined.pdf           fig06_vis_vanilla_timing_journal.pdf
+put $C/journal_beamng/vanilla_combined.pdf    fig06_vis_vanilla_timing_journal_beamng.pdf
+put $C/journal_all/vanilla_combined.pdf       fig06_vis_vanilla_timing_journal_all.pdf
+put $C/journal_all_beamng/vanilla_combined.pdf \
+                                              fig06_vis_vanilla_timing_journal_all_beamng.pdf
+put $P/result_bars/fig_examples.pdf           fig06a_example_bars.pdf
+put $P/result_bars/fig_examples_nohscc.pdf    fig06a_example_bars_nohscc.pdf
+put $P/result_bars/fig_planning.pdf           fig06b_planning_time.pdf
+# Fig. 7, similarity (similarity_fig.py)
+put $P/similarity/fig7_similarity.pdf         fig07_similarity_journal.pdf
+# Fig. 9, sampled parameters (HSCC's refined strategy, rerun), and the feedback strategy next to it
+put $C/journal/fig8_variability_combined_outcome.pdf \
+                                              fig09_vis_partitioning_combined_outcome_journal.pdf
+put $C/journal_beamng/fig8_variability_combined_outcome.pdf \
+                                              fig09_vis_partitioning_combined_outcome_journal_beamng.pdf
+put $C/journal_feedback_conf40k/fig8_variability_combined_outcome.pdf \
+                                              fig09a_feedback_combined_outcome.pdf
+put $C/journal_feedback_conf40k_beamng/fig8_variability_combined_outcome.pdf \
+                                              fig09a_feedback_combined_outcome_beamng.pdf
+put $P/result_bars/fig_variability.pdf        fig09b_variability_bars.pdf
+put $P/result_bars/fig_variability_nohscc.pdf fig09b_variability_bars_nohscc.pdf
+# tables (paper_tables.py, summary_table.py), the summary where the paper expects it: files/tables/
+put $P/tables/paper_tables.tex                tables_journal.tex
+mkdir -p "$DEST/tables"
+put $P/tables/summary_diversity.tex           tables/summary_diversity.tex
+put $P/tables/summary_diversity.csv           tables/summary_diversity.csv
+ls "$DEST"

@@ -1,0 +1,55 @@
+% HSCC benchmark, rerun
+\begin{tabular}{llrrrrrrrr}
+\toprule
+exp & scenario & planned/no plan/timeout & plan s HSCC & plan s now & positive HSCC & positive Frenetix & Frenetix collisions & positive BeamNG & BeamNG collisions \\
+\midrule
+001-b & Follow & 10/0/0 & 24 & 25 & 10/10 & 8/10 & 0 & 10/10 & 0 \\
+002-b & Overtake & 10/0/0 & 39 & 25 & 10/10 & 10/10 & 0 & 9/10 & 10 \\
+003-b & Overtake + 3rd actor & 10/0/0 & 54 & 36 & 10/10 & 10/10 & 0 & 0/10 & 10 \\
+004-b & Overtake + fixed lane & 10/0/0 & 2731 & 319 & 10/10 & 9/10 (9 d) & 1 & 1/10 & 1 \\
+005-b & Overtake + obstacle & 10/0/0 & 95 & 42 & 10/10 & 10/10 & 0 & 0/10 & 10 \\
+006-b & Change lane & 10/0/0 & 25 & 26 & 10/10 & 10/10 & 0 & 10/10 & 0 \\
+007-b & Dodge obstacle & 10/0/0 & 19 & 29 & 10/10 & 7/10 & 3 & 10/10 & 0 \\
+001-r & Follow (var.) & 50/0/0 & 377 & 145 & 50/50 & 45/50 (16 d) & 8 & 37/50 [45/50] & 1 \\
+002-r & Overtake (var.) & 50/0/0 & 830 & 1083 & 35/50 & 37/50 (6 d) & 12 & 38/50 [37/50] & 38 \\
+003-r & Overtake + 3rd actor (var.) & 50/0/0 & 1954 & 1927 & 39/50 & 36/50 (27 d) & 12 & 27/50 [36/50] & 38 \\
+004-r & Overtake + fixed lane (var.) & 8/0/42 & 12140 & 12685 & 4/12 & 1/8 & 6 & 4/8 [1/8] & 2 \\
+005-r & Overtake + obstacle (var.) & 44/6/0 & 1390 & 673 & 24/36 & 23/44 (6 d) & 34 & 43/44 [23/44] & 30 \\
+006-r & Change lane (var.) & 50/0/0 & 78 & 73 & 50/50 & 50/50 & 0 & 50/50 [50/50] & 0 \\
+007-r & Dodge obstacle (var.) & 39/11/0 & 92 & 1102 & 26/39 & 26/39 & 13 & 39/39 [26/39] & 20 \\
+\bottomrule
+\end{tabular}
+
+% New examples, 10 plans each
+\begin{tabular}{llrrrrr}
+\toprule
+example & what it shows & plan s & positive Frenetix & Frenetix collisions & positive BeamNG & BeamNG collisions \\
+\midrule
+keep\_scenario\_scope & the overtake, while car1 keeps its lane for the whole scenario & 229 & 10/10 & 0 & 10/10 & 0 \\
+keep\_phase\_scope & car1 changes lane, then keeps lane 2 for its second segment only & 19 & 9/10 (7 d) & 1 & 10/10 & 0 \\
+keep\_lane\_change\_from\_rest & lane 1 for one segment, lane 2 for the next, windows that tile the plan & 22 & 10/10 & 0 & - & - \\
+keep\_lane\_modifier & the keep\_lane() shorthand on car1 during the overtake & 24 & 10/10 & 0 & 10/10 & 0 \\
+keep\_relational\_distance & a keep on the gap between two cars, through space\_gap & 20 & 10/10 & 0 & 10/10 & 0 \\
+speed\_reach\_target & from rest, reach 8 m/s by the end of a 3 to 6 s segment & 24 & 3/10 & 0 & - & - \\
+speed\_relative & ego faster than car1 at the end of a segment & 24 & 10/10 & 0 & 10/10 & 2 \\
+speed\_rampup\_then\_hold\_timed & reach 6 m/s within 2 to 4 s, then hold it for 3 to 6 s & 40 & 0/10 & 0 & - & - \\
+duration\_invocation & durations on two invocations, one starting mid-scenario & 38 & 10/10 & 0 & - & - \\
+duration\_nested & durations on a parallel inside a serial, at two levels & 44 & 10/10 (5 d) & 0 & 10/10 & 1 \\
+keep\_speed\_modifier & the keep\_speed() shorthand: reach 5 m/s, then hold it for 3 to 5 s & 34 & 1/10 & 0 & - & - \\
+speed\_rampup\_then\_hold & reach 6 m/s, then hold it: needs the speed fix in simulation & 35 & 1/10 & 0 & - & - \\
+one\_of\_nested & a choice: left in one segment, or right and keep that lane; both are planned & 30 & 8/10 & 0 & - & - \\
+one\_of\_first\_impossible & a choice whose first alternative is impossible: only planning every path finds a plan & 46 & 8/10 & 0 & 10/10 & 0 \\
+\bottomrule
+\end{tabular}
+
+% Inconsistent specifications, planning only
+\begin{tabular}{llrr}
+\toprule
+example & the contradiction & result & seconds \\
+\midrule
+keep\_inconsistent\_direct & two lane keeps on one car & no plan & 0.2 \\
+keep\_inconsistent\_parallel & conflicting keeps on parallel branches & no plan & 365.6 \\
+keep\_inconsistent\_nonlocal & impossible only through the interplay over time & no plan & 0.2 \\
+duration\_conflict\_unsat & two segments of at least 3 s inside 5 s & no plan & 1.6 \\
+\bottomrule
+\end{tabular}
