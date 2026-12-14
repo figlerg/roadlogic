@@ -61,7 +61,7 @@ names_default = {
 DEVIATED_HATCH = "////"
 TIME_YMAX = None  # set by --time-ymax
 TIME_LOG = False  # set by --time-log
-COLLIDED_HATCH, COLLIDED_EDGE = "xxxx", "#C44E52"
+COLLIDED_HATCH = "xxxx"   # in the positive colour like the other positive parts, told apart by the hatch
 OUTCOME_LABELS = {"sat": "Sat", "unsat": "Unsat", "timeout": "Timeout"}  # --journal-labels changes them
 JOURNAL_LABELS = {"sat": "positive", "unsat": "negative", "timeout": "no plan or timeout"}
 
@@ -79,7 +79,7 @@ def plot_success(ax, x, labels, percents, mode, deviated=None, collided=None):
                hatch=DEVIATED_HATCH, linewidth=0.6, label="positive, plan not followed")
         if any(collided):
             ax.bar(x, collided, width=0.7, bottom=[f + d for f, d in zip(followed, deviated)], color="white",
-                   edgecolor=COLLIDED_EDGE, hatch=COLLIDED_HATCH, linewidth=0.6, label="positive, collision")
+                   edgecolor="tab:blue", hatch=COLLIDED_HATCH, linewidth=0.6, label="positive, collision")
         ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.02), ncol=3, frameon=True, fontsize=6.5)
     ax.set_ylabel(r"\% positive traces")
     ax.set_ylim(0, 105)
@@ -112,7 +112,7 @@ def plot_outcome(ax, x, labels, outcome_triplets, mode, deviated=None, collided=
                hatch=DEVIATED_HATCH, linewidth=0.6, label=OUTCOME_LABELS["sat"] + ", plan not followed")
         bottom += deviated
         if any(collided):
-            ax.bar(x, collided, 0.7, bottom=bottom, color="white", edgecolor=COLLIDED_EDGE,
+            ax.bar(x, collided, 0.7, bottom=bottom, color="white", edgecolor="#4C72B0",
                    hatch=COLLIDED_HATCH, linewidth=0.6, label=OUTCOME_LABELS["sat"] + ", collision")
             bottom += collided
 
