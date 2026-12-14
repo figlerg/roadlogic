@@ -13,4 +13,3 @@ id,scenario,base_sim,base_n,base_t_seconds,refined_sim,refined_n,refined_t_secon
 012,relative speed,0.91,10,23.7,,,,,,
 013,nested durations,0.94,10,44.2,,,,,,
 014,"one_of, first impossible",0.885,10,45.7,,,,,,
-,Mean,0.903,10,65.8,0.7,42,2526.886,0.553,50,4419.329

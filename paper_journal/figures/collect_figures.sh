@@ -11,7 +11,7 @@
 #
 # Not here, unchanged or drawn in LaTeX: Fig. 3 and 4 (TikZ in 4.2_translation_automaton.tex), Fig. 5
 # (files/model_frames), Fig. 10 (unknown.png). Still to make: Fig. 1 as a whole (CommonRoad and BeamNG side by
-# side) and Fig. 8 (three feedback simulations of Scenario 5).
+# side).
 cd "$(dirname "$0")/../.." || exit 1
 DEST=paper_journal/figures
 P=paper_journal/plots
@@ -43,8 +43,11 @@ put $C/journal_all_beamng/vanilla_combined.pdf \
 put $P/result_bars/fig_examples.pdf           fig06a_example_bars.pdf
 put $P/result_bars/fig_examples_nohscc.pdf    fig06a_example_bars_nohscc.pdf
 put $P/result_bars/fig_planning.pdf           fig06b_planning_time.pdf
+put $C/paired/base_all.pdf                    fig06c_outcome_time_paired_all.pdf
 # Fig. 7, similarity (similarity_fig.py)
 put $P/similarity/fig7_similarity.pdf         fig07_similarity_journal.pdf
+# Fig. 8, three feedback runs of Scenario 5, CommonRoad and BeamNG (fig08_variability/reproduce_fig08.sh)
+put paper_journal/fig08_variability/fig08.pdf fig08_variability_journal.pdf
 # Fig. 9, sampled parameters (HSCC's refined strategy, rerun), and the feedback strategy next to it
 put $C/journal/fig8_variability_combined_outcome.pdf \
                                               fig09_vis_partitioning_combined_outcome_journal.pdf
@@ -54,6 +57,8 @@ put $C/journal_feedback_conf40k/fig8_variability_combined_outcome.pdf \
                                               fig09a_feedback_combined_outcome.pdf
 put $C/journal_feedback_conf40k_beamng/fig8_variability_combined_outcome.pdf \
                                               fig09a_feedback_combined_outcome_beamng.pdf
+put $C/paired/refined.pdf                     fig09c_refined_paired.pdf
+put $C/paired/feedback.pdf                    fig09d_feedback_paired.pdf
 put $P/result_bars/fig_variability.pdf        fig09b_variability_bars.pdf
 put $P/result_bars/fig_variability_nohscc.pdf fig09b_variability_bars_nohscc.pdf
 # tables (paper_tables.py, summary_table.py), the summary where the paper expects it: files/tables/

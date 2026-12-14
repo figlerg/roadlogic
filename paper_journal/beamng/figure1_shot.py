@@ -32,6 +32,7 @@ PAINT = {"ego": (0.55, 0.25, 0.9, 1.0), "car1": (0.85, 0.12, 0.12, 1.0)}
 PRESETS = {
     "side": dict(pos=(-6.0, -22.0, 14.0), look=(4.0, 0.0), fov=30, size=(2000, 600)),
     "chase": dict(pos=(-14.0, -6.0, 9.0), look=(14.0, 0.5), fov=45, size=(1600, 700)),
+    "wide": dict(pos=(-4.0, -40.0, 26.0), look=(6.0, 0.0), fov=34, size=(2000, 700)),
 }
 
 
@@ -86,6 +87,8 @@ def main():
     # The HSCC plans (paper/) number the lanes -1, 0, 1 around the start lane, the current encoding uses the
     # lanelet ids 1, 2, 3, so the Figure 1 plan needs a shift of 2.
     ap.add_argument("--lane-shift", type=int, help="default 2 for a plan under paper/, else 0")
+    ap.add_argument("--paint", nargs="*", default=[], metavar="CAR=R,G,B",
+                    help="colour per car instead of PAINT, e.g. car1=0.5,1,0.7 (grey for cars in neither)")
     a = ap.parse_args()
     if a.lane_shift is None:
         a.lane_shift = 2 if os.path.abspath(a.plan).startswith(os.path.join(ROOT, "paper") + os.sep) else 0
@@ -99,7 +102,9 @@ def main():
         for h in model.holds:                  # holds(state(car, loc(x, lane), dyn(...)), t)
             h[0][1].arguments[1] += a.lane_shift
         plan = map_plan_beamng(session.road, model, anchor_lane_idx=1)
-        execute.COLOURS = [PAINT.get(name, (0.5, 0.5, 0.5, 1.0)) for name in plan["agents"]]
+        paint = dict(PAINT, **{k: tuple(float(v) for v in rgb.split(",")) + (1.0,)
+                               for k, rgb in (p.split("=") for p in a.paint)})
+        execute.COLOURS = [paint.get(name, (0.5, 0.5, 0.5, 1.0)) for name in plan["agents"]]
         recorder = StillRecorder(session.bng, a.out, a.presets)
         execute.run(session.bng, session.layout, plan, recorder=recorder, name="roadlogic_figure1")
         for camera in recorder.cameras.values():

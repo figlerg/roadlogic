@@ -1,0 +1,19 @@
+% The new Fig. 8: three runs of Scenario 5 (Overtake + obstacle) planned with the feedback strategy, each as
+% the CommonRoad trace (traces.py) and a BeamNG still of the same plan (stills.py). reproduce_fig08.sh builds it.
+\documentclass{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{libertine}
+\usepackage{graphicx}
+\usepackage[export]{adjustbox}   % valign
+\newlength{\fw}\setlength{\fw}{395.8225pt}   % the paper's text width
+\begin{document}
+\begin{minipage}{\fw}
+\centering
+\newcommand{\run}[1]{%
+  \includegraphics[width=0.63\fw, valign=c]{trace_#1.pdf}\hfill
+  \includegraphics[width=0.35\fw, valign=c]{beamng_#1.png}\\[0.6ex]}
+\run{0001}
+\run{0007}
+\run{0008}
+\end{minipage}
+\end{document}

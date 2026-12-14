@@ -81,12 +81,16 @@ NEW = [("keep_scenario_scope", RERUN, "keep, whole scenario"), ("keep_phase_scop
        ("speed_relative", RERUN, "relative speed"), ("duration_nested", RERUN, "nested durations"),
        ("one_of_first_impossible", RERUN, "one\\_of, first impossible")]
 NEW_NAMES = {f"exp_{i:03d}": label for i, (_, _, label) in enumerate(NEW, 8)}
+OLD_NAMES = ["Follow", "Overtake", "Overtake + 3rd actor", "Overtake + fixed lane", "Overtake + obstacle", "Change lane",
+             "Dodge obstacle"]
+# a feedback plan set is staged as exp_00k_f, labelled 00k-f and "(feedback)"
+FEEDBACK_NAMES = {f"exp_00{i}_f": f"{name} (feedback)" for i, name in enumerate(OLD_NAMES, 1)}
 
 
 def stage_journal(folder, simulator, suffix="", with_new=False):
     """The current runs in the input format of vis_success_rates.py. simulator: default (Frenetix) or beamng.
-    suffix: "" for the base and variability experiments, or a feedback plan set (rise, conf40k), staged under
-    the variability names so the figures label them like the variability experiments."""
+    suffix: "" for the base and variability experiments, or a feedback plan set (rise, conf40k), staged as
+    exp_00k_f. with_new: the seven new examples too, as exp_008 .. exp_014."""
     beamng = beamng_seconds(suffix) if simulator == "beamng" else {}
     judged = json.load(open(JUDGE_TIMES)) if simulator == "beamng" and os.path.exists(JUDGE_TIMES) else {}
     exps = EXPS if not suffix else [f"exp_00{i}_{suffix}" for i in range(1, 8)]
@@ -98,10 +102,10 @@ def stage_journal(folder, simulator, suffix="", with_new=False):
         times_file = os.path.join(out, "times.json")
         if not (os.path.exists(summary) and os.path.exists(times_file)):
             continue
-        staged = staged or (exp.replace(f"_{suffix}", "_b") if suffix else exp)
+        staged = staged or (exp.replace(f"_{suffix}", "_f") if suffix else exp)
         shutil.copy(summary, os.path.join(folder, "logs", f"{staged}.json"))
         times = json.load(open(times_file))
-        plan_step = "variability_experiments" if staged.endswith("_b") else "generate-osc-scenarios"
+        plan_step = "variability_experiments" if staged.endswith(("_b", "_f")) else "generate-osc-scenarios"
         rows = [{"step": plan_step, "seconds": times["plan"]}]
         if simulator == "beamng":
             rows.append({"step": "execute-all-scenarios", "seconds": beamng.get(exp, 0)})
@@ -133,15 +137,15 @@ def draw(folder, split_deviated, time_ymax, journal=False, names=None):
     script = os.path.join(HERE, "vis_success_rates.py")
     logs = os.path.join(folder, "logs")
     figures = [("vanilla_combined", "exp_0[0-9][0-9].json", "combined", []),
-               ("fig8_variability_combined_outcome", "exp_*_b.json", "combined_outcome", [])]
+               ("fig8_variability_combined_outcome", "exp_*_[bf].json", "combined_outcome", [])]
     if journal:
-        figures.append(("fig8_variability_combined_outcome_log", "exp_*_b.json", "combined_outcome", ["--time-log"]))
+        figures.append(("fig8_variability_combined_outcome_log", "exp_*_[bf].json", "combined_outcome", ["--time-log"]))
     for name, pattern, mode, extra in figures:
         import glob
         if not glob.glob(os.path.join(logs, pattern)):
             continue
         pdf = os.path.join(folder, f"{name}.pdf")
-        pattern_dir = "exp_00?_b" if "_b" in pattern else "exp_00?"
+        pattern_dir = "exp_00?_b" if "[bf]" in pattern else "exp_00?"
         cmd = [sys.executable, script, "--pattern", os.path.join(logs, pattern), "--mode", mode,
                "--times-root", os.path.join(folder, "times"), "--out", pdf]
         cmd += ["--width", f"{COLUMN_IN:.3f}", "--journal-labels", "--split-collided"] + extra if journal else \
@@ -193,7 +197,7 @@ def main():
         shutil.rmtree(folder, ignore_errors=True)
         os.makedirs(os.path.join(folder, "logs"))
         stage_journal(folder, simulator, suffix)
-        draw(folder, split_deviated=True, time_ymax=None, journal=True)
+        draw(folder, split_deviated=True, time_ymax=None, journal=True, names=FEEDBACK_NAMES)
         print("wrote", folder)
 
 

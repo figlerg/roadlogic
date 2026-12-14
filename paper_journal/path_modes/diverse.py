@@ -35,6 +35,8 @@ Settings from the environment:
   DIVERSE_SAVE    a folder to pickle the plans into, 0001.pkl, ... in the order found
   DIVERSE_WALL    stop after this many seconds (checked between solve calls) and report the plans found so
                   far, for comparing settings in equal time. 0 (default) means no limit
+  DIVERSE_PATH    which path through the automaton to plan along, shortest first, default 0. For a one_of whose
+                  first alternative is impossible (one_of_first_impossible) the plans are on path 1
   DIVERSE_HEUR    1: clingo's domain heuristic, told to prefer leaving the cells of earlier plans empty
                   (#heuristic fp(X,L,T) : b_k(X,L). [1, false]), for the footprint methods
 
@@ -90,7 +92,7 @@ quiet = lambda: contextlib.redirect_stdout(io.StringIO())
 with quiet():
     planner = Planner(SPEC, out_path=tempfile.mkdtemp())
 G = planner.translation_graph
-path = sorted(nx.all_simple_paths(G.graph, G.initial, G.final), key=len)[0]
+path = sorted(nx.all_simple_paths(G.graph, G.initial, G.final), key=len)[int(os.environ.get("DIVERSE_PATH", "0"))]
 folder = tempfile.mkdtemp()
 with quiet():
     planner.create_asp_instance([a.id for a in G.actors], path, folder)

@@ -12,7 +12,8 @@ Strategies, all on the current code and the benchmark's specs:
             in the order found
 
 The similarity of two plans is the IoU of their footprints (map_plan.compute_similarity_matrix), as in
-HSCC. The base strategy also on the seven new examples (base_<name>.txt).
+HSCC. The base and rise strategies also on the seven new examples (base_<name>.txt, rise_<name>.txt), rise
+once path_modes/overnight_2026-12-14.sh has planned them.
 Writes paper_journal/plots/similarity/<strategy>_exp_00k.txt. similarity_fig.py draws them.
 """
 import os
@@ -53,7 +54,7 @@ def main():
     from commonroad_extensions.plan_execution.map_plan import compute_similarity_matrix
     os.makedirs(OUT, exist_ok=True)
     for strategy, folder in SOURCES.items():
-        for exp in EXPS + (list(NEW) if strategy == "base" else []):
+        for exp in EXPS + (list(NEW) if strategy in ("base", "rise") else []):
             plans = load_plans(folder(exp))
             if len(plans) < 2:
                 print(f"skip {strategy} {exp}: {len(plans)} plans")
