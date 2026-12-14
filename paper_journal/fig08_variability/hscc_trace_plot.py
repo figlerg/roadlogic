@@ -15,6 +15,9 @@ from typing import List  # noqa: E402
 
 FIGSIZE = (10, 5)
 XLIM = (-5, 70)
+# "dot": HSCC's marker at each planned waypoint. "label": t_1, t_2, ... instead, the k-th waypoint of every car
+# has the same time window, so equal labels are the same moment. A car that does not move gets none.
+GOAL_STYLE = "dot"
 
 
 def get_cmap(n, name='hsv'):
@@ -171,13 +174,24 @@ def visualize_the_scenario(executed_scenario: Scenario,
             planning_problem = planning_problem_set.planning_problem_dict[obstacle.obstacle_id]
             goal_region = planning_problem.goal
 
+            placed = [g for g in goal_region.state_list if hasattr(g, "position")]
+            moves = len({(round(g.position.center[0], 1), round(g.position.center[1], 1)) for g in placed}) > 1
             for goal_state_index, goal_state in enumerate(goal_region.state_list):
                 if not hasattr(goal_state, "position"):
                     continue   # the final goal of the current encoding has a time only
                 original_color = color_mapping[obstacle.obstacle_id]
                 darker_color = alter_color(original_color, 1.5)
                 marker_position_x, marker_position_y = goal_state.position.center[0], goal_state.position.center[1]
-                ax.plot(marker_position_x, marker_position_y, "o", color=darker_color, ms=6, zorder=210)
+                if GOAL_STYLE == "label":
+                    h, l, sat = colorsys.rgb_to_hls(*colors.to_rgb(original_color))
+                    darker_color = colorsys.hls_to_rgb(h, 0.3, sat)    # readable on white, any hue
+                    if moves:
+                        ax.text(marker_position_x, marker_position_y, f"$t_{{{goal_state_index + 1}}}$", ha="center",
+                                va="center", fontsize=8, color=darker_color, zorder=260,
+                                bbox=dict(boxstyle="round,pad=0.15", facecolor="white", edgecolor=darker_color,
+                                          linewidth=0.6, alpha=0.9))
+                else:
+                    ax.plot(marker_position_x, marker_position_y, "o", color=darker_color, ms=6, zorder=210)
 
 
     ax.set_xlim(XLIM)

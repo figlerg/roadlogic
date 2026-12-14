@@ -350,6 +350,12 @@ That is `keep_adjacent_phases.osc`. A phase of length zero gives an empty window
 anything, hence the extra base rule above. Durations are unaffected and still measure from one
 goal time to the other, both included.
 
+**The monitor leaves the last step open (2026-12-14).** The paper defines a keep on `[t, t')` for
+every phase, the last one included, so the monitor puts no keep guard on a transition into the
+final location or on its self loop (`Monitor.guards_for_transition`). The planner above still closes
+the last phase, so it is stricter than the monitor on that one step: every plan it finds is also
+accepted on that step, and a trace may break a keep only at the very end and still be positive.
+
 After parallel composition a node is a tuple of component states, so an invocation covers the
 consecutive phases whose node contains it. `keep_window(i,From,To,t)` records the steps a keep covered, for
 tests and the verbose mode. It carries the horizon t like `goal/n`, since incremental solving does

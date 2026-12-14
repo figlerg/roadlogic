@@ -86,8 +86,8 @@ def draw(name, frenetix, beamng, pattern):
         return None
     x = np.arange(len(exps))
     w = 0.38
-    fig, (top, bottom) = plt.subplots(2, 1, figsize=(COLUMN_IN, 3.3), sharex=True,
-                                      gridspec_kw={"height_ratios": [2.1, 1]})
+    fig, (top, bottom) = plt.subplots(2, 1, figsize=(COLUMN_IN, 3.6), sharex=True,
+                                      gridspec_kw={"height_ratios": [1.7, 1.2]})
     for offset, rows, tag in ((-w / 2 - 0.01, f, "F"), (w / 2 + 0.01, b, "B")):
         fr = np.array([rows[e][0] for e in exps]).T
         base = np.zeros(len(exps))
@@ -104,8 +104,12 @@ def draw(name, frenetix, beamng, pattern):
         for values, (_, _, colour) in zip(times, STEPS):
             bottom.bar(x + offset, values, w, bottom=base, color=colour, linewidth=0)
             base += values
+    # log scale, so the short planning and monitoring parts stay readable. The bars are stacked, each part
+    # spans from the sum before it to the sum with it
     tallest = max(sum(rows[e][1]) for rows in (f, b) for e in exps)
-    bottom.set_ylim(0, tallest * 1.12)
+    shortest = min(rows[e][1][0] for rows in (f, b) for e in exps if rows[e][1][0] > 0)
+    bottom.set_yscale("log")
+    bottom.set_ylim(shortest / 2, tallest * 2.5)
     top.set_ylim(0, 1.1)
     top.set_yticks([0, 0.5, 1])
     top.set_ylabel("fraction of runs")

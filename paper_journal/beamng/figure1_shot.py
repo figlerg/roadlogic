@@ -33,31 +33,48 @@ PRESETS = {
     "side": dict(pos=(-6.0, -22.0, 14.0), look=(4.0, 0.0), fov=30, size=(2000, 600)),
     "chase": dict(pos=(-14.0, -6.0, 9.0), look=(14.0, 0.5), fov=45, size=(1600, 700)),
     "wide": dict(pos=(-4.0, -40.0, 26.0), look=(6.0, 0.0), fov=34, size=(2000, 700)),
+    # fixed cameras, for trails: they stay at fixed metres ahead of where the followed car started
+    "fixed_oblique": dict(pos=(0.0, -55.0, 40.0), look=(0.0, 0.0), fov=26, size=(2400, 640), fixed=44.0),
+    # straight down from high above, to measure how the level's own roads lie against ours (one frame is enough)
+    "fixed_top": dict(pos=(0.0, -0.5, 220.0), look=(0.0, 0.0), fov=40, size=(1600, 1600), fixed=60.0, scenery=True),
+    # the angle of the side preset, from behind ego's start down the road, the level's scenery left in view
+    "fixed_angle": dict(pos=(-30.0, -24.0, 17.0), look=(28.0, 1.0), fov=36, size=(2400, 1100), fixed=20.0,
+                        scenery=True),
 }
 
 
 class StillRecorder:
-    """A camera per preset, moved with the followed car before each step. Saved as PNG."""
+    """A camera per preset, moved with the followed car before each step. Saved as PNG. Works in road
+    coordinates (road_frame): execute.run passes the followed car's CommonRoad x and sets to_level, which turns
+    and moves the camera with the road when the level has it at an angle."""
     substeps = 1
+    road_frame = True
+    to_level = staticmethod(lambda x, y: (x, y))
 
-    def __init__(self, bng, out, presets=tuple(PRESETS)):
-        self.bng, self.out, self.cameras, self.saved = bng, out, {}, 0
+    def __init__(self, bng, out, presets=tuple(PRESETS), tod=None):
+        self.bng, self.out, self.cameras, self.saved, self.tod = bng, out, {}, 0, tod
         self.presets = {name: PRESETS[name] for name in presets}
         for name in self.presets:
             os.makedirs(os.path.join(out, name), exist_ok=True)
 
     def _pose(self, preset, x, road_y, z):
+        if "fixed" in preset:
+            x, road_y = self.start[0] + preset["fixed"], self.start[1]
         bx, ry, up = preset["pos"]
         ax, ly = preset["look"]
-        pos = np.array([x + bx, road_y + ry, z + up])
-        d = np.array([x + ax, road_y + ly, z]) - pos
+        pos = np.array(self.to_level(x + bx, road_y + ry) + (z + up,))
+        d = np.array(self.to_level(x + ax, road_y + ly) + (z,)) - pos
         return tuple(pos), tuple(d / np.linalg.norm(d))
 
     def frame(self, x, road_y, ground_z=0.0):
         from beamngpy.sensors import Camera
         from commonroad_extensions.beamng.video import HIDE_SCENERY
         if not self.cameras:
-            self.bng.control.queue_lua_command(HIDE_SCENERY, response=True)
+            if not all(p.get("scenery") for p in self.presets.values()):
+                self.bng.control.queue_lua_command(HIDE_SCENERY, response=True)
+            if self.tod is not None:
+                self.bng.env.set_tod(tod=self.tod, play=False)
+            self.start = (x, road_y)
         for name, preset in self.presets.items():
             pos, direction = self._pose(preset, x, road_y, ground_z)
             if name not in self.cameras:
@@ -87,12 +104,16 @@ def main():
     # The HSCC plans (paper/) number the lanes -1, 0, 1 around the start lane, the current encoding uses the
     # lanelet ids 1, 2, 3, so the Figure 1 plan needs a shift of 2.
     ap.add_argument("--lane-shift", type=int, help="default 2 for a plan under paper/, else 0")
+    ap.add_argument("--level", help="BeamNG level from commonroad_extensions.beamng.road.LEVELS, default gridmap_v2")
+    ap.add_argument("--tod", type=float, help="BeamNG's time of day, 0 to 1 (0 noon, 0.5 midnight), default the level's")
     ap.add_argument("--paint", nargs="*", default=[], metavar="CAR=R,G,B",
                     help="colour per car instead of PAINT, e.g. car1=0.5,1,0.7 (grey for cars in neither)")
     a = ap.parse_args()
     if a.lane_shift is None:
         a.lane_shift = 2 if os.path.abspath(a.plan).startswith(os.path.join(ROOT, "paper") + os.sep) else 0
     warnings.simplefilter("ignore")
+    if a.level:
+        os.environ["ROADLOGIC_BEAMNG_LEVEL"] = a.level      # read when road.py is imported
     from commonroad_extensions.beamng import execute
     from commonroad_extensions.plan_execution.map_plan import map_plan_beamng
     with execute.Session(os.path.join(a.out, "logs")) as session:
@@ -105,7 +126,7 @@ def main():
         paint = dict(PAINT, **{k: tuple(float(v) for v in rgb.split(",")) + (1.0,)
                                for k, rgb in (p.split("=") for p in a.paint)})
         execute.COLOURS = [paint.get(name, (0.5, 0.5, 0.5, 1.0)) for name in plan["agents"]]
-        recorder = StillRecorder(session.bng, a.out, a.presets)
+        recorder = StillRecorder(session.bng, a.out, a.presets, a.tod)
         execute.run(session.bng, session.layout, plan, recorder=recorder, name="roadlogic_figure1")
         for camera in recorder.cameras.values():
             camera.remove()

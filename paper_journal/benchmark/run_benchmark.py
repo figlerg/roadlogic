@@ -59,6 +59,7 @@ SPEC_FIXES = {"exp_001_b": os.path.join(SPECS_PAPER, "exp_001.osc")}
 # name: what it shows
 NEW = {
     "keep_scenario_scope": "the overtake, while car1 keeps its lane for the whole scenario",
+    "keep_duration_phase": "keep_scenario_scope with a second duration, on phase B: the running example of Sec. 3.1",
     "keep_phase_scope": "car1 changes lane, then keeps lane 2 for its second segment only",
     "keep_lane_change_from_rest": "lane 1 for one segment, lane 2 for the next, windows that tile the plan",
     "keep_lane_modifier": "the keep_lane() shorthand on car1 during the overtake",

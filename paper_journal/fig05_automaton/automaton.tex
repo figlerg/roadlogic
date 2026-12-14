@@ -1,0 +1,15 @@
+% Fig. 5 for the running example of Sec. 3.1 (Listing traffic.overtake_keep, benchmark spec
+% paper_journal/benchmark/specs/keep_duration_phase.osc). Drawn by hand from the translation rules and checked
+% against the code: the keep guard is on every edge into A, B, C and their self loops (Monitor.py
+% guards_for_transition), the scenario duration is c_1 over A, B, C and B's duration is c_2 over B only
+% (Monitor.py duration_regions). Edges for empty phases (init to B, A to C, ...) are left out, as in HSCC.
+% Black and white: keep guards start with a box, clock items are the ones with c_1, c_2.
+\documentclass{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{libertine}
+\usepackage[libertine]{newtxmath}
+\usepackage{xcolor}
+\usepackage{tikz}
+\begin{document}
+\input{automaton_figure.tex}
+\end{document}

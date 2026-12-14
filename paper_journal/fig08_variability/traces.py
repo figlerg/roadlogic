@@ -18,6 +18,7 @@ import os
 import sys
 import tempfile
 import warnings
+import argparse
 import xml.etree.ElementTree as ET
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -49,6 +50,10 @@ def relabelled(path, folder):
 
 
 def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--variant", default="a", help="a: HSCC's dots at the waypoints (trace_<plan>), b: t_1, t_2 labels "
+                                                    "(trace_b_<plan>)")
+    a = ap.parse_args()
     warnings.simplefilter("ignore")
     import hscc_trace_plot as P
     from commonroad.common.file_reader import XMLFileReader
@@ -56,13 +61,15 @@ def main():
     import matplotlib.pyplot as plt
     plt.rcParams.update({**latex_fonts(), "font.size": 9})
     P.XLIM = XLIM
+    P.GOAL_STYLE = "label" if a.variant == "b" else "dot"
+    prefix = "trace_b_" if a.variant == "b" else "trace_"
     for plan in PLANS:
         run = os.path.join(RUNS, f"scenario_{plan}", "simulation_00001")
         with tempfile.TemporaryDirectory() as tmp:
             _, problems = XMLFileReader(relabelled(os.path.join(run, "scenario.xml"), tmp)).open()
             executed, _ = XMLFileReader(relabelled(os.path.join(run, "executed_scenario.xml"), tmp)).open()
         last = max(s.time_step for o in executed.obstacles for s in o.prediction.trajectory.state_list)
-        out = os.path.join(HERE, f"trace_{plan}.pdf")
+        out = os.path.join(HERE, f"{prefix}{plan}.pdf")
         P.visualize_the_scenario(executed, problems, out, last, list(range(STEP_EVERY, last, STEP_EVERY)))
         os.system(f"pdftoppm -png -r 200 -singlefile {out} {out[:-4]}")
         print("wrote", out)

@@ -8,6 +8,7 @@ ends of the lanelets, so cars can keep driving after the plan ends. beamngpy is 
 layout is added to a scenario.
 """
 import json
+import os
 
 import numpy as np
 
@@ -22,8 +23,16 @@ import numpy as np
 LEVELS = {
     "gridmap_v2": {"z": 56.2347, "asphalt": "m_road_asphalt_rough_01", "line": "m_gm_line"},
     "smallgrid": {"z": 0.0, "asphalt": "a_asphalt_01_a", "line": "misc_markings_01"},
+    # for figures in a realistic level: on the runway next to the flat pad (z 123.09, paper_journal/beamng/
+    # find_flat.py). The road is turned by yaw degrees and moved by offset (level = R(yaw) p + offset), so the
+    # runway's centre line lies on our dashed line between lanes 2 and 3: the runway runs at -11.0 degrees,
+    # measured from its dashes in a top-down frame (figure1_shot.py preset fixed_top). The layout stays in
+    # CommonRoad coordinates, execute.py converts at the BeamNG boundary (to_level, from_level)
+    "automation_test_track": {"z": 123.09, "asphalt": "m_asphalt_02", "line": "m_line_white",
+                              "yaw": -11.0, "offset": (-149.756, -393.259)},
 }
-LEVEL = "gridmap_v2"
+# the benchmark runs on gridmap_v2. ROADLOGIC_BEAMNG_LEVEL picks another level, for figures
+LEVEL = os.environ.get("ROADLOGIC_BEAMNG_LEVEL", "gridmap_v2")
 LINE_WIDTH = 0.15
 DASH, GAP = 3.0, 6.0          # dashed lane lines, metres
 
@@ -71,7 +80,23 @@ def road_layout(scenario, level=LEVEL, before=50.0, after=300.0):
             for k, dash in enumerate(_dashes(_extend(l.left_vertices, before, after))):
                 roads.append({"name": f"dash_{l.lanelet_id}_{k}", "material": cfg["line"],
                               "nodes": _nodes(dash, LINE_WIDTH, z)})
-    return {"level": level, "z": z, "lane_width": width / len(lanelets), "roads": roads}
+    return {"level": level, "z": z, "lane_width": width / len(lanelets), "roads": roads,
+            "offset": list(cfg.get("offset", (0.0, 0.0))), "yaw": float(cfg.get("yaw", 0.0))}
+
+
+def to_level(layout, x, y):
+    """A CommonRoad position in the level's coordinates: turned by the layout's yaw, then moved by its offset."""
+    a = np.radians(layout.get("yaw", 0.0))
+    dx, dy = layout.get("offset", (0.0, 0.0))
+    return float(np.cos(a) * x - np.sin(a) * y + dx), float(np.sin(a) * x + np.cos(a) * y + dy)
+
+
+def from_level(layout, x, y):
+    """The inverse of to_level."""
+    a = np.radians(layout.get("yaw", 0.0))
+    dx, dy = layout.get("offset", (0.0, 0.0))
+    x, y = x - dx, y - dy
+    return float(np.cos(a) * x + np.sin(a) * y), float(-np.sin(a) * x + np.cos(a) * y)
 
 
 def save_layout(layout, path):
@@ -87,5 +112,5 @@ def add_to_scenario(bng_scenario, layout):
     for r in sorted(layout["roads"], key=lambda r: r["name"] == "asphalt"):
         asphalt = r["name"] == "asphalt"
         road = Road(r["material"], rid=r["name"], interpolate=False, drivability=1 if asphalt else -1)
-        road.add_nodes(*[tuple(n) for n in r["nodes"]])
+        road.add_nodes(*[to_level(layout, n[0], n[1]) + (n[2], n[3]) for n in r["nodes"]])
         bng_scenario.add_road(road)

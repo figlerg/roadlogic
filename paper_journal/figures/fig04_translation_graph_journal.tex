@@ -1,0 +1,33 @@
+% Fig. 5, the symbolic automaton of the running example (Listing traffic.overtake_keep), for \input in the paper:
+%   \begin{figure*}[t]\centering\input{automaton_figure.tex}\caption{...}\label{fig:translation-graph}\end{figure*}
+% Needs tikz and xcolor (the TikZ libraries are loaded here). Keep guards are blue with a box, clocks orange.
+% automaton.tex compiles this file on its own (paper_journal/fig05_automaton/reproduce_fig05.sh).
+\usetikzlibrary{automata, positioning, arrows.meta}%
+\definecolor{keepc}{HTML}{1F5FA8}%     invariants
+\definecolor{clockc}{HTML}{C2410C}%    clocks
+\providecommand{\kp}[1]{\textcolor{keepc}{$\square\, #1$}}%
+\providecommand{\ck}[1]{\textcolor{clockc}{$#1$}}%
+\begin{tikzpicture}[->, >={Stealth[length=4pt]}, auto, node distance=2.38cm, semithick,
+    every state/.style={minimum size=2em, inner sep=0.5pt, font=\small},
+    lbl/.style={font=\scriptsize, align=center, inner sep=1.5pt}]
+  \node[state, initial, initial text={}, initial distance=1.1em] (init) {init};
+  \node[state] (A) [right=of init] {$A$};
+  \node[state] (B) [right=of A] {$B$};
+  \node[state] (C) [right=of B] {$C$};
+  \node[state, accepting] (fin) [right=of C] {fin};
+
+  % above an edge: the guards of the listing, below it: the keep (box) and the clocks
+  \path
+    (init) edge node[lbl, above=2pt] {$l_{v_1} = l_{v_2}$\\$p_{v_2} - p_{v_1} \in [10, 20]$}
+                node[lbl, below=2pt] {\kp{l_{v_2} = 2}\\\ck{c_1 := 0}} (A)
+    (A) edge node[lbl, above=2pt] {$l_{v_1} < l_{v_2}$}
+             node[lbl, below=2pt] {\kp{l_{v_2} = 2}\\\ck{c_2 := 0}} (B)
+    (B) edge node[lbl, above=2pt] {$p_{v_1} - p_{v_2} \in [1, 10]$}
+             node[lbl, below=2pt] {\kp{l_{v_2} = 2}\\\ck{3 \le c_2 \le 10}} (C)
+    (C) edge node[lbl, above=2pt] {$l_{v_1} = l_{v_2}$\\$p_{v_1} - p_{v_2} \in [13, 25]$}
+             node[lbl, below=2pt] {\ck{3 \le c_1 \le 20}} (fin)
+    (A) edge[loop above, min distance=5mm] node[lbl, above] {\kp{l_{v_2} = 2}} (A)
+    (B) edge[loop above, min distance=5mm] node[lbl, above] {\kp{l_{v_2} = 2}} (B)
+    (C) edge[loop above, min distance=5mm] node[lbl, above] {\kp{l_{v_2} = 2}} (C)
+    (fin) edge[loop above, min distance=5mm] node[lbl, above] {$\top$} (fin);
+\end{tikzpicture}%

@@ -9,8 +9,7 @@
 # and the number of the figure it belongs with plus a letter. Variants end in _beamng (BeamNG instead of
 # Frenetix), _nohscc (without HSCC's own runs), _nobeamng, or _all (the seven new examples too).
 #
-# Not here, unchanged or drawn in LaTeX: Fig. 3 and 4 (TikZ in 4.2_translation_automaton.tex), Fig. 5
-# (files/model_frames), Fig. 10 (unknown.png). Still to make: Fig. 1 as a whole (CommonRoad and BeamNG side by
+# Not here, unchanged or drawn in LaTeX: Fig. 3 (TikZ in 4.2_translation_automaton.tex), Fig. 10 (unknown.png). Still to make: Fig. 1 as a whole (CommonRoad and BeamNG side by
 # side).
 cd "$(dirname "$0")/../.." || exit 1
 DEST=paper_journal/figures
@@ -34,6 +33,17 @@ put $B/beamng_overtake.mp4                    fig01a_working-example_beamng.mp4
 # Fig. 2, overview (reproduce_overview.sh)
 put $O/overview_beamng.pdf                    fig02_overview_journal.pdf
 put $O/overview.pdf                           fig02_overview_journal_nobeamng.pdf
+# Fig. 4, the automaton of the running example (fig05_automaton/reproduce_fig05.sh), also as a TikZ file for \input
+put paper_journal/fig05_automaton/automaton.pdf fig04_translation_graph_journal.pdf
+put paper_journal/fig05_automaton/automaton_figure.tex fig04_translation_graph_journal.tex
+# Fig. 5, ASP model frames of the running example at goal1, goal2, goal3 (model_frames/model_frames.py)
+# under model_frames/journal_<step>.pdf, next to the old files/model_frames/<step>.pdf in Overleaf
+mkdir -p "$DEST/model_frames"
+for t in 0003 0006 0009; do
+    put paper_journal/model_frames/frame_$t.pdf model_frames/journal_$t.pdf
+done
+put paper_journal/model_frames/frames.gif     model_frames/journal_frames.gif
+put paper_journal/model_frames/stacked.pdf    model_frames/journal_frames.pdf     # the paper's figure, one PDF
 # Fig. 6, base pipeline: outcome and time (compare_paper_figures.py), and the new result bars (results_figs.py)
 put $C/journal/vanilla_combined.pdf           fig06_vis_vanilla_timing_journal.pdf
 put $C/journal_beamng/vanilla_combined.pdf    fig06_vis_vanilla_timing_journal_beamng.pdf
@@ -48,6 +58,11 @@ put $C/paired/base_all.pdf                    fig06c_outcome_time_paired_all.pdf
 put $P/similarity/fig7_similarity.pdf         fig07_similarity_journal.pdf
 # Fig. 8, three feedback runs of Scenario 5, CommonRoad and BeamNG (fig08_variability/reproduce_fig08.sh)
 put paper_journal/fig08_variability/fig08.pdf fig08_variability_journal.pdf
+put paper_journal/fig08_variability/fig08_trails.pdf \
+                                              fig08_variability_journal_trails.pdf
+put paper_journal/fig08_variability/fig08b_commonroad.pdf fig08b_variability_commonroad.pdf
+put paper_journal/fig08_variability/fig08c_beamng.pdf fig08c_variability_beamng.pdf
+put paper_journal/fig08_variability/fig08d_beamng.pdf fig08d_variability_beamng.pdf
 # Fig. 9, sampled parameters (HSCC's refined strategy, rerun), and the feedback strategy next to it
 put $C/journal/fig8_variability_combined_outcome.pdf \
                                               fig09_vis_partitioning_combined_outcome_journal.pdf

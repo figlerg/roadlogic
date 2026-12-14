@@ -1,0 +1,19 @@
+% The new Fig. 8 with BeamNG trails: per run the CommonRoad trace (traces.py) and below it the BeamNG run of the
+% same plan from a fixed camera, earlier positions transparent, the trace's last step solid (trails.py).
+% reproduce_fig08.sh builds it.
+\documentclass{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{libertine}
+\usepackage{graphicx}
+\newlength{\fw}\setlength{\fw}{395.8225pt}   % the paper's text width
+\begin{document}
+\begin{minipage}{\fw}
+\centering
+\newcommand{\run}[1]{%
+  \includegraphics[width=\fw]{trace_#1.pdf}\\[0.2ex]
+  \includegraphics[width=\fw]{trail_#1_fixed_oblique.png}\\[1.4ex]}
+\run{0001}
+\run{0007}
+\run{0008}
+\end{minipage}
+\end{document}

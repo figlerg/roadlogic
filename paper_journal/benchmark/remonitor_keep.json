@@ -1,0 +1,363 @@
+{
+ "paper_journal/benchmark/out/exp_004": {
+  "sim_default": {
+   "positive_before": 9,
+   "positive_after": 9,
+   "runs": 10,
+   "to_positive": [],
+   "to_negative": []
+  },
+  "sim_beamng": {
+   "positive_before": 1,
+   "positive_after": 1,
+   "runs": 10,
+   "to_positive": [],
+   "to_negative": []
+  }
+ },
+ "paper_journal/benchmark/out/exp_004_conf40k": {
+  "sim_default": {
+   "positive_before": 23,
+   "positive_after": 23,
+   "runs": 50,
+   "to_positive": [],
+   "to_negative": []
+  },
+  "sim_beamng": {
+   "positive_before": 34,
+   "positive_after": 34,
+   "runs": 50,
+   "to_positive": [],
+   "to_negative": []
+  }
+ },
+ "paper_journal/benchmark/out/exp_004_rise": {
+  "sim_default": {
+   "positive_before": 5,
+   "positive_after": 5,
+   "runs": 18,
+   "to_positive": [],
+   "to_negative": []
+  },
+  "sim_beamng": {
+   "positive_before": 14,
+   "positive_after": 14,
+   "runs": 18,
+   "to_positive": [],
+   "to_negative": []
+  }
+ },
+ "paper_journal/benchmark/out/exp_005": {
+  "sim_default": {
+   "positive_before": 10,
+   "positive_after": 10,
+   "runs": 10,
+   "to_positive": [],
+   "to_negative": []
+  },
+  "sim_beamng": {
+   "positive_before": 0,
+   "positive_after": 0,
+   "runs": 10,
+   "to_positive": [],
+   "to_negative": []
+  }
+ },
+ "paper_journal/benchmark/out/exp_005_conf40k": {
+  "sim_default": {
+   "positive_before": 39,
+   "positive_after": 39,
+   "runs": 50,
+   "to_positive": [],
+   "to_negative": []
+  },
+  "sim_beamng": {
+   "positive_before": 33,
+   "positive_after": 33,
+   "runs": 50,
+   "to_positive": [],
+   "to_negative": []
+  }
+ },
+ "paper_journal/benchmark/out/exp_005_rise": {
+  "sim_default": {
+   "positive_before": 21,
+   "positive_after": 21,
+   "runs": 50,
+   "to_positive": [],
+   "to_negative": []
+  },
+  "sim_beamng": {
+   "positive_before": 27,
+   "positive_after": 27,
+   "runs": 50,
+   "to_positive": [],
+   "to_negative": []
+  }
+ },
+ "paper_journal/benchmark/out/exp_007": {
+  "sim_default": {
+   "positive_before": 7,
+   "positive_after": 7,
+   "runs": 10,
+   "to_positive": [],
+   "to_negative": []
+  },
+  "sim_beamng": {
+   "positive_before": 10,
+   "positive_after": 10,
+   "runs": 10,
+   "to_positive": [],
+   "to_negative": []
+  }
+ },
+ "paper_journal/benchmark/out/exp_007_conf40k": {
+  "sim_default": {
+   "positive_before": 14,
+   "positive_after": 14,
+   "runs": 49,
+   "to_positive": [],
+   "to_negative": []
+  },
+  "sim_beamng": {
+   "positive_before": 43,
+   "positive_after": 43,
+   "runs": 49,
+   "to_positive": [],
+   "to_negative": []
+  }
+ },
+ "paper_journal/benchmark/out/exp_007_rise": {
+  "sim_default": {
+   "positive_before": 14,
+   "positive_after": 14,
+   "runs": 41,
+   "to_positive": [],
+   "to_negative": []
+  },
+  "sim_beamng": {
+   "positive_before": 36,
+   "positive_after": 36,
+   "runs": 41,
+   "to_positive": [],
+   "to_negative": []
+  }
+ },
+ "paper_journal/benchmark/out/keep_duration_phase": {
+  "sim_default": {
+   "positive_before": 10,
+   "positive_after": 10,
+   "runs": 10,
+   "to_positive": [],
+   "to_negative": []
+  }
+ },
+ "paper_journal/benchmark/out/keep_lane_change_from_rest": {
+  "sim_default": {
+   "positive_before": 10,
+   "positive_after": 10,
+   "runs": 10,
+   "to_positive": [],
+   "to_negative": []
+  },
+  "sim_beamng": {
+   "positive_before": 10,
+   "positive_after": 10,
+   "runs": 10,
+   "to_positive": [],
+   "to_negative": []
+  }
+ },
+ "paper_journal/benchmark/out/keep_lane_modifier": {
+  "sim_default": {
+   "positive_before": 10,
+   "positive_after": 10,
+   "runs": 10,
+   "to_positive": [],
+   "to_negative": []
+  },
+  "sim_beamng": {
+   "positive_before": 4,
+   "positive_after": 4,
+   "runs": 10,
+   "to_positive": [],
+   "to_negative": []
+  }
+ },
+ "paper_journal/benchmark/out/keep_phase_scope": {
+  "sim_default": {
+   "positive_before": 9,
+   "positive_after": 9,
+   "runs": 10,
+   "to_positive": [],
+   "to_negative": []
+  },
+  "sim_beamng": {
+   "positive_before": 4,
+   "positive_after": 4,
+   "runs": 10,
+   "to_positive": [],
+   "to_negative": []
+  }
+ },
+ "paper_journal/benchmark/out/keep_relational_distance": {
+  "sim_default": {
+   "positive_before": 10,
+   "positive_after": 10,
+   "runs": 10,
+   "to_positive": [],
+   "to_negative": []
+  },
+  "sim_beamng": {
+   "positive_before": 10,
+   "positive_after": 10,
+   "runs": 10,
+   "to_positive": [],
+   "to_negative": []
+  }
+ },
+ "paper_journal/benchmark/out/keep_scenario_scope": {
+  "sim_default": {
+   "positive_before": 10,
+   "positive_after": 10,
+   "runs": 10,
+   "to_positive": [],
+   "to_negative": []
+  },
+  "sim_beamng": {
+   "positive_before": 10,
+   "positive_after": 10,
+   "runs": 10,
+   "to_positive": [],
+   "to_negative": []
+  }
+ },
+ "paper_journal/benchmark/out/keep_speed_modifier": {
+  "sim_default": {
+   "positive_before": 1,
+   "positive_after": 1,
+   "runs": 10,
+   "to_positive": [],
+   "to_negative": []
+  },
+  "sim_beamng": {
+   "positive_before": 2,
+   "positive_after": 2,
+   "runs": 10,
+   "to_positive": [],
+   "to_negative": []
+  }
+ },
+ "paper_journal/benchmark/out/one_of_first_impossible": {
+  "sim_default": {
+   "positive_before": 8,
+   "positive_after": 8,
+   "runs": 10,
+   "to_positive": [],
+   "to_negative": []
+  },
+  "sim_beamng": {
+   "positive_before": 10,
+   "positive_after": 10,
+   "runs": 10,
+   "to_positive": [],
+   "to_negative": []
+  }
+ },
+ "paper_journal/benchmark/out/one_of_nested": {
+  "sim_default": {
+   "positive_before": 8,
+   "positive_after": 8,
+   "runs": 10,
+   "to_positive": [],
+   "to_negative": []
+  },
+  "sim_beamng": {
+   "positive_before": 10,
+   "positive_after": 10,
+   "runs": 10,
+   "to_positive": [],
+   "to_negative": []
+  }
+ },
+ "paper_journal/benchmark/out/speed_rampup_then_hold": {
+  "sim_default": {
+   "positive_before": 1,
+   "positive_after": 1,
+   "runs": 10,
+   "to_positive": [],
+   "to_negative": []
+  },
+  "sim_beamng": {
+   "positive_before": 10,
+   "positive_after": 10,
+   "runs": 10,
+   "to_positive": [],
+   "to_negative": []
+  }
+ },
+ "paper_journal/benchmark/out/speed_rampup_then_hold_timed": {
+  "sim_default": {
+   "positive_before": 0,
+   "positive_after": 0,
+   "runs": 10,
+   "to_positive": [],
+   "to_negative": []
+  },
+  "sim_beamng": {
+   "positive_before": 2,
+   "positive_after": 2,
+   "runs": 10,
+   "to_positive": [],
+   "to_negative": []
+  }
+ },
+ "paper_journal/benchmark/out/speed_relative": {
+  "sim_default": {
+   "positive_before": 10,
+   "positive_after": 10,
+   "runs": 10,
+   "to_positive": [],
+   "to_negative": []
+  },
+  "sim_beamng": {
+   "positive_before": 10,
+   "positive_after": 10,
+   "runs": 10,
+   "to_positive": [],
+   "to_negative": []
+  }
+ },
+ "paper_journal/tuning/C/out/keep_lane_modifier": {
+  "sim_default": {
+   "positive_before": 10,
+   "positive_after": 10,
+   "runs": 10,
+   "to_positive": [],
+   "to_negative": []
+  },
+  "sim_beamng": {
+   "positive_before": 10,
+   "positive_after": 10,
+   "runs": 10,
+   "to_positive": [],
+   "to_negative": []
+  }
+ },
+ "paper_journal/tuning/C/out/keep_phase_scope": {
+  "sim_default": {
+   "positive_before": 10,
+   "positive_after": 10,
+   "runs": 10,
+   "to_positive": [],
+   "to_negative": []
+  },
+  "sim_beamng": {
+   "positive_before": 10,
+   "positive_after": 10,
+   "runs": 10,
+   "to_positive": [],
+   "to_negative": []
+  }
+ }
+}

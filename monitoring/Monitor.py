@@ -247,16 +247,15 @@ def guards_for_transition(source, target, final, guards):
     """The keep guards that apply to one transition, as a list of nodes.
 
     A keep is checked on the step that enters its location and on every step that stays there, so
-    it goes on the incoming transitions and the self loop, never on the one that leaves. The edge
-    into the final location is the exception: nothing follows it, so the last segment's keep has
-    to cover that step. This mirrors the ASP windows, which tile the plan as [T(k-1), Tk) with
-    only the last phase closed. See section 6 of docs/keep-spec.md.
+    it goes on the incoming transitions and the self loop, never on the one that leaves. No keep
+    goes on a transition into the final location, the final location's self loop included: a
+    phase holds its keep on [t, t'), as in the paper's rule (Sec. 3.1, invariants), so the step
+    that ends the last phase is not covered. The ASP windows still close the last phase, so the
+    planner is stricter than the monitor on that one step (docs/keep-spec.md, section 6).
     """
-    applicable = []
-    for covered, node in guards:
-        if target in covered or (target == final and source in covered):
-            applicable.append(node)
-    return applicable
+    if target == final:
+        return []
+    return [node for covered, node in guards if target in covered]
 
 
 def conjoin(node, extra):

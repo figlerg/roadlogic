@@ -43,7 +43,7 @@ def build_scenario(bng, layout, agents, name="roadlogic"):
     # TODO For complex scenarios, we need to ensure the map is rebuilt
     from beamngpy import Scenario, Vehicle
     from beamngpy.sensors import Damage
-    from commonroad_extensions.beamng.road import add_to_scenario
+    from commonroad_extensions.beamng.road import add_to_scenario, to_level
     scenario = Scenario(layout["level"], name)
     add_to_scenario(scenario, layout)
     vehicles = {}
@@ -51,7 +51,9 @@ def build_scenario(bng, layout, agents, name="roadlogic"):
         vehicles[name] = Vehicle(f"rl_{name}", model=MODEL, color=COLOURS[k % len(COLOURS)])   # the level may have an object called "obstacle"
         vehicles[name].sensors.attach("damage", Damage())      # read with every poll in observe(), no extra round trip
         s = a["spawn"]
-        scenario.add_vehicle(vehicles[name], pos=(s["x"], s["y"], layout["z"] + SPAWN_Z), rot_quat=heading_quat(s["heading"]))
+        x, y = to_level(layout, s["x"], s["y"])        # CommonRoad to BeamNG coordinates, the same on gridmap_v2
+        scenario.add_vehicle(vehicles[name], pos=(x, y, layout["z"] + SPAWN_Z),
+                             rot_quat=heading_quat(s["heading"] + math.radians(layout.get("yaw", 0.0))))
     scenario.make(bng)
 
     # TODO We need to setup the frame per second to ensure a step is 0.1
@@ -168,6 +170,8 @@ def run(bng, layout, plan, dt=0.1, recorder=None, name="roadlogic", max_wall=900
     #  timer needed: deterministic mode, we step the simulation ourselves
     vehicles = build_scenario(bng, layout, agents, name)
 
+    from commonroad_extensions.beamng.road import from_level, to_level
+    yaw = math.radians(layout.get("yaw", 0.0))     # the trace stays in CommonRoad coordinates
     # Initialization of the AIs.
     bng.control.step(PHYSICS_HZ // 2)         # let the cars settle on their wheels
     offsets = {name: centre_offset(veh) for name, veh in vehicles.items()}
@@ -186,7 +190,8 @@ def run(bng, layout, plan, dt=0.1, recorder=None, name="roadlogic", max_wall=900
             #   TODO: Check whether teleportation or something else it at play
             #    CLAUDE REPLY: no teleport, BeamNG's AI drives the car (throttle, brake, steering) in physics
             #   TODO: Add a debug flag to show the spheres where the vehicle should go, and change color when they are not "active" anymore
-            vehicles[name].ai.set_script([{"x": p["x"], "y": p["y"], "z": layout["z"], "t": p["t"]} for p in a["script"]])
+            vehicles[name].ai.set_script([dict(zip("xy", to_level(layout, p["x"], p["y"])), z=layout["z"], t=p["t"])
+                                          for p in a["script"]])
 
     # Prepare to sample at constant rate (dt)
     end = max([p["t"] for a in agents.values() for p in a["script"]] + [plan["plan_end"]])
@@ -202,12 +207,19 @@ def run(bng, layout, plan, dt=0.1, recorder=None, name="roadlogic", max_wall=900
         for name, veh in vehicles.items():
             # TODO observe misses the damage sensor/collision
             #  CLAUDE REPLY: observe() polls the sensors, the damage sensor is read from the same poll
-            trace[name].append((k,) + observe(veh, offsets[name], layout["z"]))
+            x, y, h, v = observe(veh, offsets[name], layout["z"])
+            x, y = from_level(layout, x, y)
+            trace[name].append((k, x, y, h - yaw, v))
             damage[name].append((k, float(veh.sensors["damage"]["damage"] or 0.0)))
         if recorder:                          # extra frames between the recorded steps, for a smooth video
             for sub in range(recorder.substeps):
-                x = trace[focus][-1][1] if not sub else centre_x(followed, offsets[focus])   # the same point as the trace
-                recorder.frame(x, road_y, layout["z"])
+                if getattr(recorder, "road_frame", False):     # the recorder turns its camera with the road
+                    recorder.to_level = lambda px, py: to_level(layout, px, py)
+                    x = trace[focus][-1][1]
+                    recorder.frame(x, road_y, layout["z"])
+                else:                                           # video.Recorder: level coordinates, road along x
+                    x = to_level(layout, trace[focus][-1][1], road_y)[0] if not sub else centre_x(followed, offsets[focus])
+                    recorder.frame(x, to_level(layout, 0.0, road_y)[1], layout["z"])
                 bng.control.step(int(round(PHYSICS_HZ * dt / recorder.substeps)))
         else:
             # Step forward the simulation
