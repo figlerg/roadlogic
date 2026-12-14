@@ -77,6 +77,11 @@ def planned_restarts(exp, hscc_run=False):
     return planned
 
 
+# the paper's feedback plan set: out/exp_00k_<FEEDBACK>, conf40k (path_modes/rise_conf40k.sh, 40000 conflicts
+# per plan). rise is the earlier set with 10000 conflicts (rise_capped.sh)
+FEEDBACK = "conf40k"
+
+
 def planned_rise(rise):
     return R.load(os.path.join(BENCH, rise, "times.json"), {}).get("plans", 0)
 
@@ -89,7 +94,7 @@ def collect():
     for exp, base in NEW:
         data["new"][exp] = {"Frenetix": sim(base, exp, "default", 10), "BeamNG": sim(base, exp, "beamng", 10)}
     for exp in VARIABILITY:
-        rise = f"{exp[:7]}_rise"
+        rise = f"{exp[:7]}_{FEEDBACK}"
         p, pr = planned_restarts(exp), planned_rise(rise)
         bars = {"HSCC": with_planned(hscc(exp, 50), planned_restarts(exp, hscc_run=True)),
                 "Frenetix": with_planned(sim(BENCH, exp, "default", 50), p),

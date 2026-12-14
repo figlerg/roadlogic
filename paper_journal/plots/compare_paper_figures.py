@@ -56,6 +56,49 @@ def stage_rerun(folder, config):
             f.write("".join(json.dumps(r) + "\n" for r in rows))
 
 
+BEAMNG = os.path.join(ROOT, "paper_journal", "beamng")
+BEAMNG_RESULTS = {"": ["beamng_2026-12-10_plain.jsonl", "beamng_2026-12-10_variability.jsonl"],
+                  "rise": ["beamng_2026-12-10_rise.jsonl"], "conf40k": ["beamng_2026-12-10_conf40k.jsonl"]}
+
+
+def beamng_seconds(suffix):
+    """Seconds per experiment in BeamNG, the sum over its plans. A plan run again (a restart) counts once,
+    with its last time. BeamNG's time covers driving and monitoring together."""
+    per_plan = {}
+    for name in BEAMNG_RESULTS[suffix]:
+        for line in open(os.path.join(BEAMNG, name)):
+            r = json.loads(line)
+            per_plan.setdefault(r["experiment"], {}).update(r.get("seconds", {}))
+    return {exp: sum(s.values()) for exp, s in per_plan.items()}
+
+
+def stage_journal(folder, simulator, suffix=""):
+    """The current runs in the input format of vis_success_rates.py. simulator: default (Frenetix) or beamng.
+    suffix: "" for the base and variability experiments, or a feedback plan set (rise, conf40k), staged under
+    the variability names so the figures label them like the variability experiments."""
+    beamng = beamng_seconds(suffix) if simulator == "beamng" else {}
+    exps = EXPS if not suffix else [f"exp_00{i}_{suffix}" for i in range(1, 8)]
+    for exp in exps:
+        out = os.path.join(RERUN, exp)
+        summary = os.path.join(out, f"sim_{simulator}", "summary_log.json")
+        times_file = os.path.join(out, "times.json")
+        if not (os.path.exists(summary) and os.path.exists(times_file)):
+            continue
+        staged = exp.replace(f"_{suffix}", "_b") if suffix else exp
+        shutil.copy(summary, os.path.join(folder, "logs", f"{staged}.json"))
+        times = json.load(open(times_file))
+        plan_step = "variability_experiments" if staged.endswith("_b") else "generate-osc-scenarios"
+        rows = [{"step": plan_step, "seconds": times["plan"]}]
+        if simulator == "beamng":
+            rows.append({"step": "execute-all-scenarios", "seconds": beamng.get(exp, 0)})
+        else:
+            rows += [{"step": step, "seconds": times[f"{simulator}_{key}"]} for key, step in STEPS.items()
+                     if f"{simulator}_{key}" in times]
+        os.makedirs(os.path.join(folder, "times", staged, "out"), exist_ok=True)
+        with open(os.path.join(folder, "times", staged, "out", "times.jsonl"), "w") as f:
+            f.write("".join(json.dumps(r) + "\n" for r in rows))
+
+
 def total_seconds(folder, pattern):
     """The longest total time of one experiment in a staged source, for a common time axis."""
     import glob
@@ -77,6 +120,9 @@ def draw(folder, split_deviated, time_ymax, journal=False):
     if journal:
         figures.append(("fig8_variability_combined_outcome_log", "exp_*_b.json", "combined_outcome", ["--time-log"]))
     for name, pattern, mode, extra in figures:
+        import glob
+        if not glob.glob(os.path.join(logs, pattern)):
+            continue
         pdf = os.path.join(folder, f"{name}.pdf")
         pattern_dir = "exp_00?_b" if "_b" in pattern else "exp_00?"
         cmd = [sys.executable, script, "--pattern", os.path.join(logs, pattern), "--mode", mode,
@@ -108,6 +154,18 @@ def main():
     shutil.copytree(os.path.join(OUT, "rerun_defaults"), journal)
     draw(journal, split_deviated=True, time_ymax=None, journal=True)
     print("wrote", journal)
+    # the same journal figures for BeamNG, and for the feedback plan sets (variability figure only)
+    for name, simulator, suffix in [("journal_beamng", "beamng", ""),
+                                    ("journal_feedback", "default", "rise"),
+                                    ("journal_feedback_beamng", "beamng", "rise"),
+                                    ("journal_feedback_conf40k", "default", "conf40k"),
+                                    ("journal_feedback_conf40k_beamng", "beamng", "conf40k")]:
+        folder = os.path.join(OUT, name)
+        shutil.rmtree(folder, ignore_errors=True)
+        os.makedirs(os.path.join(folder, "logs"))
+        stage_journal(folder, simulator, suffix)
+        draw(folder, split_deviated=True, time_ymax=None, journal=True)
+        print("wrote", folder)
 
 
 if __name__ == "__main__":

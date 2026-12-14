@@ -66,7 +66,7 @@ def similarity_column(ax, n, exp, rows):
                 fontsize=6.5, color=COLOURS["rise0.7, Frenetix" if k == "rise" else "Frenetix"] if win else "#8c8c8c")
 
 
-def panel(ax, group, names, title, similarity=False):
+def panel(ax, group, names, title, similarity=False, hide=()):
     y, ticks, labels, heads = 0.0, [], [], []
     n = next(b for bars in group.values() for b in bars.values() if b)["requested"]
     for exp, bars in group.items():
@@ -74,7 +74,7 @@ def panel(ax, group, names, title, similarity=False):
         y += 1
         rows = {}  # plan set -> y of its bars, for the similarity column
         for method, b in bars.items():
-            if b is None:
+            if b is None or method in hide:
                 continue
             c = COLOURS[method]
             n = b["requested"]
@@ -103,7 +103,7 @@ def panel(ax, group, names, title, similarity=False):
     ax.set_ylim(y - 0.6, -0.8)
     ax.set_xlim(0, n * (1.13 if similarity else 1.07))
     if similarity:
-        ax.text(n * 1.13, -0.8, "sim.", va="bottom", ha="right", fontsize=6.5, color="#6b6b6b")
+        ax.text(n * 1.13, -0.8, "similarity", va="bottom", ha="right", fontsize=6.5, color="#6b6b6b")
     ax.set_xticks([0, n / 2, n], [0, int(n / 2), n])
     for s in ("top", "right", "left"):
         ax.spines[s].set_visible(False)
@@ -127,24 +127,24 @@ def save(fig, name):
     plt.close(fig)
 
 
-def examples(data):
-    fig, (a, b) = plt.subplots(1, 2, figsize=(WIDTH, 4.0))
-    panel(a, data["old"], OLD, "HSCC's examples, 10 plans each")
-    panel(b, data["new"], NEW, "new examples, 10 plans each")
+def examples(data, hide=(), name="fig_examples"):
+    fig, (a, b) = plt.subplots(1, 2, figsize=(WIDTH, 4.0 if not hide else 3.3))
+    panel(a, data["old"], OLD, "HSCC's examples, 10 plans each", hide=hide)
+    panel(b, data["new"], NEW, "new examples, 10 plans each", hide=hide)
     fig.tight_layout(w_pad=1.5)
     legend(fig, 0.0)
-    save(fig, "fig_examples")
+    save(fig, name)
 
 
-def variability(data):
+def variability(data, hide=(), name="fig_variability"):
     group = data["variability"]
-    n_bars = sum(1 for bars in group.values() for b in bars.values() if b)
+    n_bars = sum(1 for bars in group.values() for m, b in bars.items() if b and m not in hide)
     fig, ax = plt.subplots(figsize=(WIDTH, 0.6 + 0.135 * (n_bars + 1.35 * len(group))))
     panel(ax, group, {e: OLD[e[:7]] for e in group}, "variability experiments, 50 runs requested each",
-          similarity=True)
+          similarity=True, hide=hide)
     fig.tight_layout()
     legend(fig, 0.0, planning=True)
-    save(fig, "fig_variability")
+    save(fig, name)
 
 
 def planning(data):
@@ -185,4 +185,7 @@ if __name__ == "__main__":
     data = json.load(open(os.path.join(OUT, "results.json")))
     examples(data)
     variability(data)
+    # the same without HSCC's own runs, if the paper only mentions them in the text
+    examples(data, hide=("HSCC",), name="fig_examples_nohscc")
+    variability(data, hide=("HSCC",), name="fig_variability_nohscc")
     planning(data)

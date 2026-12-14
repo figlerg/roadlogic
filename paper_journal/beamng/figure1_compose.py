@@ -4,7 +4,8 @@ starts BeamNG.
     python paper_journal/beamng/figure1_compose.py [--frames <folder>/side] [--out <folder>]
 
 Writes into --out:
-    beamng_overtake.png   step STEP (3.0 s, v1 in the left lane behind v2), cropped to CROP
+    beamng_overtake.png         step 30 (3.0 s, v1 in the left lane behind v2), cropped to CROP
+    beamng_overtake_beside.png  step 36 (3.6 s, v1 half beside v2), cropped the same way
     beamng_overtake.mp4   the whole run, uncropped, at real-time speed (10 frames per second)
     beamng_overtake.gif   the same cropped like the PNG, 640 px wide at 5 frames per second, for the link in the paper.
                           The moving ground texture makes every frame different, so a full-size GIF is 40 MB
@@ -16,16 +17,16 @@ import subprocess
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 HERE = os.path.join(ROOT, "paper_journal", "beamng", "figure1")
-STEP = 30
+STILLS = {"beamng_overtake.png": 30, "beamng_overtake_beside.png": 36}   # file -> recorded step
 CROP = (250, 120, 1850, 520)        # left, top, right, bottom of a 2000x600 side frame, 4:1
 FPS = 10                            # one frame per recorded step of 0.1 s
 GIF_WIDTH = 640
 GIF_FPS = 5
 
 
-def still(frames, out, step=STEP, crop=CROP):
+def still(frames, out, name, step, crop=CROP):
     from PIL import Image
-    path = os.path.join(out, "beamng_overtake.png")
+    path = os.path.join(out, name)
     Image.open(os.path.join(frames, f"step_{step:04d}.png")).convert("RGB").crop(crop).save(path)
     return path
 
@@ -50,7 +51,8 @@ def main():
     ap.add_argument("--out", default=HERE)
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
-    for path in (still(a.frames, a.out), *videos(a.frames, a.out)):
+    stills = [still(a.frames, a.out, name, step) for name, step in STILLS.items()]
+    for path in (*stills, *videos(a.frames, a.out)):
         print("wrote", path)
 
 
