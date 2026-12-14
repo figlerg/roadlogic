@@ -1,0 +1,117 @@
+% The method overview (Figure "pipeline" in 4_method.tex), redrawn in TikZ after the PowerPoint original
+% docs/paper/overview.png, whose source is lost. Every coordinate is a pixel of that 4263x1140 image, so the
+% two can be overlaid (compare.py). The picture is exactly the paper's text width, 395.8225pt.
+%
+%     bash paper_journal/overview/reproduce_overview.sh
+%
+% Compiled with \def\withbeamng{} first, it adds the BeamNG frame next to the CommonRoad one (overview_beamng.pdf).
+\documentclass{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{libertine}          % the paper's fonts, the boxes use its sans (Biolinum)
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\newif\ifbeamng
+\ifdefined\withbeamng \beamngtrue \fi
+
+% PowerPoint's Office theme colours, sampled from the original
+\definecolor{edge}{HTML}{042433}
+\definecolor{docfill}{HTML}{DCEAF7}
+\definecolor{stepfill}{HTML}{D9F2D0}
+\definecolor{codefill}{HTML}{F2F2F2}
+\definecolor{codeblue}{HTML}{135F81}
+\definecolor{codegreen}{HTML}{35791C}
+\definecolor{codered}{HTML}{FF0000}
+\definecolor{carpurple}{HTML}{A06BDB}
+
+\newcommand{\px}{0.0928512pt}   % 395.8225pt / 4263 px
+\newlength{\pxl}\setlength{\pxl}{\px}
+\newcommand{\boxfont}{\fontsize{7.3}{8}\sffamily}
+\newcommand{\codefont}{\fontsize{2.95}{3}\sffamily}
+
+\begin{document}
+\begin{tikzpicture}[x=\px, y=-\px, line join=miter,
+    box/.style={line width=14*\px, draw=edge},
+    arr/.style={line width=14*\px, -{Triangle[length=42*\px, width=42*\px]}},
+    thin arr/.style={line width=7*\px, -{Triangle[length=23*\px, width=25*\px]}},
+    lbl/.style={anchor=base, font=\boxfont, inner sep=0pt}]
+\useasboundingbox (0,0) rectangle (4263,1140);
+
+% ---- a simulated run, below everything else: the CommonRoad plot of the original, and BeamNG next to it
+\ifbeamng
+  \node[anchor=south west, inner sep=0pt] at (2450,985) {\includegraphics[height=205\pxl]{beamng.png}};
+  \node[anchor=south west, inner sep=0pt] at (3110,985) {\includegraphics[width=890\pxl]{commonroad_trace.png}};
+\else
+  \node[anchor=north west, inner sep=0pt] at (3000,770) {\includegraphics[width=1000\pxl]{commonroad_trace.png}};
+\fi
+
+% a process step: \step{left}{top}{width}{height}
+\newcommand{\step}[4]{\draw[box, fill=stepfill] (#1,#2) rectangle ++(#3,#4);}
+% a document, PowerPoint's flowChartDocument: the bottom edge is one cubic from 0.80194 h on the right
+% to 0.93389 h on the left, with both control points at mid width (0.80194 h and 1.10750 h)
+\newcommand{\doc}[4]{%
+  \pgfmathsetmacro\docR{#1+#3}\pgfmathsetmacro\docM{#1+0.5*#3}%
+  \pgfmathsetmacro\docYr{#2+0.80194*#4}\pgfmathsetmacro\docYl{#2+0.93389*#4}\pgfmathsetmacro\docYc{#2+1.10750*#4}%
+  \draw[box, fill=docfill] (#1,#2) -- (\docR,#2) -- (\docR,\docYr) .. controls (\docM,\docYr) and (\docM,\docYc)
+    .. (#1,\docYl) -- cycle;}
+
+% ---- the pipeline
+\doc{9}{351}{450}{262}        \node[lbl] at (234,436) {OS2};       \node[lbl] at (234,524) {Scenario};
+\step{586}{351}{563}{262}     \node[lbl] at (867,462) {Automaton}; \node[lbl] at (867,550) {Translator};
+\doc{1276}{351}{456}{262}     \node[lbl] at (1504,436) {Symbolic}; \node[lbl] at (1504,524) {Automaton};
+\doc{1276}{65}{456}{262}      \node[lbl] at (1504,149) {Physics};  \node[lbl] at (1504,238) {constraints};
+\step{1833}{351}{563}{262}    \node[lbl] at (2114,462) {ASP High-Level}; \node[lbl] at (2114,550) {Planner};
+\doc{2527}{351}{461}{262}     \node[lbl] at (2757,436) {High-level}; \node[lbl] at (2757,524) {plan};
+\step{3119}{351}{563}{262}    \node[lbl] at (3401,506) {Motion Planner};
+\step{3119}{14}{563}{261}     \node[lbl] at (3401,124) {Simulation}; \node[lbl] at (3401,212) {Environment};
+\doc{3813}{355}{443}{262}     \node[lbl] at (4034,440) {Scenario}; \node[lbl] at (4034,528) {simulation};
+\step{1832}{871}{564}{262}    \node[lbl] at (2114,982) {Scenario}; \node[lbl] at (2114,1070) {Monitor};
+
+\draw[arr] (459,482) -- (586,482);
+\draw[arr] (1149,482) -- (1276,482);
+\draw[arr] (1732,482) -- (1833,482);
+\draw[arr] (2396,482) -- (2527,482);
+\draw[arr] (2988,482) -- (3119,482);
+\draw[arr] (3682,482) -- (3813,485);
+\draw[arr] (1732,175) -- (1783,175) -- (1783,391) -- (1833,391);
+\draw[arr] (3682,145) -- (4035,145) -- (4035,355);
+\draw[arr] (4035,599) -- (4035,1002) -- (2396,1002);
+\draw[arr] (1504,589) -- (1504,1002) -- (1832,1002);
+
+% ---- monitor verdict back to the planner
+\draw[line width=7*\px] (2114.5,678) -- (2182,745) -- (2114.5,812) -- (2047,745) -- cycle;
+\draw[arr] (2114,871) -- (2114,812);
+\draw[arr] (2114,678) -- (2114,613);
+\node[anchor=base, inner sep=0pt, text=red, font=\fontsize{9}{9}\sffamily\bfseries] at (2160,687) {x};
+
+% ---- the automaton
+\foreach \y in {745,907} \draw[line width=7*\px] (1395,\y) circle (52.5);
+\draw[line width=14*\px] (1395,1069) circle (52.5);
+\draw[thin arr] (1395,638) -- (1395,692.5);
+\draw[thin arr] (1395,800.5) -- (1395,854.5);
+\draw[thin arr] (1395,962.5) -- (1395,1013);
+
+% ---- the high-level plan, two steps on the lane grid
+\foreach \top in {3.5,160.5} {
+  \fill[codefill] (2499.5,\top) rectangle (2990.5,\top+118);
+  \foreach \i in {0,...,12} \draw[line width=7*\px, edge] (2499.5+40.92*\i,\top-3.5) -- (2499.5+40.92*\i,\top+121.5);
+  \foreach \j in {0,...,3} \draw[line width=7*\px, edge] (2496,\top+39.33*\j) -- (2994,\top+39.33*\j);
+}
+\fill[carpurple] (2559,62.5) circle (11.5);  \fill[red] (2640.5,62.5) circle (11.5);
+\fill[carpurple] (2601.5,181) circle (11.5); \fill[red] (2681,219) circle (11.5);
+\draw[line width=4*\px, edge, fill=black] (2708,125) -- (2742,125) -- (2742,135) -- (2763,135) -- (2725,158)
+    -- (2687,135) -- (2708,135) -- cycle;
+
+% ---- the specification
+\draw[line width=4*\px, edge, fill=codefill, rounded corners=22*\px] (4,10) rectangle (513,277);
+\begin{scope}[every node/.style={anchor=base west, inner sep=0pt, font=\codefont}]
+\node at (23,44)  {\textbf{scenario} overtake:};
+\node at (34,84)  {v1: \textcolor{codeblue}{\textit{car}}};
+\node at (34,123) {v2: \textcolor{codeblue}{\textit{car}}};
+\node at (36,167) {\textbf{do} \textbf{parallel}(\textcolor{codegreen}{duration}:\ \ [3s..20s]):};
+\node at (49,206) {v1.\textcolor{codered}{drive}()};
+\node at (52,253) {...};
+\end{scope}
+
+\end{tikzpicture}
+\end{document}
