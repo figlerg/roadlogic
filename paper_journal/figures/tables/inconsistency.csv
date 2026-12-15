@@ -1,0 +1,5 @@
+spec,kind,why,unsat,horizon,bound,seconds
+keep_inconsistent_direct,single actor,two scenario keeps pin car1 to lanes 2 and 1,True,20,20,0.0
+keep_inconsistent_parallel,parallel,two parallel drives of car1 keep it in lanes 2 and 1,True,20,20,460.7
+keep_inconsistent_nonlocal,non-local,"car1 faster than 8 m/s, ego slower than 4 m/s, gap kept in 5 to 10 m",True,20,20,0.1
+duration_conflict_unsat,timing,two phases of at least 3 s each inside at most 5 s,True,6,20,2.3

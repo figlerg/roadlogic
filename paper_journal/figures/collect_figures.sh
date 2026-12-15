@@ -63,6 +63,12 @@ put paper_journal/fig08_variability/fig08_trails.pdf \
 put paper_journal/fig08_variability/fig08b_commonroad.pdf fig08b_variability_commonroad.pdf
 put paper_journal/fig08_variability/fig08c_beamng.pdf fig08c_variability_beamng.pdf
 put paper_journal/fig08_variability/fig08d_beamng.pdf fig08d_variability_beamng.pdf
+put paper_journal/fig08_variability/fig08e_beamng.pdf fig08e_variability_beamng.pdf
+put paper_journal/fig08_variability/fig08f_beamng.pdf fig08f_variability_beamng.pdf
+# the side view (trail_styles.py): j faint and strong at t_1, t_2, g noodle, h solid only at t_2, i dots
+for v in j g h i; do
+    put paper_journal/fig08_variability/fig08${v}_beamng.pdf fig08${v}_variability_beamng.pdf
+done
 # Fig. 9, sampled parameters (HSCC's refined strategy, rerun), and the feedback strategy next to it
 put $C/journal/fig8_variability_combined_outcome.pdf \
                                               fig09_vis_partitioning_combined_outcome_journal.pdf
@@ -81,4 +87,6 @@ put $P/tables/paper_tables.tex                tables_journal.tex
 mkdir -p "$DEST/tables"
 put $P/tables/summary_diversity.tex           tables/summary_diversity.tex
 put $P/tables/summary_diversity.csv           tables/summary_diversity.csv
+put $P/tables/inconsistency.tex               tables/inconsistency.tex      # RQ3 (inconsistency_table.py)
+put $P/tables/inconsistency.csv               tables/inconsistency.csv
 ls "$DEST"

@@ -8,12 +8,12 @@ same numbers unformatted, seconds for the time).
 
 Strategies and sources:
   base       the 10 plans of the vanilla experiment, every 60th model of one solver (HSCC's base strategy).
-             Time: planning of out/<scenario>/times.json
+             Time: planning of out_idle/<scenario>/times.json (rerun alone on the machine), else out/
   refined    one restarted solver per sampled parameter instance (HSCC's refined strategy, rerun on the current
              code with HSCC's sampled instances). Time: planning of out/exp_00k_b/times.json. Not run on the
              new scenarios
   diversity  feedback (\\diverse), one open solver, 40000 conflicts per plan (path_modes/out_journal_conf40k).
-             Time: the solver run of rise_exp_00k.json. Not run on the new scenarios
+             Time: the solver run of rise_<scenario>.json (the new scenarios measured alone on the machine)
 Sim is the mean off-diagonal IoU of similarity_data.py's matrix, n the plans in it. The time is planning only,
 from the spec to the last plan, without simulation and monitoring. No mean row: the scenarios leave very
 different freedom, so the strategies are compared per scenario.
@@ -29,6 +29,7 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 BENCH = os.path.join(ROOT, "paper_journal", "benchmark", "out")
 TUNED = os.path.join(ROOT, "paper_journal", "tuning", "C", "out")
 FEEDBACK = os.path.join(ROOT, "paper_journal", "path_modes", "out_journal_conf40k")
+IDLE = os.path.join(ROOT, "paper_journal", "benchmark", "out_idle")
 SIMILARITY = os.path.join(HERE, "similarity")
 OUT = os.path.join(HERE, "tables")
 OLD = [("exp_001", "Follow"), ("exp_002", "Overtake"), ("exp_003", "Overtake + 3rd actor"),
@@ -62,7 +63,8 @@ def cell(strategy, exp):
     if s is None:
         return None
     if strategy == "base":
-        t = plan_seconds(os.path.join(FOLDER.get(exp, BENCH), exp, "times.json"), "plan")
+        idle = os.path.join(IDLE, exp, "times.json")      # measured on an idle machine, when there is such a run
+        t = plan_seconds(idle if os.path.exists(idle) else os.path.join(FOLDER.get(exp, BENCH), exp, "times.json"), "plan")
     elif strategy == "refined":
         t = plan_seconds(os.path.join(BENCH, exp + "_b", "times.json"), "plan")
     else:

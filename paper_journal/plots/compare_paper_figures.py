@@ -73,6 +73,7 @@ def beamng_seconds(suffix):
     return {exp: sum(s.values()) for exp, s in per_plan.items()}
 
 
+IDLE = os.path.join(ROOT, "paper_journal", "benchmark", "out_idle")   # overnight_2026-12-14b.sh
 JUDGE_TIMES = os.path.join(BEAMNG, "judge_times.json")   # BeamNG's metrics and monitor, timed afterwards
 TUNED = os.path.join(ROOT, "paper_journal", "tuning", "C", "out")
 # the new examples, staged after the seven of HSCC as exp_008 .. exp_014 so the figures number them on
@@ -99,7 +100,10 @@ def stage_journal(folder, simulator, suffix="", with_new=False):
         folders += [(exp, os.path.join(base, exp), f"exp_{i:03d}") for i, (exp, base, _) in enumerate(NEW, 8)]
     for exp, out, staged in folders:
         summary = os.path.join(out, f"sim_{simulator}", "summary_log.json")
-        times_file = os.path.join(out, "times.json")
+        # the base runs' times come from the idle rerun (one simulation at a time, nothing else on the machine)
+        # when there is one, the outcomes stay those of the runs the other figures use
+        idle = os.path.join(IDLE, exp, "times.json")
+        times_file = idle if not suffix and os.path.exists(idle) else os.path.join(out, "times.json")
         if not (os.path.exists(summary) and os.path.exists(times_file)):
             continue
         staged = staged or (exp.replace(f"_{suffix}", "_f") if suffix else exp)

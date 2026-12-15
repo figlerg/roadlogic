@@ -1,0 +1,92 @@
+{
+ "exp_001": {
+  "metrics": 134.4,
+  "monitor": 15.7,
+  "same_verdicts": true
+ },
+ "exp_002": {
+  "metrics": 153.4,
+  "monitor": 17.3,
+  "same_verdicts": true
+ },
+ "exp_003": {
+  "metrics": 242.3,
+  "monitor": 17.5,
+  "same_verdicts": true
+ },
+ "exp_004": {
+  "metrics": 130.2,
+  "monitor": 18.7,
+  "same_verdicts": true
+ },
+ "exp_005": {
+  "metrics": 237.5,
+  "monitor": 19.5,
+  "same_verdicts": true
+ },
+ "exp_006": {
+  "metrics": 145.5,
+  "monitor": 17.3,
+  "same_verdicts": true
+ },
+ "exp_007": {
+  "metrics": 157.4,
+  "monitor": 16.1,
+  "same_verdicts": true
+ },
+ "keep_scenario_scope": {
+  "metrics": 237.5,
+  "monitor": 17.9,
+  "same_verdicts": true
+ },
+ "keep_phase_scope": {
+  "metrics": 125.1,
+  "monitor": 17.5,
+  "same_verdicts": true
+ },
+ "keep_lane_modifier": {
+  "metrics": 145.8,
+  "monitor": 17.4,
+  "same_verdicts": true
+ },
+ "keep_relational_distance": {
+  "metrics": 130.4,
+  "monitor": 19.1,
+  "same_verdicts": true
+ },
+ "speed_relative": {
+  "metrics": 141.4,
+  "monitor": 17.4,
+  "same_verdicts": true
+ },
+ "duration_nested": {
+  "metrics": 117.7,
+  "monitor": 17.4,
+  "same_verdicts": true
+ },
+ "one_of_first_impossible": {
+  "metrics": 100.1,
+  "monitor": 21.6,
+  "same_verdicts": true
+ },
+ "exp_001_conf40k": {
+  "metrics": 875.8,
+  "monitor": 84.9,
+  "same_verdicts": true
+ },
+ "exp_002_conf40k": {
+  "metrics": 916.9,
+  "monitor": 86.7,
+  "same_verdicts": true
+ },
+ "exp_003_conf40k": {
+  "metrics": 1428.1,
+  "monitor": 87.0,
+  "same_verdicts": true
+ },
+ "exp_004_conf40k": {
+  "metrics": 1277.9,
+  "monitor": 90.9,
+  "same_verdicts": true
+ }
+}

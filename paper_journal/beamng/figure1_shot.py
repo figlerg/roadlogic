@@ -37,6 +37,10 @@ PRESETS = {
     "fixed_oblique": dict(pos=(0.0, -55.0, 40.0), look=(0.0, 0.0), fov=26, size=(2400, 640), fixed=44.0),
     # straight down from high above, to measure how the level's own roads lie against ours (one frame is enough)
     "fixed_top": dict(pos=(0.0, -0.5, 220.0), look=(0.0, 0.0), fov=40, size=(1600, 1600), fixed=60.0, scenery=True),
+    # candidate views for Fig. 8 that keep ego's start and the sky in the frame (fixed = metres ahead of the start)
+    "view_behind": dict(pos=(-28.0, -18.0, 16.0), look=(45.0, 0.0), fov=40, size=(2400, 1100), fixed=0.0, scenery=True),
+    "view_side": dict(pos=(-5.0, -55.0, 12.0), look=(5.0, 2.0), fov=42, size=(2400, 1100), fixed=40.0, scenery=True),
+    "view_ahead": dict(pos=(120.0, 18.0, 14.0), look=(35.0, 0.0), fov=40, size=(2400, 1100), fixed=0.0, scenery=True),
     # the angle of the side preset, from behind ego's start down the road, the level's scenery left in view
     "fixed_angle": dict(pos=(-30.0, -24.0, 17.0), look=(28.0, 1.0), fov=36, size=(2400, 1100), fixed=20.0,
                         scenery=True),

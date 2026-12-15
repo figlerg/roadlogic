@@ -1,0 +1,30 @@
+{
+ "keep_inconsistent_direct": {
+  "outcome": "no plan",
+  "unsat": true,
+  "horizon": 20,
+  "bound": 20,
+  "seconds": 0.0
+ },
+ "keep_inconsistent_parallel": {
+  "outcome": "no plan",
+  "unsat": true,
+  "horizon": 20,
+  "bound": 20,
+  "seconds": 460.7
+ },
+ "keep_inconsistent_nonlocal": {
+  "outcome": "no plan",
+  "unsat": true,
+  "horizon": 20,
+  "bound": 20,
+  "seconds": 0.1
+ },
+ "duration_conflict_unsat": {
+  "outcome": "no plan",
+  "unsat": true,
+  "horizon": 6,
+  "bound": 20,
+  "seconds": 2.3
+ }
+}

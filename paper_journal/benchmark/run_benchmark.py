@@ -85,6 +85,9 @@ CONFIGS = {
     "paper": {"ROADLOGIC_VELOCITY_PATCH": "0", "ROADLOGIC_GOAL_VELOCITY": "0", "ROADLOGIC_FINAL_SLACK": "0"},
     "default": {},
 }
+# ROADLOGIC_BENCH_CONFIGS=default simulates under that setting only, for side runs such as timing reruns
+if os.environ.get("ROADLOGIC_BENCH_CONFIGS"):
+    CONFIGS = {k: v for k, v in CONFIGS.items() if k in os.environ["ROADLOGIC_BENCH_CONFIGS"].split(",")}
 
 
 def environment(extra=None):

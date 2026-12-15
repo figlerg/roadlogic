@@ -22,7 +22,11 @@ cp -r "$NEW" "$OUT" || exit 1
 OLD=$(cd "$OLD" && pwd)
 cd "$OUT" || exit 1
 
+# aspbox is the paper's ASP listing (\lstnewenvironment): diffed as a whole block like lstlisting, since
+# latexdiff marks inside an unknown environment and its marks break the listing's @...@ escapes. A tabular
+# or tikzpicture is marked as one block (PICTUREENV): marks inside \cmidrule(lr){3-5} or TikZ coordinates broke the build
 latexdiff --flatten --encoding=utf8 --math-markup="$MATH" --type="$TYPE" \
+    --config="VERBATIMLINEENV=lstlisting;verbatim[*]?;aspbox,PICTUREENV=(?:picture|DIFnomarkup|tabular|tikzpicture)[\w\d*@]*" \
     "$OLD/$MAIN" "$MAIN" > diff.tex 2> latexdiff.log \
     || { echo "latexdiff failed, see $OUT/latexdiff.log"; exit 1; }
 # Environments of the comment package (comment, and acmart's CCSXML and acks) only end at a line that holds
