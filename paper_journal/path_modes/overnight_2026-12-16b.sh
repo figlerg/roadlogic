@@ -15,6 +15,8 @@
 #
 #     bash paper_journal/path_modes/overnight_2026-12-16b.sh [start time, default 22:00, "now"]
 #
+# With OVERNIGHT_PART=a it stops after 3., a second call skips what is done (overnight_2026-12-16c.sh).
+#
 # Log: overnight_2026-12-16.log in the repository root, done when it says "all done (b)".
 cd "$(dirname "$0")/../.." || exit 1
 source venv/bin/activate
@@ -83,9 +85,10 @@ sys.exit(len(new) != len(old) or any(key(a) != key(b) for a, b in zip(new, old))
 say "feedback planning done"
 
 ROADLOGIC_BENCH_CONFIGS=default ROADLOGIC_BENCH_OUT=paper_journal/benchmark/out_idle \
-    python paper_journal/benchmark/run_benchmark.py --workers 1 --sim-jobs 1 \
+    python paper_journal/benchmark/run_benchmark.py --workers 1 --sim-jobs 1 --skip-done \
     --only keep_duration_phase one_of_nested >> "$LOG" 2>&1 || say "base pipeline FAILED"
 say "idle base pipeline done"
+[ "${OVERNIGHT_PART:-}" = a ] && { say "part a done"; exit 0; }
 
 ROADLOGIC_REFINED_PURE=1 ROADLOGIC_BENCH_CONFIGS=default ROADLOGIC_BENCH_OUT=paper_journal/benchmark/out_refined_pure \
     python paper_journal/benchmark/run_benchmark.py --workers 1 --sim-jobs 6 \
