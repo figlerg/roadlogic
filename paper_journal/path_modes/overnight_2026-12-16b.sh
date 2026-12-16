@@ -60,7 +60,9 @@ for d in keep_scenario_scope keep_scenario_scope_conf40k; do
     [ -d $B/$d ] && { mv $B/$d $B/archive/ || say "could not archive $d"; }
 done
 for name in keep_phase_scope one_of_first_impossible; do
-    [ -f "$FB/rise_$name.json" ] && mv "$FB/rise_$name" "$FB/rise_$name.json" $FB/single_path/
+    # once only: a second call would move the plans over every path instead
+    [ -f "$FB/rise_$name.json" ] && [ ! -d "$FB/single_path/rise_$name" ] && \
+        mv "$FB/rise_$name" "$FB/rise_$name.json" $FB/single_path/
 done
 say "(b) BeamNG job done, keep_scenario_scope archived, single-path plans moved"
 
