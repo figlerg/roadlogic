@@ -18,7 +18,7 @@ DATA = os.path.join(HERE, "similarity")
 from plot_config import COLUMN_IN  # noqa: E402  TCPS column width in inches
 EXPS = [f"exp_00{i}" for i in range(1, 8)]
 from plot_config import DIVERSE  # noqa: E402
-ROWS = [("base", "base"), ("restarts", "restarts"), ("rise", DIVERSE)]
+ROWS = [("base", "base"), ("restarts", "refined"), ("rise", DIVERSE)]
 
 from plot_config import latex_fonts  # noqa: E402  the paper's fonts (acmart), never Type 3
 rcParams.update({**latex_fonts(), "font.size": 8})

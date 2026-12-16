@@ -21,7 +21,7 @@ def test_spec_fixes_point_at_the_fixed_specs():
 
 @pytest.mark.parametrize("name", ["speed_reach_target", "speed_rampup_then_hold", "speed_rampup_then_hold_timed"])
 def test_speed_examples_start_from_rest(name):
-    spec = open(os.path.join(BENCH, "specs", f"{name}.osc")).read()
+    spec = open(os.path.join(BENCH, "specs", "archive", f"{name}.osc")).read()
     assert re.search(r"speed\(0mps,\s*at:\s*start\)", spec)
 
 

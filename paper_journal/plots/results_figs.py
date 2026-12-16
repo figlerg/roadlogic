@@ -91,7 +91,7 @@ def panel(ax, group, names, title, similarity=False, hide=()):
             if method in PLANS:
                 rows.setdefault(PLANS[method], []).append(y)
             ticks.append(y)
-            labels.append(method)
+            labels.append(f"refined, {method}" if similarity and PLANS.get(method) == "restarts" else method)
             y += 1
         if similarity:
             similarity_column(ax, n, exp[:7], rows)

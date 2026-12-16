@@ -1,0 +1,28 @@
+# The running example of Sec. 3.1 (Listing traffic.overtake_keep): the overtake of keep_scenario_scope with
+# two nested durations, 3s..20s on the whole parallel composition (as in keep_scenario_scope) and 3s..10s on
+# phase B. The automaton gets two clocks: c1 reset on the edge leaving init and checked on the edge into fin,
+# c2 reset on the edge into B and checked on the edge out of B. The scenario-member keep pins car1 to lane 2 (see
+# keep_scenario_scope for why the final gap is 13m..25m).
+
+scenario overtake:
+    car1: car
+    ego: car
+
+    keep(car1.lane == 2)
+
+    do parallel(duration: [3s..20s]):
+
+        c0: car1.drive()
+
+        c1: serial:
+            A: ego.drive() with:
+                lane(same_as:car1, at:start)
+                lane(left_of:car1, at:end)
+                position([10m..20m], behind:car1, at:start)
+
+            B: ego.drive(duration: [3s..10s]) with:
+                position([1m..10m], ahead_of:car1, at:end)
+
+            C: ego.drive() with:
+                lane(same_as: car1, at: end)
+                position([13m..25m], ahead_of: car1, at: end)

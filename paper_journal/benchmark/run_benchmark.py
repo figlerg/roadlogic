@@ -22,6 +22,7 @@ Output goes to paper_journal/benchmark/out/, which git ignores. report.py turns 
     source venv/bin/activate
     python paper_journal/benchmark/run_benchmark.py                 # everything, hours
     python paper_journal/benchmark/run_benchmark.py --only exp_007 keep_scenario_scope
+    python paper_journal/benchmark/run_benchmark.py --only archive/one_of_nested   # an example the paper does not show
     python paper_journal/benchmark/run_benchmark.py --workers 3 --sim-jobs 3
 """
 import argparse
@@ -56,23 +57,27 @@ PAPER_VARIABILITY = [f"exp_00{i}_b" for i in range(1, 8)]
 # variability experiments whose spec has a fix for the journal version, see the spec's header
 SPEC_FIXES = {"exp_001_b": os.path.join(SPECS_PAPER, "exp_001.osc")}
 
-# name: what it shows
+# name: what it shows. The paper's new examples (Fig. 7, Table 1), the running example among them
 NEW = {
-    "keep_scenario_scope": "the overtake, while car1 keeps its lane for the whole scenario",
-    "keep_duration_phase": "keep_scenario_scope with a second duration, on phase B: the running example of Sec. 3.1",
+    "keep_duration_phase": "the overtake with car1 kept in lane 2, 3 to 20 s in all and phase B 3 to 10 s: the running example, Listing 2",
     "keep_phase_scope": "car1 changes lane, then keeps lane 2 for its second segment only",
-    "keep_lane_change_from_rest": "lane 1 for one segment, lane 2 for the next, windows that tile the plan",
-    "keep_lane_modifier": "the keep_lane() shorthand on car1 during the overtake",
     "keep_relational_distance": "a keep on the gap between two cars, through space_gap",
-    "speed_reach_target": "from rest, reach 8 m/s by the end of a 3 to 6 s segment",
     "speed_relative": "ego faster than car1 at the end of a segment",
-    "speed_rampup_then_hold_timed": "reach 6 m/s within 2 to 4 s, then hold it for 3 to 6 s",
-    "duration_invocation": "durations on two invocations, one starting mid-scenario",
     "duration_nested": "durations on a parallel inside a serial, at two levels",
-    "keep_speed_modifier": "the keep_speed() shorthand: reach 5 m/s, then hold it for 3 to 5 s",
-    "speed_rampup_then_hold": "reach 6 m/s, then hold it: needs the speed fix in simulation",
     "one_of_nested": "a choice: left in one segment, or right and keep that lane; both are planned",
     "one_of_first_impossible": "a choice whose first alternative is impossible: only planning every path finds a plan",
+}
+# examples the paper does not show, not in the default run: --only archive/<name> plans specs/archive/<name>.osc
+# into out/archive/<name>
+ARCHIVE = {
+    "keep_scenario_scope": "the overtake, while car1 keeps its lane for the whole scenario",
+    "keep_lane_modifier": "the keep_lane() shorthand on car1 during the overtake",
+    "keep_lane_change_from_rest": "lane 1 for one segment, lane 2 for the next, windows that tile the plan",
+    "speed_reach_target": "from rest, reach 8 m/s by the end of a 3 to 6 s segment",
+    "speed_rampup_then_hold_timed": "reach 6 m/s within 2 to 4 s, then hold it for 3 to 6 s",
+    "duration_invocation": "durations on two invocations, one starting mid-scenario",
+    "keep_speed_modifier": "the keep_speed() shorthand: reach 5 m/s, then hold it for 3 to 5 s",
+    "speed_rampup_then_hold": "reach 6 m/s, then hold it: needs the speed fix in simulation",
 }
 INCONSISTENT = {
     "keep_inconsistent_direct": "two lane keeps on one car",
@@ -227,6 +232,8 @@ def run_one(name, sim_jobs):
             times = variability(name, sim_jobs)
         elif name in NEW:
             times = vanilla(name, os.path.join(SPECS, f"{name}.osc"), None, NEW_N, sim_jobs)
+        elif name.startswith("archive/") and name[8:] in ARCHIVE:     # out/archive/<name>
+            times = vanilla(name, os.path.join(SPECS, f"{name}.osc"), None, NEW_N, sim_jobs)
         else:
             times = inconsistent(name)
     except Exception:
@@ -251,6 +258,7 @@ def main():
                   + [e for e in PAPER_VARIABILITY + PAPER_VANILLA if e not in ("exp_004_b", "exp_004", "exp_005_b", "exp_002_b", "exp_003_b")]
                   + list(NEW))
     names = [n for n in everything + list(INCONSISTENT) if not args.only or n in args.only]
+    names += [n for n in args.only or [] if n.startswith("archive/")]
     if args.skip_done:
         names = [n for n in names if not os.path.exists(os.path.join(OUT, n, "times.json"))]
     os.makedirs(OUT, exist_ok=True)

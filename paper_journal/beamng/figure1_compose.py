@@ -31,10 +31,10 @@ def still(frames, out, name, step, crop=CROP):
     return path
 
 
-def videos(frames, out, fps=FPS, gif_width=GIF_WIDTH, gif_fps=GIF_FPS, crop=CROP):
+def videos(frames, out, fps=FPS, gif_width=GIF_WIDTH, gif_fps=GIF_FPS, crop=CROP, name="beamng_overtake"):
     pattern = ["-framerate", str(fps), "-pattern_type", "glob", "-i", os.path.join(frames, "step_*.png")]
-    mp4 = os.path.join(out, "beamng_overtake.mp4")
-    gif = os.path.join(out, "beamng_overtake.gif")
+    mp4 = os.path.join(out, f"{name}.mp4")
+    gif = os.path.join(out, f"{name}.gif")
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *pattern, "-c:v", "libx264", "-pix_fmt", "yuv420p",
                     "-vf", "pad=ceil(iw/2)*2:ceil(ih/2)*2", mp4], check=True)
     left, top, right, bottom = crop
