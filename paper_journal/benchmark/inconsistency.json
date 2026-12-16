@@ -11,7 +11,7 @@
   "unsat": true,
   "horizon": 20,
   "bound": 20,
-  "seconds": 460.7
+  "seconds": 422.7
  },
  "keep_inconsistent_nonlocal": {
   "outcome": "no plan",
@@ -25,6 +25,6 @@
   "unsat": true,
   "horizon": 6,
   "bound": 20,
-  "seconds": 2.3
+  "seconds": 3.5
  }
 }

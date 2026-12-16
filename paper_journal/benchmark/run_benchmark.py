@@ -85,6 +85,8 @@ CONFIGS = {
     "paper": {"ROADLOGIC_VELOCITY_PATCH": "0", "ROADLOGIC_GOAL_VELOCITY": "0", "ROADLOGIC_FINAL_SLACK": "0"},
     "default": {},
 }
+# ROADLOGIC_BENCH_PLAN_ONLY=1 stops the variability experiments after planning, for timing reruns of the planner
+PLAN_ONLY = os.environ.get("ROADLOGIC_BENCH_PLAN_ONLY", "0") == "1"
 # ROADLOGIC_BENCH_CONFIGS=default simulates under that setting only, for side runs such as timing reruns
 if os.environ.get("ROADLOGIC_BENCH_CONFIGS"):
     CONFIGS = {k: v for k, v in CONFIGS.items() if k in os.environ["ROADLOGIC_BENCH_CONFIGS"].split(",")}
@@ -187,7 +189,7 @@ def variability(name, sim_jobs):
                        "--rule-injection", os.path.join(folder, "in", "rule_injection.lp"),
                        "--time-limit", VARIABILITY_TIME_LIMIT], log)
     times = {"plan": seconds, "plan_failed": not ok}
-    if glob.glob(os.path.join(folder, "cr_scenarios", "*.xml")):
+    if glob.glob(os.path.join(folder, "cr_scenarios", "*.xml")) and not PLAN_ONLY:
         for config in CONFIGS:
             scenarios, t = scenarios_for(folder, config, log)
             times.update(t)

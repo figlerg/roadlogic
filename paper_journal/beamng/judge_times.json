@@ -88,5 +88,55 @@
   "metrics": 1277.9,
   "monitor": 90.9,
   "same_verdicts": true
+ },
+ "exp_005_conf40k": {
+  "metrics": 2539.3,
+  "monitor": 93.6,
+  "same_verdicts": true
+ },
+ "exp_006_conf40k": {
+  "metrics": 817.9,
+  "monitor": 86.6,
+  "same_verdicts": true
+ },
+ "exp_007_conf40k": {
+  "metrics": 965.6,
+  "monitor": 81.6,
+  "same_verdicts": true
+ },
+ "exp_001_b": {
+  "metrics": 622.9,
+  "monitor": 84.7,
+  "same_verdicts": true
+ },
+ "exp_002_b": {
+  "metrics": 807.2,
+  "monitor": 81.8,
+  "same_verdicts": true
+ },
+ "exp_003_b": {
+  "metrics": 773.5,
+  "monitor": 83.9,
+  "same_verdicts": true
+ },
+ "exp_004_b": {
+  "metrics": 143.2,
+  "monitor": 13.3,
+  "same_verdicts": true
+ },
+ "exp_005_b": {
+  "metrics": 1186.0,
+  "monitor": 76.6,
+  "same_verdicts": true
+ },
+ "exp_006_b": {
+  "metrics": 696.9,
+  "monitor": 78.9,
+  "same_verdicts": true
+ },
+ "exp_007_b": {
+  "metrics": 539.8,
+  "monitor": 64.6,
+  "same_verdicts": true
  }
 }
