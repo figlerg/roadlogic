@@ -4,8 +4,8 @@
 #     bash paper_journal/beamng/rerun_damage.sh [GROUP...]
 #
 # GROUP is plain, variability or rise, all three in that order by default (a restart only needs the rest),
-# or conf40k (the plans of path_modes/rise_conf40k.sh), conf40k_new (the new examples) or swap (the two examples
-# swapped in on 2026-12-16), never by default.
+# or conf40k (the plans of path_modes/rise_conf40k.sh), conf40k_new (the new examples) swap (the two examples
+# swapped in on 2026-12-16) or refined_pure (the refined strategy on the pure specs), never by default.
 # Order: the base plans and the seven new examples (two with the round C specs), the variability plans, the
 # rise0.7 plans (last, they may be regenerated with a capped bound). The earlier results (collisions from car outlines) are kept, each sim_beamng/ is moved to
 # sim_beamng_outline/ before its first run. A group is restarted with --skip-done when run_beamng.py exits
@@ -28,7 +28,11 @@ CONF40K_NEW="$O/keep_scenario_scope_conf40k $T/keep_phase_scope_conf40k $T/keep_
              $O/keep_relational_distance_conf40k $O/speed_relative_conf40k $O/duration_nested_conf40k
              $O/one_of_first_impossible_conf40k"
 # the two examples that replaced keep_scenario_scope and keep_lane_modifier on 2026-12-16, base and feedback
-SWAP="$O/keep_duration_phase $O/one_of_nested $O/keep_duration_phase_conf40k $O/one_of_nested_conf40k"
+SWAP="$O/keep_duration_phase $O/one_of_nested $O/keep_duration_phase_conf40k $O/one_of_nested_conf40k
+      $T/keep_phase_scope_conf40k"
+# the refined strategy on the pure OpenSCENARIO specs (run_benchmark.py with ROADLOGIC_REFINED_PURE=1)
+R=paper_journal/benchmark/out_refined_pure
+REFINED_PURE="$R/exp_001_b $R/exp_002_b $R/exp_003_b $R/exp_004_b $R/exp_005_b $R/exp_006_b $R/exp_007_b"
 VARIABILITY="$O/exp_001_b $O/exp_002_b $O/exp_003_b $O/exp_004_b $O/exp_005_b $O/exp_006_b $O/exp_007_b"
 
 say() { echo "$(date '+%m-%d %H:%M') $*" >> "$LOG"; }
@@ -103,4 +107,5 @@ wants conf40k && group conf40k $CONF40K
 wants conf40k_new && group conf40k_new $CONF40K_NEW
 # the swapped-in examples (path_modes/overnight_2026-12-16.sh): bash rerun_damage.sh swap
 wants swap && group swap $SWAP
+wants refined_pure && group refined_pure $REFINED_PURE
 say "all done"

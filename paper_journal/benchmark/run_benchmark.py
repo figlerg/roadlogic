@@ -90,6 +90,9 @@ CONFIGS = {
     "paper": {"ROADLOGIC_VELOCITY_PATCH": "0", "ROADLOGIC_GOAL_VELOCITY": "0", "ROADLOGIC_FINAL_SLACK": "0"},
     "default": {},
 }
+# ROADLOGIC_REFINED_PURE=1 plans the refined strategy's sampled instances on specs_paper/exp_00k.osc, the specs of the
+# base and feedback runs, instead of HSCC's specs with their hand-written ASP (experiments_src/exp_00k_b/in)
+REFINED_PURE = os.environ.get("ROADLOGIC_REFINED_PURE", "0") == "1"
 # ROADLOGIC_BENCH_PLAN_ONLY=1 stops the variability experiments after planning, for timing reruns of the planner
 PLAN_ONLY = os.environ.get("ROADLOGIC_BENCH_PLAN_ONLY", "0") == "1"
 # ROADLOGIC_BENCH_CONFIGS=default simulates under that setting only, for side runs such as timing reruns
@@ -184,7 +187,10 @@ def variability(name, sim_jobs):
     source = os.path.join(ROOT, "experiments_src", name)
     # a spec fixed for the journal version (specs_paper/exp_001.osc) replaces the paper's, which is the same file otherwise
     spec = SPEC_FIXES.get(name, os.path.join(source, "in", "spec.osc"))
-    folder = prepare(name, spec, os.path.join(source, "in", "rule_injection.lp"))
+    injection = os.path.join(source, "in", "rule_injection.lp")
+    if REFINED_PURE:    # the pure OpenSCENARIO spec of the base and feedback runs, no hand-written ASP
+        spec, injection = os.path.join(SPECS_PAPER, f"{name[:7]}.osc"), None
+    folder = prepare(name, spec, injection)
     log = os.path.join(folder, "log.txt")
     # the paper's own sampled instances, so the comparison is instance for instance
     shutil.copytree(os.path.join(source, "out", "partitions"), os.path.join(folder, "partitions"))
