@@ -55,6 +55,12 @@ PYTHON = sys.executable
 PAPER_VANILLA = [f"exp_00{i}" for i in range(1, 8)]
 PAPER_VARIABILITY = [f"exp_00{i}_b" for i in range(1, 8)]
 # variability experiments whose spec has a fix for the journal version, see the spec's header
+# the refined strategy of the new examples (<name>_b) samples from these instances, the set six of HSCC's seven
+# scenarios share, without their placement of car1
+NEW_SAMPLES = "exp_001_b"
+# HSCC scenarios whose pure spec places the vehicle the samples place (exp_007: the obstacle standing at 20 m, the
+# samples put it at init_distance and moving), so on the pure specs the samples' placement is dropped
+PLACED_BY_SPEC = {"exp_007_b"}
 SPEC_FIXES = {"exp_001_b": os.path.join(SPECS_PAPER, "exp_001.osc")}
 
 # name: what it shows. The paper's new examples (Fig. 7, Table 1), the running example among them
@@ -184,16 +190,23 @@ def vanilla(name, spec, rule_injection, n, sim_jobs):
 
 
 def variability(name, sim_jobs):
-    source = os.path.join(ROOT, "experiments_src", name)
+    new = name[:-2] in NEW    # a new example: HSCC's shared samples on its own spec
+    source = os.path.join(ROOT, "experiments_src", NEW_SAMPLES if new else name)
     # a spec fixed for the journal version (specs_paper/exp_001.osc) replaces the paper's, which is the same file otherwise
     spec = SPEC_FIXES.get(name, os.path.join(source, "in", "spec.osc"))
     injection = os.path.join(source, "in", "rule_injection.lp")
     if REFINED_PURE:    # the pure OpenSCENARIO spec of the base and feedback runs, no hand-written ASP
         spec, injection = os.path.join(SPECS_PAPER, f"{name[:7]}.osc"), None
+    if new:
+        spec, injection = os.path.join(SPECS, f"{name[:-2]}.osc"), None
     folder = prepare(name, spec, injection)
     log = os.path.join(folder, "log.txt")
     # the paper's own sampled instances, so the comparison is instance for instance
     shutil.copytree(os.path.join(source, "out", "partitions"), os.path.join(folder, "partitions"))
+    if new or (REFINED_PURE and name in PLACED_BY_SPEC):   # the spec places the vehicles, the samples' placement is dropped
+        for f in glob.glob(os.path.join(folder, "partitions", "*.lp")):
+            lines = open(f).read().splitlines(keepends=True)
+            open(f, "w").write("".join(l for l in lines if not l.startswith("init(")))
     ok, seconds = run([PYTHON, "create_scenarios/variability_experiments.py", "--output-folder", folder,
                        "--input-folder", os.path.join(folder, "partitions"), "--osc-file",
                        os.path.join(folder, "in", "spec.osc"), "--cr-scenario", CR_SCENARIO,
@@ -234,7 +247,7 @@ def run_one(name, sim_jobs):
         if name in PAPER_VANILLA:
             times = vanilla(name, os.path.join(SPECS_PAPER, f"{name}.osc"), None,
                             10, sim_jobs)
-        elif name in PAPER_VARIABILITY:
+        elif name in PAPER_VARIABILITY or (name.endswith("_b") and name[:-2] in NEW):
             times = variability(name, sim_jobs)
         elif name in NEW:
             times = vanilla(name, os.path.join(SPECS, f"{name}.osc"), None, NEW_N, sim_jobs)
@@ -264,7 +277,7 @@ def main():
                   + [e for e in PAPER_VARIABILITY + PAPER_VANILLA if e not in ("exp_004_b", "exp_004", "exp_005_b", "exp_002_b", "exp_003_b")]
                   + list(NEW))
     names = [n for n in everything + list(INCONSISTENT) if not args.only or n in args.only]
-    names += [n for n in args.only or [] if n.startswith("archive/")]
+    names += [n for n in args.only or [] if n.startswith("archive/") or (n.endswith("_b") and n[:-2] in NEW)]
     if args.skip_done:
         names = [n for n in names if not os.path.exists(os.path.join(OUT, n, "times.json"))]
     os.makedirs(OUT, exist_ok=True)

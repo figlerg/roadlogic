@@ -23,9 +23,15 @@ import report as R  # noqa: E402
 
 OLD = ["exp_001", "exp_002", "exp_003", "exp_004", "exp_005", "exp_006", "exp_007"]
 # the selection in section B of tests/demo.ipynb, with the round C specs where they are used
-NEW = [("keep_scenario_scope", BENCH), ("keep_phase_scope", TUNED), ("keep_lane_modifier", TUNED),
-       ("keep_relational_distance", BENCH), ("speed_relative", BENCH), ("duration_nested", BENCH),
-       ("one_of_first_impossible", BENCH)]
+sys.path.insert(0, HERE)
+from plot_config import NEW_EXAMPLES, REFINED_PURE, TUNED_EXAMPLES  # noqa: E402
+NEW = [(name, TUNED if name in TUNED_EXAMPLES else BENCH) for name, _ in NEW_EXAMPLES]
+REFINED = os.path.join(ROOT, "paper_journal", "benchmark", REFINED_PURE)
+
+
+def refined_base(exp):
+    """Where the refined runs of exp (exp_00k_b) are: the pure specs once simulated there, else the HSCC specs."""
+    return REFINED if os.path.exists(os.path.join(REFINED, exp, "sim_default", "summary_log.json")) else BENCH
 VARIABILITY = [f"{e}_b" for e in OLD]
 
 
@@ -72,7 +78,7 @@ def with_planned(bar, planned):
 
 
 def planned_restarts(exp, hscc_run=False):
-    folder = os.path.join(HSCC, exp, "out") if hscc_run else os.path.join(BENCH, exp)
+    folder = os.path.join(HSCC, exp, "out") if hscc_run else os.path.join(refined_base(exp), exp)
     planned, _, _ = R.planning_status(os.path.join(folder, "summary.json"))
     return planned
 
@@ -97,15 +103,16 @@ def collect():
         rise = f"{exp[:7]}_{FEEDBACK}"
         p, pr = planned_restarts(exp), planned_rise(rise)
         bars = {"HSCC": with_planned(hscc(exp, 50), planned_restarts(exp, hscc_run=True)),
-                "Frenetix": with_planned(sim(BENCH, exp, "default", 50), p),
-                "BeamNG": with_planned(sim(BENCH, exp, "beamng", 50), p),
+                "Frenetix": with_planned(sim(refined_base(exp), exp, "default", 50), p),
+                "BeamNG": with_planned(sim(refined_base(exp), exp, "beamng", 50), p),
                 "rise0.7, Frenetix": with_planned(sim(BENCH, rise, "default", 50), pr)}
         rb = sim(BENCH, rise, "beamng", 50, complete=pr)
         if rb:
             bars["rise0.7, BeamNG"] = with_planned(rb, pr)
         data["variability"][exp] = bars
     data["planning"] = {exp: {"HSCC": R.paper_planning_seconds(exp),
-                              "now": R.load(os.path.join(BENCH, exp, "times.json"), {}).get("plan")}
+                              "now": R.load(os.path.join(refined_base(exp) if exp.endswith("_b") else BENCH, exp,
+                                                         "times.json"), {}).get("plan")}
                         for exp in OLD + VARIABILITY}
     return data
 

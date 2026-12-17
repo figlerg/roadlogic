@@ -31,12 +31,21 @@ RISE = os.path.join(ROOT, "paper_journal", "path_modes", "out_journal_conf40k")
 OUT = os.path.join(HERE, "similarity")
 EXPS = [f"exp_00{i}" for i in range(1, 8)]
 TUNED = os.path.join(ROOT, "paper_journal", "tuning", "C", "out")
-# the seven new examples have base plans only (10 each), two of them from the tuned specs (round C)
-NEW = {"keep_scenario_scope": BENCH, "keep_phase_scope": TUNED, "keep_lane_modifier": TUNED,
-       "keep_relational_distance": BENCH, "speed_relative": BENCH, "duration_nested": BENCH,
-       "one_of_first_impossible": BENCH}
+sys.path.insert(0, HERE)
+from plot_config import NEW_EXAMPLES, REFINED_PURE, TUNED_EXAMPLES  # noqa: E402
+REFINED = os.path.join(ROOT, "paper_journal", "benchmark", REFINED_PURE)
+# the new examples, the round C one from the tuned specs
+NEW = {name: TUNED if name in TUNED_EXAMPLES else BENCH for name, _ in NEW_EXAMPLES}
+
+
+def refined(e):
+    """The refined plans: the run on the pure specs once it is there, else the earlier run on HSCC's specs."""
+    pure = os.path.join(REFINED, e + "_b", "serialized_models")
+    return pure if os.path.isdir(pure) else os.path.join(BENCH, e + "_b", "serialized_models")
+
+
 SOURCES = {"base": lambda e: os.path.join(NEW.get(e, BENCH), e, "serialized_models"),
-           "restarts": lambda e: os.path.join(BENCH, e + "_b", "serialized_models"),
+           "restarts": refined,
            "rise": lambda e: os.path.join(RISE, "rise_" + e)}
 
 
@@ -54,7 +63,7 @@ def main():
     from commonroad_extensions.plan_execution.map_plan import compute_similarity_matrix
     os.makedirs(OUT, exist_ok=True)
     for strategy, folder in SOURCES.items():
-        for exp in EXPS + (list(NEW) if strategy in ("base", "rise") else []):
+        for exp in EXPS + list(NEW):
             plans = load_plans(folder(exp))
             if len(plans) < 2:
                 print(f"skip {strategy} {exp}: {len(plans)} plans")

@@ -20,7 +20,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 from matplotlib.patches import Patch  # noqa: E402
-from plot_config import COLUMN_IN, latex_fonts, tex  # noqa: E402
+from plot_config import COLUMN_IN, NEW_EXAMPLES, latex_fonts, tex  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 COMPARE = os.path.join(HERE, "compare")
@@ -33,9 +33,7 @@ STEPS = [("plan", "Plan", "#F7B7A3"), ("execute", "Exec.", "#A7C7E7"), ("instrum
 ALIAS = {"variability_experiments": "plan", "generate-osc-scenarios": "plan", "execute-all-scenarios": "execute",
          "compute-metrics": "instrument", "generate-summary": "monitor"}
 NAMES = {1: "Follow", 2: "Overtake", 3: "Overtake + 3rd actor", 4: "Overtake + fixed lane", 5: "Overtake + obstacle",
-         6: "Change lane", 7: "Dodge obstacle", 8: "keep, whole scenario", 9: "keep, one behavior",
-         10: "keep_lane() modifier", 11: "keep on a gap", 12: "relative speed", 13: "nested durations",
-         14: "one_of, first impossible"}
+         6: "Change lane", 7: "Dodge obstacle", **{i: label for i, (_, label) in enumerate(NEW_EXAMPLES, 8)}}
 FIGURES = [  # name, Frenetix folder, BeamNG folder, log pattern
     ("base_all", "journal_all", "journal_all_beamng", "exp_0[0-9][0-9].json"),
     ("refined", "journal", "journal_beamng", "exp_*_b.json"),
@@ -119,9 +117,9 @@ def draw(name, frenetix, beamng, pattern):
         ax.grid(axis="y", linestyle="--", alpha=0.3)
         ax.tick_params(axis="x", length=0)
     key = [Patch(facecolor=POSITIVE, label="positive"),
-           Patch(facecolor="white", edgecolor=POSITIVE, hatch="////", label="positive, plan not followed"),
-           Patch(facecolor="white", edgecolor=POSITIVE, hatch="xxxx", label="positive, collision"),
-           Patch(facecolor=NEGATIVE, label="negative"), Patch(facecolor=TIMEOUT, label="no plan or timeout")]
+           Patch(facecolor="white", edgecolor=POSITIVE, hatch="////", label="positive, skipped a waypoint"),
+           Patch(facecolor="white", edgecolor=POSITIVE, hatch="xxxx", label="positive, cars collided"),
+           Patch(facecolor=NEGATIVE, label="rejected by the monitor"), Patch(facecolor=TIMEOUT, label="no plan or timeout")]
     top.legend(handles=key, loc="lower center", bbox_to_anchor=(0.5, 1.07), ncol=3, frameon=False, fontsize=6)
     bottom.legend(handles=[Patch(facecolor=c, label=l) for _, l, c in STEPS], loc="lower center",
                   bbox_to_anchor=(0.5, 1.0), ncol=4, frameon=False, fontsize=6)

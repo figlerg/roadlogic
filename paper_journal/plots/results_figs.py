@@ -30,10 +30,8 @@ REST, UNPLANNED, TEXT = "#d9d9d9", "#f4f4f4", "#191919"
 OLD = {"exp_001": "Follow", "exp_002": "Overtake", "exp_003": "Overtake + 3rd actor",
        "exp_004": "Overtake + fixed lane", "exp_005": "Overtake + obstacle", "exp_006": "Change lane",
        "exp_007": "Dodge obstacle"}
-NEW = {"keep_scenario_scope": "keep, whole scenario", "keep_phase_scope": "keep, one behavior",
-       "keep_lane_modifier": "keep_lane() modifier", "keep_relational_distance": "keep on a gap",
-       "speed_relative": "relative speed", "duration_nested": "nested durations",
-       "one_of_first_impossible": "one_of, first impossible"}
+from plot_config import NEW_EXAMPLES  # noqa: E402
+NEW = dict(NEW_EXAMPLES)
 
 paper_style(**{"hatch.color": "white", "hatch.linewidth": 0.8})
 

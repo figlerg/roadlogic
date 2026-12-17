@@ -77,10 +77,9 @@ IDLE = os.path.join(ROOT, "paper_journal", "benchmark", "out_idle")   # overnigh
 JUDGE_TIMES = os.path.join(BEAMNG, "judge_times.json")   # BeamNG's metrics and monitor, timed afterwards
 TUNED = os.path.join(ROOT, "paper_journal", "tuning", "C", "out")
 # the new examples, staged after the seven of HSCC as exp_008 .. exp_014 so the figures number them on
-NEW = [("keep_scenario_scope", RERUN, "keep, whole scenario"), ("keep_phase_scope", TUNED, "keep, one behavior"),
-       ("keep_lane_modifier", TUNED, "keep\\_lane() modifier"), ("keep_relational_distance", RERUN, "keep on a gap"),
-       ("speed_relative", RERUN, "relative speed"), ("duration_nested", RERUN, "nested durations"),
-       ("one_of_first_impossible", RERUN, "one\\_of, first impossible")]
+from plot_config import NEW_EXAMPLES, REFINED_PURE, TUNED_EXAMPLES  # noqa: E402
+NEW = [(name, TUNED if name in TUNED_EXAMPLES else RERUN, label.replace("_", "\\_")) for name, label in NEW_EXAMPLES]
+REFINED = os.path.join(ROOT, "paper_journal", "benchmark", REFINED_PURE)
 NEW_NAMES = {f"exp_{i:03d}": label for i, (_, _, label) in enumerate(NEW, 8)}
 OLD_NAMES = ["Follow", "Overtake", "Overtake + 3rd actor", "Overtake + fixed lane", "Overtake + obstacle", "Change lane",
              "Dodge obstacle"]
@@ -95,7 +94,10 @@ def stage_journal(folder, simulator, suffix="", with_new=False):
     beamng = beamng_seconds(suffix) if simulator == "beamng" else {}
     judged = json.load(open(JUDGE_TIMES)) if simulator == "beamng" and os.path.exists(JUDGE_TIMES) else {}
     exps = EXPS if not suffix else [f"exp_00{i}_{suffix}" for i in range(1, 8)]
-    folders = [(exp, os.path.join(RERUN, exp), None) for exp in exps]
+    # the refined runs (exp_00k_b) from the pure specs once they are simulated there
+    pick = lambda exp: REFINED if exp.endswith("_b") and os.path.exists(
+        os.path.join(REFINED, exp, f"sim_{simulator}", "summary_log.json")) else RERUN
+    folders = [(exp, os.path.join(pick(exp), exp), None) for exp in exps]
     if with_new:
         folders += [(exp, os.path.join(base, exp), f"exp_{i:03d}") for i, (exp, base, _) in enumerate(NEW, 8)]
     for exp, out, staged in folders:

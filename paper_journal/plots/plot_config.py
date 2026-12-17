@@ -22,6 +22,17 @@ FONT_PT = 7                          # body text of the paper is 10 pt, figure t
 DIVERSE = "feedback"
 
 
+# the paper's new examples, 008 to 014 in this order: spec name and the label of the figures and Table 1.
+# keep_phase_scope ran from the round C spec (paper_journal/tuning/C), its results are in tuning/C/out
+NEW_EXAMPLES = [("keep_duration_phase", "Running example"), ("keep_phase_scope", "Keep, one behavior"),
+                ("keep_relational_distance", "Keep on a gap"), ("speed_relative", "Relative speed"),
+                ("duration_nested", "Nested durations"), ("one_of_nested", "One_of, both possible"),
+                ("one_of_first_impossible", "One_of, first impossible")]
+TUNED_EXAMPLES = {"keep_phase_scope"}
+# the refined strategy on the pure specs (overnight_2026-12-16b.sh), used for a scenario once its folder is there
+REFINED_PURE = "out_refined_pure"
+
+
 def display(label):
     """A data label as the figures show it."""
     return label.replace("rise0.7", DIVERSE)

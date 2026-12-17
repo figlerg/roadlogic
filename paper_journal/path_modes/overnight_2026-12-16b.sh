@@ -10,8 +10,10 @@
 # 3. the base pipeline of keep_duration_phase and one_of_nested, for the time panels (benchmark/out_idle)
 # 4. the refined strategy on the pure OpenSCENARIO specs (ROADLOGIC_REFINED_PURE), HSCC's sampled instances, into
 #    benchmark/out_refined_pure, each experiment planned alone and then simulated in Frenetix
+#    then the same for the seven new examples on the samples six of HSCC's scenarios share (Frenetix only)
 # 5. Frenetix on the new feedback plans (one_of_first_impossible only if its plans changed, checked in 2.)
-# 6. BeamNG: the swapped examples and keep_phase_scope first (rerun_damage.sh swap), then refined_pure
+# 6. BeamNG: the base plans of the swapped examples, the refined plans, the new feedback plans, the figures
+#    redrawn after each (plots/regenerate_results.sh) and every hour during the refined plans
 #
 #     bash paper_journal/path_modes/overnight_2026-12-16b.sh [start time, default 22:00, "now"]
 #
@@ -98,11 +100,35 @@ ROADLOGIC_REFINED_PURE=1 ROADLOGIC_BENCH_CONFIGS=default ROADLOGIC_BENCH_OUT=pap
     || say "refined (pure) FAILED"
 say "refined (pure) done"
 
+# the refined strategy on the new examples: HSCC's shared samples without their placement of car1 (run_benchmark.py
+# NEW_SAMPLES), Frenetix only (Fig. 10 shows the conference scenarios), for the similarity figure and Table 1
+R=paper_journal/benchmark/out_refined_pure
+ROADLOGIC_BENCH_CONFIGS=default ROADLOGIC_BENCH_OUT=$R python paper_journal/benchmark/run_benchmark.py --workers 1 \
+    --sim-jobs 6 --skip-done --only keep_duration_phase_b keep_relational_distance_b speed_relative_b duration_nested_b \
+    one_of_nested_b one_of_first_impossible_b >> "$LOG" 2>&1 || say "refined (new) FAILED"
+ROADLOGIC_BENCH_CONFIGS=default ROADLOGIC_BENCH_OUT=$R ROADLOGIC_BENCH_SPECS=paper_journal/tuning/C/specs \
+    python paper_journal/benchmark/run_benchmark.py --workers 1 --sim-jobs 6 --skip-done --only keep_phase_scope_b \
+    >> "$LOG" 2>&1 || say "refined (new, round C) FAILED"
+say "refined (new) done"
+bash paper_journal/plots/regenerate_results.sh >> "$LOG" 2>&1 || say "figures FAILED"
+
 python paper_journal/benchmark/run_rise.py --plans "$FB" --suffix conf40k --cr-scenario "$LONG" --sim-jobs 6 \
     --only keep_duration_phase one_of_nested >> "$LOG" 2>&1 || say "Frenetix FAILED"
 ROADLOGIC_BENCH_OUT=$T python paper_journal/benchmark/run_rise.py --plans "$FB" --suffix conf40k --cr-scenario "$LONG" \
     --sim-jobs 6 --only keep_phase_scope >> "$LOG" 2>&1 || say "Frenetix (round C) FAILED"
 say "Frenetix done, BeamNG"
+regenerate() { bash paper_journal/plots/regenerate_results.sh >> "$LOG" 2>&1 || say "figures FAILED"; }
+regenerate
 
-bash paper_journal/beamng/rerun_damage.sh swap refined_pure
+# BeamNG in the order the paper needs it: the base plans of the two new examples (Fig. 7), the refined plans
+# (Fig. 10, with the figures redrawn every hour meanwhile), the feedback plans of the new examples (no figure)
+bash paper_journal/beamng/rerun_damage.sh swap_base
+regenerate
+( while sleep 3600; do regenerate; done ) &
+hourly=$!
+bash paper_journal/beamng/rerun_damage.sh refined_pure
+kill $hourly
+regenerate
+bash paper_journal/beamng/rerun_damage.sh swap_feedback
+regenerate
 say "all done (b)"

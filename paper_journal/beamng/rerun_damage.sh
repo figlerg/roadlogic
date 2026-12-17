@@ -30,6 +30,8 @@ CONF40K_NEW="$O/keep_scenario_scope_conf40k $T/keep_phase_scope_conf40k $T/keep_
 # the two examples that replaced keep_scenario_scope and keep_lane_modifier on 2026-12-16, base and feedback
 SWAP="$O/keep_duration_phase $O/one_of_nested $O/keep_duration_phase_conf40k $O/one_of_nested_conf40k
       $T/keep_phase_scope_conf40k"
+SWAP_BASE="$O/keep_duration_phase $O/one_of_nested"
+SWAP_FEEDBACK="$O/keep_duration_phase_conf40k $O/one_of_nested_conf40k $T/keep_phase_scope_conf40k"
 # the refined strategy on the pure OpenSCENARIO specs (run_benchmark.py with ROADLOGIC_REFINED_PURE=1)
 R=paper_journal/benchmark/out_refined_pure
 REFINED_PURE="$R/exp_001_b $R/exp_002_b $R/exp_003_b $R/exp_004_b $R/exp_005_b $R/exp_006_b $R/exp_007_b"
@@ -65,7 +67,7 @@ group() {      # group NAME EXPERIMENTS...: run until nothing is missing, at mos
     local name=$1 try pid newest dirs
     shift
     # the rise folders are made new by run_rise.py, so their sim_beamng/ already has the new results
-    [ "$name" = rise ] || [ "$name" = conf40k ] || [ "$name" = conf40k_new ] || keep_old "$@"
+    [ "$name" = rise ] || [ "$name" = conf40k ] || [ "$name" = conf40k_new ] || [ "$name" = swap_feedback ] || keep_old "$@"
     for try in 1 2 3 4 5 6 7 8; do
         [ "$(missing "$@")" = 0 ] && break
         say "$name: start $try, $(missing "$@") plans to run"
@@ -107,5 +109,8 @@ wants conf40k && group conf40k $CONF40K
 wants conf40k_new && group conf40k_new $CONF40K_NEW
 # the swapped-in examples (path_modes/overnight_2026-12-16.sh): bash rerun_damage.sh swap
 wants swap && group swap $SWAP
+# the same in two parts: the base plans (Fig. 7) and the feedback plans (no paper figure)
+wants swap_base && group swap_base $SWAP_BASE
+wants swap_feedback && group swap_feedback $SWAP_FEEDBACK
 wants refined_pure && group refined_pure $REFINED_PURE
 say "all done"
