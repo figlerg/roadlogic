@@ -27,9 +27,9 @@ put $S/speed_relative.osc            011_relative_speed.osc
 put $S/duration_nested.osc           012_nested_durations.osc
 put $S/one_of_nested.osc             013_one_of_both_possible.osc
 put $S/one_of_first_impossible.osc   014_one_of_first_impossible.osc
-# the inconsistent specifications (RQ3 table)
-put $S/keep_inconsistent_direct.osc    rq3_direct.osc
-put $S/keep_inconsistent_parallel.osc  rq3_parallel.osc
-put $S/keep_inconsistent_nonlocal.osc  rq3_nonlocal.osc
-put $S/duration_conflict_unsat.osc     rq3_duration.osc
+# the inconsistent specifications (Sec. 4, Inconsistent Specifications)
+put $S/keep_inconsistent_direct.osc    inconsistent_direct.osc
+put $S/keep_inconsistent_parallel.osc  inconsistent_parallel.osc
+put $S/keep_inconsistent_nonlocal.osc  inconsistent_nonlocal.osc
+put $S/duration_conflict_unsat.osc     inconsistent_duration.osc
 ls $OUT/*.osc | wc -l

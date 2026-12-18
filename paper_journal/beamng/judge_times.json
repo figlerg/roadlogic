@@ -138,5 +138,15 @@
   "metrics": 539.8,
   "monitor": 64.6,
   "same_verdicts": true
+ },
+ "keep_duration_phase": {
+  "metrics": 58.6,
+  "monitor": 9.9,
+  "same_verdicts": true
+ },
+ "one_of_nested": {
+  "metrics": 41.6,
+  "monitor": 11.5,
+  "same_verdicts": true
  }
 }

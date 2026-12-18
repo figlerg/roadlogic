@@ -204,9 +204,13 @@ def variability(name, sim_jobs):
     # the paper's own sampled instances, so the comparison is instance for instance
     shutil.copytree(os.path.join(source, "out", "partitions"), os.path.join(folder, "partitions"))
     if new or (REFINED_PURE and name in PLACED_BY_SPEC):   # the spec places the vehicles, the samples' placement is dropped
+        # for a new example the sampled initial distance stays, as the gap between its two vehicles (every new spec
+        # allows 10 to 20 m, the samples are 11 to 18 m), a spec with one vehicle has no pair and keeps the rest
+        gap = ":- init(state(A,loc(SA,_),_)), init(state(B,loc(SB,_),_)), A < B, |SA - SB| != init_distance.\n"
         for f in glob.glob(os.path.join(folder, "partitions", "*.lp")):
             lines = open(f).read().splitlines(keepends=True)
-            open(f, "w").write("".join(l for l in lines if not l.startswith("init(")))
+            open(f, "w").write("".join(gap if l.startswith("init(") and new else l for l in lines
+                                       if new or not l.startswith("init(")))
     ok, seconds = run([PYTHON, "create_scenarios/variability_experiments.py", "--output-folder", folder,
                        "--input-folder", os.path.join(folder, "partitions"), "--osc-file",
                        os.path.join(folder, "in", "spec.osc"), "--cr-scenario", CR_SCENARIO,

@@ -18,6 +18,7 @@ XLIM = (-5, 70)
 # "dot": HSCC's marker at each planned waypoint. "label": t_1, t_2, ... instead, the k-th waypoint of every car
 # has the same time window, so equal labels are the same moment. A car that does not move gets none.
 GOAL_STYLE = "dot"
+LABEL_FONTSIZE = 8      # the t_k labels, smaller for small figures
 
 
 def get_cmap(n, name='hsv'):
@@ -187,7 +188,7 @@ def visualize_the_scenario(executed_scenario: Scenario,
                     darker_color = colorsys.hls_to_rgb(h, 0.3, sat)    # readable on white, any hue
                     if moves:
                         ax.text(marker_position_x, marker_position_y, f"$t_{{{goal_state_index + 1}}}$", ha="center",
-                                va="center", fontsize=8, color=darker_color, zorder=260,
+                                va="center", fontsize=LABEL_FONTSIZE, color=darker_color, zorder=260,
                                 bbox=dict(boxstyle="round,pad=0.15", facecolor="white", edgecolor=darker_color,
                                           linewidth=0.6, alpha=0.9))
                 else:

@@ -33,10 +33,11 @@ def mean_off_diagonal(m):
     return m[~np.eye(len(m), dtype=bool)].mean()
 
 
-def main(out):
-    fig, axes = plt.subplots(len(ROWS), len(EXPS), figsize=(COLUMN_IN, 2.75))
+def main(out, exps=EXPS, width=COLUMN_IN):
+    """The heatmaps of exps (columns, titled by their number in Table 1) for every strategy (rows)."""
+    fig, axes = plt.subplots(len(ROWS), len(exps), figsize=(width, 2.75))
     for r, (strategy, label) in enumerate(ROWS):
-        for c, exp in enumerate(EXPS):
+        for c, exp in enumerate(exps):
             ax = axes[r, c]
             ax.set_xticks([])
             ax.set_yticks([])
@@ -47,7 +48,7 @@ def main(out):
                 im = ax.imshow(m, vmin=0, vmax=1, cmap="hot", interpolation="nearest")
                 ax.set_xlabel(f"{mean_off_diagonal(m):.2f} ({len(m)})", fontsize=6.5, labelpad=1.5)
             if r == 0:
-                ax.set_title(f"{exp[4:]}", fontsize=8, pad=3)
+                ax.set_title(f"{exp[4:]}" if exp.startswith("exp_") else f"{c + 1:03d}", fontsize=8, pad=3)
             if c == 0:
                 ax.set_ylabel(label, fontsize=8)
     fig.subplots_adjust(left=0.06, right=0.9, top=0.93, bottom=0.06, wspace=0.12, hspace=0.32)
@@ -62,5 +63,12 @@ def main(out):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("--out", default=os.path.join(DATA, "fig7_similarity.pdf"))
-    main(p.parse_args().out)
+    p.add_argument("--out", default=None)
+    p.add_argument("--all", action="store_true", help="all 14 scenarios at twice the column width, for the "
+                                                       "supplementary material (similarity/fig7_similarity_all.pdf)")
+    a = p.parse_args()
+    if a.all:
+        from plot_config import NEW_EXAMPLES
+        main(a.out or os.path.join(DATA, "fig7_similarity_all.pdf"), EXPS + [n for n, _ in NEW_EXAMPLES], 2 * COLUMN_IN)
+    else:
+        main(a.out or os.path.join(DATA, "fig7_similarity.pdf"))

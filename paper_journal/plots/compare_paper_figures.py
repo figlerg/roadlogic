@@ -58,7 +58,10 @@ def stage_rerun(folder, config):
 
 
 BEAMNG = os.path.join(ROOT, "paper_journal", "beamng")
-BEAMNG_RESULTS = {"": ["beamng_2026-12-10_plain.jsonl", "beamng_2026-12-10_variability.jsonl"],
+# later files override earlier ones plan by plan: the base runs of the two swapped-in examples (swap_base) and the
+# refined runs on the pure specs (refined_pure, same experiment names as variability) come last
+BEAMNG_RESULTS = {"": ["beamng_2026-12-10_plain.jsonl", "beamng_2026-12-10_variability.jsonl",
+                       "beamng_2026-12-10_swap_base.jsonl", "beamng_2026-12-10_refined_pure.jsonl"],
                   "rise": ["beamng_2026-12-10_rise.jsonl"], "conf40k": ["beamng_2026-12-10_conf40k.jsonl"]}
 
 

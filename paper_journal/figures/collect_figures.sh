@@ -56,6 +56,7 @@ put $P/result_bars/fig_planning.pdf           fig06b_planning_time.pdf
 put $C/paired/base_all.pdf                    fig06c_outcome_time_paired_all.pdf
 # Fig. 7, similarity (similarity_fig.py)
 put $P/similarity/fig7_similarity.pdf         fig07_similarity_journal.pdf
+put $P/similarity/fig7_similarity_all.pdf     fig07_similarity_journal_all.pdf   # all 14, supplementary material
 # Fig. 8, three feedback runs of Scenario 5, CommonRoad and BeamNG (fig08_variability/reproduce_fig08.sh)
 put paper_journal/fig08_variability/fig08.pdf fig08_variability_journal.pdf
 put paper_journal/fig08_variability/fig08_trails.pdf \

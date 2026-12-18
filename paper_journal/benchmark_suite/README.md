@@ -13,7 +13,7 @@ The files are copies of the specifications the runs used, made by `collect_suite
 | `012_nested_durations.osc` | Nested durations | `benchmark/specs/duration_nested.osc` |
 | `013_one_of_both_possible.osc` | One_of, both possible | `benchmark/specs/one_of_nested.osc` |
 | `014_one_of_first_impossible.osc` | One_of, first impossible | `benchmark/specs/one_of_first_impossible.osc` |
-| `rq3_direct.osc`, `rq3_parallel.osc`, `rq3_nonlocal.osc`, `rq3_duration.osc` | the inconsistent specifications of RQ3 | `benchmark/specs/keep_inconsistent_*.osc`, `duration_conflict_unsat.osc` |
+| `inconsistent_direct.osc`, `inconsistent_parallel.osc`, `inconsistent_nonlocal.osc`, `inconsistent_duration.osc` | the four inconsistent specifications (Sec. 4) | `benchmark/specs/keep_inconsistent_*.osc`, `duration_conflict_unsat.osc` |
 
 001 to 007 are HSCC's scenarios written in pure OpenSCENARIO DSL. Where HSCC added hand-written ASP rules
 (004, 005, 007), they use `keep` and start modifiers instead (see the header of each file). All three

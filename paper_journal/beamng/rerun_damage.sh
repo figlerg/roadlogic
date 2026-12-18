@@ -67,7 +67,8 @@ group() {      # group NAME EXPERIMENTS...: run until nothing is missing, at mos
     local name=$1 try pid newest dirs
     shift
     # the rise folders are made new by run_rise.py, so their sim_beamng/ already has the new results
-    [ "$name" = rise ] || [ "$name" = conf40k ] || [ "$name" = conf40k_new ] || [ "$name" = swap_feedback ] || keep_old "$@"
+    # only the groups rerun from the outline era keep their old results aside, the later groups resume in place
+    case "$name" in plain|variability|swap) keep_old "$@" ;; esac
     for try in 1 2 3 4 5 6 7 8; do
         [ "$(missing "$@")" = 0 ] && break
         say "$name: start $try, $(missing "$@") plans to run"

@@ -8,6 +8,7 @@ cd "$(dirname "$0")" || exit 1
 source ../../venv/bin/activate
 python similarity_data.py > /dev/null || exit 1        # the similarity matrices (Fig. 8, Table 1)
 python similarity_fig.py || exit 1                     # Fig. 8
+python similarity_fig.py --all || exit 1               # the same for all 14 scenarios (supplementary material)
 python summary_table.py || exit 1                      # Table 1
 python results_data.py > /dev/null || exit 1        # the outcome counts of the result bars
 python results_figs.py || exit 1                       # Fig. 7, Fig. 10, planning time
